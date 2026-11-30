@@ -58,7 +58,8 @@ const VENTIL = { 'sensor.rl_wz_1': 'switch.wz_antriebe', 'sensor.rl_wz_2': 'swit
 const VENTIL_DG = { 'sensor.rl_dg_3': 'binary_sensor.gz_waermeanforderung', 'sensor.rl_dg_4': 'binary_sensor.lz_waermeanforderung',
   'sensor.rl_bad_fussboden': 'binary_sensor.bad_dg_waermeanforderung', 'sensor.rl_bad_wand': 'binary_sensor.bad_dg_waermeanforderung',
   'sensor.rl_og_bad': 'binary_sensor.bad_og_waermeanforderung', 'sensor.rl_og_bad_wand': 'binary_sensor.bad_og_waermeanforderung',
-  'sensor.rl_yoga': 'binary_sensor.yoga_waermeanforderung', 'sensor.rl_og_flur': 'binary_sensor.yoga_waermeanforderung' };   // 22.11.2026: HKV OG Minis .147/.124   // 22.11.2026: Bad DG (Mini .60, Kanal 2)
+  'sensor.rl_yoga': 'binary_sensor.yoga_waermeanforderung', 'sensor.rl_og_flur': 'binary_sensor.yoga_waermeanforderung',
+  'sensor.rl_og_5': 'binary_sensor.emil_waermeanforderung', 'sensor.rl_og_6': 'binary_sensor.emil_waermeanforderung' };   // 30.11.2026 (Nutzer „gleiche Logik für Emil“): Emil wie die Minis – zu links = sofort gelb, ab halbem Abschnitt   // 22.11.2026: HKV OG Minis .147/.124   // 22.11.2026: Bad DG (Mini .60, Kanal 2)
 const ventilZu = (e, i) => { const r = daten?.zu?.[VENTIL[e]]; return !!r && r[i] !== null && r[i] < 0.5; };
 // 06.11.2026 (Nutzer): „zu?“ für die übrigen Kreise. (a) Emil: RL-Shellys hängen am Thermostat-Strom → Fühler fehlt bei laufender Pumpe = Thermostat zu (exakt).
 // (b) Schätzung: RL ≥ 1 K unter dem üblichen Abstand des Kreises zum Mittel (75-%-Wert über das Datenfenster), mind. 15 min am Stück.
@@ -67,7 +68,7 @@ const EMIL = ['sensor.rl_og_5', 'sensor.rl_og_6'], ZU_K = 1.0, ZU_MIN = 15 * 6e4
 function schaetzeZu(d) {
   const out = {}, nMin = Math.max(1, Math.ceil(ZU_MIN / BIN));
   for (const e in d.reihen) { if (VENTIL[e] && !VENTIL_DG[e]) continue; const r = d.reihen[e], z = new Array(d.n).fill(0);   // 20.11.2026: GZ/LZ weiter schätzen, wo der Mini noch keine Werte hat (vor 20.11.)
-    if (EMIL.includes(e)) { for (let i = 0; i < d.n; i++) if (r[i] === null && (d.pu[i] ?? 0) >= 0.5 && i < d.n - 1) z[i] = 2; out[e] = z; continue; }
+    if (EMIL.includes(e)) { const ex = d.zu?.[VENTIL[e]]; for (let i = 0; i < d.n; i++) if (r[i] === null && (d.pu[i] ?? 0) >= 0.5 && i < d.n - 1 && !(ex && ex[i] !== null && ex[i] !== undefined)) z[i] = 2; out[e] = z; continue; }   // 30.11.2026: nur noch Rückfall ohne Anforderungs-Sensor
     // Basis gleitend (±36 h, je Stunde neu): Pumpe/Kurve/Thermostate verschieben den üblichen Abstand eines Kreises
     const ab = new Array(d.n).fill(null); for (let i = 0; i < d.n; i++) if (r[i] !== null && d.ref[i] !== null && (d.pu[i] ?? 0) >= 0.5 && !d.refLuecke?.[i]) ab[i] = r[i] - d.ref[i];
     const hw = Math.round(36 * 36e5 / BIN), blk = Math.max(1, Math.round(36e5 / BIN)), bas = new Array(d.n).fill(null);
@@ -150,12 +151,12 @@ const GIST_V = GIST.replace('data.json', 'verlauf.json');
 const FI = ['sensor.rl_bad_wand', 'sensor.rl_bad_fussboden', 'sensor.rl_dg_3', 'sensor.rl_dg_4', 'sensor.rl_yoga', 'sensor.rl_og_bad', 'sensor.rl_og_bad_wand', 'sensor.rl_og_flur',
   'sensor.rl_og_5', 'sensor.rl_og_6', 'sensor.rl_wz_1', 'sensor.rl_wz_2', 'sensor.rl_wohnzimmer', 'sensor.rl_wz_aussen', 'sensor.rl_wz_5', 'sensor.rl_wc', 'sensor.rl_flur',
   'sensor.cmi_hk_vorlauf', 'sensor.hk_ruecklauf', 'sensor.cmi_hk_durchfluss', 'sensor.wz_ventile_offen', 'sensor.wiga_ventile_offen', 'sensor.cmi_t_aussen',
-  'sensor.gz_ventile_offen', 'sensor.lz_ventile_offen', 'sensor.bad_dg_ventile_offen', 'sensor.bad_og_ventile_offen', 'sensor.yoga_ventile_offen'];   // 22.11.2026: Index 25 = Bad DG, 26 Bad OG, 27 Yoga + Flur O
+  'sensor.gz_ventile_offen', 'sensor.lz_ventile_offen', 'sensor.bad_dg_ventile_offen', 'sensor.bad_og_ventile_offen', 'sensor.yoga_ventile_offen', 'sensor.emil_ventile_offen'];   // 30.11.2026: Index 28 = Emil   // 22.11.2026: Index 25 = Bad DG, 26 Bad OG, 27 Yoga + Flur O
 // 06.11.2026 (Nutzer „Website zeigt altes Wärmebild“): Ventile WZ/WiGa als 0/1-Statistik (ventil_statistik.yaml) → wie im Dashboard „Ventil zu“
 const WEB_ZU = { 'switch.wz_antriebe': 'sensor.wz_ventile_offen', 'switch.wiga_antriebe': 'sensor.wiga_ventile_offen',
   'binary_sensor.gz_waermeanforderung': 'sensor.gz_ventile_offen', 'binary_sensor.lz_waermeanforderung': 'sensor.lz_ventile_offen',
   'binary_sensor.bad_dg_waermeanforderung': 'sensor.bad_dg_ventile_offen', 'binary_sensor.bad_og_waermeanforderung': 'sensor.bad_og_ventile_offen',
-  'binary_sensor.yoga_waermeanforderung': 'sensor.yoga_ventile_offen' };   // 20.11.2026: GZ/LZ (Minis an der Gira-Phase), SQL-Index 23/24
+  'binary_sensor.yoga_waermeanforderung': 'sensor.yoga_ventile_offen', 'binary_sensor.emil_waermeanforderung': 'sensor.emil_ventile_offen' };   // 20.11.2026: GZ/LZ (Minis an der Gira-Phase), SQL-Index 23/24
 function webOhneNamen() {
   for (const r of RAEUME) if (r[0] === 'Emils Zimmer') r[0] = 'Kinderzimmer';
   if (HT_ORT['Emils Zimmer']) { delete HT_ORT['Emils Zimmer']; HT_ORT['Kinderzimmer'] = 'Kinderzimmer'; }
@@ -580,10 +581,13 @@ function zeichne() {
         g.fillText(kz, X0 - 6, z.y + z.h / 2); g.textAlign = 'left'; } }
     if (!r) { g.fillStyle = '#232326'; g.fillRect(X0, z.y, X1 - X0, hy1); g.fillStyle = '#52525b'; g.textAlign = 'center'; g.fillText(daten ? 'noch kein Fühler' : '…', (X0 + X1) / 2, z.y + z.h / 2); }
     let sa = 0, sn = 0;
-    if (r) for (let i = iv; i < ib; i++) { const v = r[i], zg = zuGesch(z.k.e, i); if (v === null && zg !== 2) continue; const an = (daten.pu[i] ?? 0) >= 0.5, rl = daten.ref[i];
+    if (r) for (let i = iv; i < ib; i++) { const v = r[i], zg = zuGesch(z.k.e, i), an = (daten.pu[i] ?? 0) >= 0.5, rl = daten.ref[i];
+      if (v === null && zg !== 2 && an && !ventilZu(z.k.e, i)) continue;   // 30.11.2026 (Nutzer „grüne Schraffur fehlt“): Pumpe aus ohne Fühlerwert (Emil zu) = schraffiert statt Lücke
+      if (v === null && daten.pu[i] == null) continue;
       const xa = X(zeitAus(i)), xb = X(zeitAus(i + 1)); if (xb < X0 || xa > X1) continue;
       let col; if (an && (ventilZu(z.k.e, i) || zg === 2)) col = zuMuster(g);
       else if (an && zg === 1) col = zuMusterS(g);
+      else if (v === null) col = schraffur(g);
       else if (modus === 'abw') { const ql = qLog(z.k.e, i); if (!an) col = schraffur(g); else if (ql === null) col = '#2a2a2e'; else { col = farbeQL(ql); sa += ql; sn++; } }
       else { col = farbe(v); if (!an) g.globalAlpha = 0.45; }
       g.fillStyle = col; g.fillRect(Math.max(xa, X0), z.y, Math.min(xb, X1) - Math.max(xa, X0) + 0.6, hy1); g.globalAlpha = 1;
@@ -669,8 +673,8 @@ function zeichneLeiste(W) {
         const d = modus === 'abw' ? qLog(k.e, j) : v; if (d !== null) { a += d; n++; } }
       const zr = daten.zu?.[VENTIL[k.e]], zs = daten.zuS?.[k.e]; let zz = 0, zg = 0;
       for (let j = i; j < Math.min(i + st, daten.n); j++) { if (zr && zr[j] !== null && zr[j] < 0.5) zz++; if (zs && zs[j] === 2) zz++; else if (zs && zs[j] === 1) zg++; }
-      if (!n && !zz) continue;
-      g.fillStyle = zz >= st / 2 && an >= st / 2 ? zuMuster(g) : zg >= st / 2 && an >= st / 2 ? zuMusterS(g) : modus === 'abw' && an < st / 2 ? schraffur(g) : n ? (modus === 'abw' ? farbeQL(a / n) : farbe(a / n)) : '#2a2a2e';
+      if (!n && !zz && an >= st / 2) continue;   // 30.11.2026: Pumpe aus ohne Fühlerwert = schraffiert
+      g.fillStyle = zz >= st / 2 && an >= st / 2 ? zuMuster(g) : zg >= st / 2 && an >= st / 2 ? zuMusterS(g) : an < st / 2 && (modus === 'abw' || !n) ? schraffur(g) : n ? (modus === 'abw' ? farbeQL(a / n) : farbe(a / n)) : '#2a2a2e';
       g.fillRect(U(daten.t0 + i * BIN), 5 + zi * zh, Math.max(U(daten.t0 + (i + st) * BIN) - U(daten.t0 + i * BIN), 1), Math.max(zh - 0.5, 1)); } });
   g.font = '10px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
   for (let t = new Date(lo).setHours(24, 0, 0, 0); t < hi; t = new Date(t).setHours(24, 0, 0, 0)) { const d = new Date(t); g.strokeStyle = '#52525b'; g.beginPath(); g.moveTo(U(t) + 0.5, 2); g.lineTo(U(t) + 0.5, UH + 2); g.stroke();
