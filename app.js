@@ -1140,24 +1140,30 @@ function wpFensterDaten(d, v, s, k) {
   const kw = { wp: [], bw: [], ll: [] };
   for (const [b, a, c, e] of (v && v.pw) || []) { const t = b * 900000;
     if (a != null) kw.wp.push([t, a / 100]); if (c != null) kw.bw.push([t, c / 100]); if (e != null) kw.ll.push([t, e / 100]); }
-  // 06.11.2026 (Nutzer): LLWP-Fläche je Stunde nachträglich auf die Daikin-Cloud skalieren (wie Dashboard) – Schätzung (Rest L2) nachts ca. 2× zu hoch.
-  // v.lh = [Stunde (Unix-s/3600), kWh×100] aus den Jahreszählern; Stunde erst ab H+1:45 sicher gemeldet, bis dahin letzter Faktor (sonst 1).
-  { const cl = new Map(((v && v.lh) || []).map(([h, c]) => [h * 36e5, c / 100])), eh = new Map(), fk = new Map(); let fl = null;
-    for (const [t, x] of kw.ll) { const H = Math.floor(t / 36e5) * 36e5; eh.set(H, (eh.get(H) || 0) + x / 4); }
-    for (const H of [...eh.keys()].sort((p, q) => p - q)) { const e = eh.get(H), c = cl.get(H);
-      if (e > 0.03 && c != null && jetzt >= H + 36e5 + 27e5) { fl = Math.min(Math.max(c / e, 0), 2); fk.set(H, fl); } }
-    kw.ll = kw.ll.map(([t, x]) => { const H = Math.floor(t / 36e5) * 36e5; return [t, x * (fk.has(H) ? fk.get(H) : (fl ?? 1))]; }); }
+  // 01.12.2026 (Nutzer + Gemini-Entwurf): LLWP-Fläche = Daikin echt aus L2 statt Modell. pw-Spalte ll = Rest L2 (15-min-Mittel, W/10) nur wenn das Modell > 30 W, sonst null.
+  // Ruhe-Grundlinie = Minimum ±90 min (−0,1…0,15 kW), < 0,1 kW = Thermo-Aus → 0, max. 1,8 kW; Stunden mit Cloud 0,0 → 0 (Fremdlast).
+  // Energie = Cloud-Stunden (v.lh, SQL ordnet nach Abrufzeit: ⌊(t − 20 min)/1 h⌋ − 1 h), offene Stunden = Integral der Fläche.
+  // Regeln gleich wie Dashboard (vgs_daikin_wiga.js vgsCloudStunden/vgsDaikinL2, Karte „Wärmepumpen – Strom“) – bei Änderung alle drei anpassen.
+  let llE = [];
+  { const ts = kw.ll.map((p) => p[0]), vv = kw.ll.map((p) => p[1]), out = [];
+    for (let i = 0; i < ts.length; i++) { let b = Infinity; for (let j = i; j >= 0 && ts[j] >= ts[i] - 54e5; j--) b = Math.min(b, vv[j]); for (let j = i + 1; j < ts.length && ts[j] <= ts[i] + 54e5; j++) b = Math.min(b, vv[j]);
+      b = Math.max(-0.1, Math.min(b, 0.15)); const d = vv[i] - b; out.push([ts[i], d < 0.1 ? 0 : Math.min(d, 1.8)]); }
+    const cl = new Map(((v && v.lh) || []).map(([h, c]) => [h * 36e5, c / 100])); let bis = 0; for (const H of cl.keys()) bis = Math.max(bis, H + 36e5);
+    const p0 = (v && v.pw && v.pw.length) ? v.pw[0][0] * 9e5 : Infinity;
+    kw.ll = out.map(([t, x]) => { const H = Math.floor(t / 36e5) * 36e5; return [t, H < bis && !(cl.get(H) > 0) ? 0 : x]; });
+    llE = kw.ll.filter(([t]) => t >= bis).map(([t, x]) => [t, x * 0.25]); for (const [H, c] of cl) if (H < bis && H >= p0) llE.push([H + 27e5, c]); llE.sort((a, b) => a[0] - b[0]); }
   const tage = {};
   for (const t of tagesListe(s, k, d.h)) { const x = tage[t.d] = { wp: t.teile[0] + t.teile[1], bw: t.teile[2] + t.teile[3], gwp: t.teile[0], gbw: t.teile[2], ll: 0 }; }   // PV/Netz-Aufteilung je Tag aus warmepumpen_tageswerte (auch 22.–25.09. vorhanden)
   // Integral je Tag (kWh) aus den 15-min-Mitteln; LLWP-Tageswert nur daraus
-  const integ = {}; for (const n of ["wp", "bw", "ll"]) for (const [t, p] of kw[n]) { const kk = fwKey(t), x = integ[kk] = integ[kk] || { wp: 0, bw: 0, ll: 0 }; x[n] += p * 0.25; }
+  const integ = {}; for (const n of ["wp", "bw"]) for (const [t, p] of kw[n]) { const kk = fwKey(t), x = integ[kk] = integ[kk] || { wp: 0, bw: 0, ll: 0 }; x[n] += p * 0.25; }
+  for (const [t, e] of llE) { const kk = fwKey(t), x = integ[kk] = integ[kk] || { wp: 0, bw: 0, ll: 0 }; x.ll += e; }
   for (const [kk, x] of Object.entries(integ)) { const tg = tage[kk] = tage[kk] || { wp: 0, bw: 0, gwp: null, gbw: null, ll: 0 }; tg.ll = x.ll; }
   // Linie: Integral, je Tag auf die Zählerwerte skaliert (damit Linie und Kreis zur Tagessumme passen)
-  const kum = [], ende = [], alle = []; for (const n of ["wp", "bw", "ll"]) for (const [t, p] of kw[n]) alle.push([t, n, p]);
+  const kum = [], ende = [], alle = []; for (const n of ["wp", "bw"]) for (const [t, p] of kw[n]) alle.push([t, n, p]); for (const [t, e] of llE) alle.push([t, "ll", e]);
   alle.sort((a, b) => a[0] - b[0]); let tag = null, sum = 0, letzt = null;
   for (const [t, n, p] of alle) { const m = mn(t), kk = fwKey(t), i = integ[kk] || {}, tg = tage[kk] || {};
     if (m !== tag) { if (tag !== null) { const tn = tagPlus(tag, 1); kum.push([tn - 1, sum], [tn - 0.5, null]); ende.push([tn - 1, sum]); } tag = m; sum = 0; kum.push([m, 0]); }
-    const f = n === "ll" ? 1 : (i[n] > 0.05 && tg[n] > 0 ? tg[n] / i[n] : 1); sum += p * 0.25 * f; letzt = Math.min(t + 9e5, jetzt); kum.push([letzt, sum]); }
+    sum += n === "ll" ? p : p * 0.25 * (i[n] > 0.05 && tg[n] > 0 ? tg[n] / i[n] : 1); letzt = Math.min(t + 9e5, jetzt); kum.push([letzt, sum]); }
   if (tag !== null) { const tn = tagPlus(tag, 1); if (tn <= jetzt) ende.push([tn - 1, sum]); else ende.push([letzt, sum]); }
   return { kw, tage, kum, ende };
 }
