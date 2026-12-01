@@ -1150,7 +1150,10 @@ function wpFensterDaten(d, v, s, k) {
       b = Math.max(-0.1, Math.min(b, 0.15)); const d = vv[i] - b; out.push([ts[i], d < 0.1 ? 0 : Math.min(d, 1.8)]); }
     const cl = new Map(((v && v.lh) || []).map(([h, c]) => [h * 36e5, c / 100])); let bis = 0; for (const H of cl.keys()) bis = Math.max(bis, H + 36e5);
     const p0 = (v && v.pw && v.pw.length) ? v.pw[0][0] * 9e5 : Infinity;
-    kw.ll = out.map(([t, x]) => { const H = Math.floor(t / 36e5) * 36e5; return [t, H < bis && !(cl.get(H) > 0) ? 0 : x]; });
+    // 01.12.2026: Abgleich je Cloud-Stunde – L2 klar über Cloud (> 0,15 kWh, Fremdlast auf L2) → Fläche auf Cloud-Wert begrenzen (wie Dashboard)
+    const LH = new Map(); for (const [t, x] of out) { const H = Math.floor(t / 36e5) * 36e5; LH.set(H, (LH.get(H) || 0) + x * 0.25); }
+    kw.ll = out.map(([t, x]) => { const H = Math.floor(t / 36e5) * 36e5; if (H >= bis) return [t, x]; const c = cl.get(H), l = LH.get(H) || 0;
+      return [t, !(c > 0) ? 0 : (l - c > 0.15 ? x * c / l : x)]; });
     llE = kw.ll.filter(([t]) => t >= bis).map(([t, x]) => [t, x * 0.25]); for (const [H, c] of cl) if (H < bis && H >= p0) llE.push([H + 27e5, c]); llE.sort((a, b) => a[0] - b[0]); }
   const tage = {};
   for (const t of tagesListe(s, k, d.h)) { const x = tage[t.d] = { wp: t.teile[0] + t.teile[1], bw: t.teile[2] + t.teile[3], gwp: t.teile[0], gbw: t.teile[2], ll: 0 }; }   // PV/Netz-Aufteilung je Tag aus warmepumpen_tageswerte (auch 22.–25.09. vorhanden)
