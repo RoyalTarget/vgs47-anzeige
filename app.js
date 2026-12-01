@@ -1142,7 +1142,7 @@ function wpFensterDaten(d, v, s, k) {
     if (a != null) kw.wp.push([t, a / 100]); if (c != null) kw.bw.push([t, c / 100]); if (e != null) kw.ll.push([t, e / 100]); }
   // 01.12.2026 (Nutzer + Gemini-Entwurf): LLWP-Fläche = Daikin echt aus L2 statt Modell. pw-Spalte ll = Rest L2 (15-min-Mittel, W/10) nur wenn das Modell > 30 W, sonst null.
   // Ruhe-Grundlinie = Minimum ±90 min (−0,1…0,15 kW), < 0,1 kW = Thermo-Aus → 0, max. 1,8 kW; Stunden mit Cloud 0,0 → 0 (Fremdlast).
-  // Energie = Cloud-Stunden (v.lh, SQL ordnet nach Abrufzeit: ⌊(t − 20 min)/1 h⌋ − 1 h), offene Stunden = Integral der Fläche.
+  // Energie = Cloud-Stunden (v.lh, SQL ordnet nach Abrufzeit: ⌊(t − 8 min)/1 h⌋ − 1 h, 01.12.), offene Stunden = Integral der Fläche.
   // Regeln gleich wie Dashboard (vgs_daikin_wiga.js vgsCloudStunden/vgsDaikinL2, Karte „Wärmepumpen – Strom“) – bei Änderung alle drei anpassen.
   let llE = [];
   { const ts = kw.ll.map((p) => p[0]), vv = kw.ll.map((p) => p[1]), out = [];
@@ -1150,10 +1150,10 @@ function wpFensterDaten(d, v, s, k) {
       b = Math.max(-0.1, Math.min(b, 0.15)); const d = vv[i] - b; out.push([ts[i], d < 0.1 ? 0 : Math.min(d, 1.8)]); }
     const cl = new Map(((v && v.lh) || []).map(([h, c]) => [h * 36e5, c / 100])); let bis = 0; for (const H of cl.keys()) bis = Math.max(bis, H + 36e5);
     const p0 = (v && v.pw && v.pw.length) ? v.pw[0][0] * 9e5 : Infinity;
-    // 01.12.2026: Abgleich je Cloud-Stunde – L2 klar über Cloud (> 0,15 kWh, Fremdlast auf L2) → Fläche auf Cloud-Wert begrenzen (wie Dashboard)
+    // 01.12.2026: Abgleich je Cloud-Stunde – L2 klar über Cloud (> 0,20 kWh, Fremdlast auf L2; Gemini: sauberes Max +0,164) → Fläche auf Cloud-Wert begrenzen (wie Dashboard)
     const LH = new Map(); for (const [t, x] of out) { const H = Math.floor(t / 36e5) * 36e5; LH.set(H, (LH.get(H) || 0) + x * 0.25); }
     kw.ll = out.map(([t, x]) => { const H = Math.floor(t / 36e5) * 36e5; if (H >= bis) return [t, x]; const c = cl.get(H), l = LH.get(H) || 0;
-      return [t, !(c > 0) ? 0 : (l - c > 0.15 ? x * c / l : x)]; });
+      return [t, !(c > 0) ? 0 : (l - c > 0.2 ? x * c / l : x)]; });
     llE = kw.ll.filter(([t]) => t >= bis).map(([t, x]) => [t, x * 0.25]); for (const [H, c] of cl) if (H < bis && H >= p0) llE.push([H + 27e5, c]); llE.sort((a, b) => a[0] - b[0]); }
   const tage = {};
   for (const t of tagesListe(s, k, d.h)) { const x = tage[t.d] = { wp: t.teile[0] + t.teile[1], bw: t.teile[2] + t.teile[3], gwp: t.teile[0], gbw: t.teile[2], ll: 0 }; }   // PV/Netz-Aufteilung je Tag aus warmepumpen_tageswerte (auch 22.–25.09. vorhanden)
