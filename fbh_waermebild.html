@@ -7,7 +7,7 @@
 <!-- Fußbodenheizung: Rücklauf je Kreis als Wärmebild (30.09.2026). Zeilen = Kreise aus sensor.fbh_kreise (packages/fbh.yaml),
      Spalten = 10-min-Abschnitte. Modus „Abweichung“: Kreis-RL minus gemeinsamer RL an der PMG (blau = kälter = zu wenig
      Durchfluss/langes Rohr, rot = wärmer = zu viel Durchfluss), grau = am Mittel ±0,4 K, grün-schwarz schraffiert = Heizkreispumpe aus, gelb-schwarz = Ventil zu (2PM) (seit 03.11.2026). Modus „Temperatur“: 20–35 °C.
-     02.12.2026 Einheitliche Zeitwahl Stufe 3 (Themen/Dashboard.md): Knöpfe 24 h · 48 h · 7 Tage · 14 Tage (24 h erst ab 480 px), ↺ 48 h statt „↦ Jetzt“.
+     02.12.2026 Einheitliche Zeitwahl Stufe 3 (Themen/Dashboard.md): Knöpfe 24 h · 48 h · 7 Tage · 14 Tage (24 h erst ab 480 px), ↺ 48 h statt „↦ Jetzt“. Knöpfe links, Titel danach (Nutzer 02.12. 9:40, wie alle Karten).
      Daten live aus dem Elternfenster (HA-iframe, gleiche Herkunft): history/history_during_period, 14 Tage.
      Bedienung wie die übrigen Leisten: im Feld ziehen = blättern, Leiste unten: Rahmen ziehen = verschieben, gelbe Griffe =
      zoomen, daneben tippen = springen, Doppelklick/-tippen = Standard (48 h bis jetzt).
@@ -21,7 +21,7 @@
   :root { --bg: #1c1c1c; --fg: #e5e7eb; --grau: #9ca3af; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 12px system-ui, -apple-system, sans-serif; overflow: hidden; }
   #kopf { display: flex; align-items: center; gap: 6px; padding: 6px 10px 0; height: 26px; box-sizing: border-box; }
-  #kopf .t { color: var(--grau); flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #kopf .t { margin-left: 4px; color: var(--grau); flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #kopf button { background: #27272a; color: var(--fg); border: 1px solid #52525b; border-radius: 6px; padding: 2px 8px; font: inherit; cursor: pointer; }
   #kopf button.an { background: #3f3f46; border-color: #e5e7eb; }
   #jetzt[hidden], #kopf .zw button[hidden] { display: none; }
@@ -45,9 +45,9 @@
 </style>
 </head>
 <body>
-<div id="kopf"><span class="t" id="titel">Rücklauf je Kreis</span> <span id="tinfo" class="ti" title="">ⓘ</span>
-  <span class="zw" id="zw"><button data-h="24" class="breit">24 h</button><button data-h="48">48 h</button><button data-h="168">7 Tage</button><button data-h="336">14 Tage</button></span>
+<div id="kopf"><span class="zw" id="zw"><button data-h="24" class="breit">24 h</button><button data-h="48">48 h</button><button data-h="168">7 Tage</button><button data-h="336">14 Tage</button></span>
   <button id="jetzt" hidden title="zurück zu 48 h bis jetzt">↺ 48 h</button>
+  <span class="t" id="titel">Rücklauf je Kreis</span> <span id="tinfo" class="ti" title="">ⓘ</span>
   <button id="m_abw" class="an" hidden title="Rücklauf je Kreis gegen den Gesamt-Rücklauf an der Pumpe (PMG)">Abweichung</button>
   <button id="m_temp" hidden title="Rücklauftemperatur 20–35 °C">Temperatur</button></div>
 <canvas id="feld"></canvas>
