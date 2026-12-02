@@ -45,28 +45,131 @@
     #simKurve { height: 46px; margin: 4px 0 0; } #sim .erkl { display: none; }
     body.sim #legende { display: none; }
   }
+  .ik { display: inline-block; vertical-align: -3px; margin-right: 4px; }
+  #sim button svg { display: block; margin: auto; pointer-events: none; } #knoepfe button svg { pointer-events: none; }
+  #sim button { min-width: 28px; }
   #legende { position: absolute; right: 10px; top: 8px; font-size: 11px; color: var(--grau); text-align: right; pointer-events: none; text-shadow: 0 1px 2px #000; }
   #legende .bar { width: 120px; height: 8px; border-radius: 4px; margin: 3px 0 2px auto; background: linear-gradient(90deg, #1e293b, #b45309, #facc15, #fef9c3); }
+  /* FBH-Röntgenansicht (Entwurf 02.12.2026) */
+  #knoepfe button { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+  #knoepfe button#zfbh.an { background: #f97316; color: #fff; border-color: #fb923c; }
+  #knoepfe button svg { width: 16px; height: 16px; display: block; }
+  body.fbh #hinweis { display: none; }
+  body.fbh #legende .bar { background: linear-gradient(90deg, #334155, #9a3412, #ea580c, #f59e0b, #fef08a); }
+  #legende .fleg { margin-top: 4px; display: flex; flex-direction: column; gap: 2px; align-items: flex-end; font-size: 10px; }
+  #legende .fleg .fl { display: inline-flex; align-items: center; gap: 5px; }
+  #legende .sw { display: inline-block; width: 14px; height: 9px; border-radius: 2px; vertical-align: -1px; }
+  #legende .sw.zu-ex { background: repeating-linear-gradient(45deg, #18181b 0 3px, #facc15 3px 5px); border: 1px solid #facc15; }
+  #legende .sw.zu-ge { background: repeating-linear-gradient(45deg, #1c1c1f 0 3px, rgba(250,204,21,.48) 3px 5px); border: 1px dashed #38bdf8; }
+  #legende .sw.ge-of { background: rgba(234,88,12,.65); border: 1px dashed #7dd3fc; }
+  #fbhBar { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 210px); background: rgba(17,20,27,.92); border: 1px solid #3f4856;
+            border-radius: 10px; padding: 6px 8px; box-shadow: 0 4px 16px rgba(0,0,0,.55); z-index: 4; font-size: 12px; backdrop-filter: blur(6px); }
+  #fbhBar[hidden] { display: none; }
+  #fbhBar .z { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  #fbhBar .zw { display: inline-flex; gap: 4px; align-items: center; }
+  #fbhBar button { background: #232833; color: var(--fg); border: 1px solid #475569; border-radius: 999px; height: 26px; padding: 0 9px; font: 500 11.5px system-ui, -apple-system, sans-serif; cursor: pointer; white-space: nowrap; }
+  #fbhBar .zw button.an { background: #facc15; color: #111; border-color: #facc15; font-weight: 600; }
+  #fbhBar button.opt.an { background: #3f4856; border-color: #cbd5e1; color: #fff; }
+  #fbhBar .sep { width: 1px; height: 16px; background: #3f4856; margin: 0 2px; }
+  #fbhBar .sub { margin-top: 5px; font-size: 10.5px; color: var(--grau); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; line-height: 1.35; }
+  #fbhBar .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 3px; vertical-align: 0; }
+  #fbhBar .ring { display: inline-block; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid #93c5fd; margin-right: 3px; vertical-align: -1px; box-sizing: border-box; }
+  #fbhCard { position: absolute; left: 8px; bottom: 86px; width: 310px; max-width: calc(100% - 16px); background: rgba(17,20,27,.96); border: 1px solid #52525b;
+             border-radius: 10px; padding: 9px 11px; box-shadow: 0 6px 22px rgba(0,0,0,.65); z-index: 6; font-size: 12px; line-height: 1.48; backdrop-filter: blur(8px); }
+  #fbhCard[hidden] { display: none; }
+  #fbhCard .hd { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  #fbhCard .hd .n { font-weight: 700; font-size: 13.5px; flex: 1 1 auto; }
+  #fbhCard .hd button { background: #27272a; color: var(--fg); border: 1px solid #52525b; border-radius: 6px; width: 26px; height: 24px; font-size: 13px; cursor: pointer; padding: 0; line-height: 1; }
+  #fbhCard .row { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid rgba(255,255,255,.07); padding: 3px 0; }
+  #fbhCard .row .k { color: var(--grau); }
+  #fbhCard .row .v { font-weight: 600; text-align: right; }
+  #fbhCard .badge { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 999px; margin-left: 4px; vertical-align: 1px; }
+  #fbhCard .b-auf { background: rgba(249,115,22,.22); color: #fdba74; border: 1px solid #f97316; }
+  #fbhCard .b-zu { background: rgba(250,204,21,.18); color: #fde047; border: 1px solid #facc15; }
+  #fbhCard .b-ge { background: rgba(56,189,248,.16); color: #7dd3fc; border: 1px dashed #38bdf8; }
+  #fbhCard .b-aus { background: rgba(34,197,94,.16); color: #86efac; border: 1px solid #22c55e; }
+  #tip { max-width: 285px; }
+  #tip .badge { display: inline-block; font-size: 10px; font-weight: 600; padding: 0 5px; border-radius: 999px; margin-left: 4px; }
+  #tip .b-auf { background: rgba(249,115,22,.22); color: #fdba74; border: 1px solid #f97316; }
+  #tip .b-zu { background: rgba(250,204,21,.18); color: #fde047; border: 1px solid #facc15; }
+  #tip .b-ge { background: rgba(56,189,248,.16); color: #7dd3fc; border: 1px dashed #38bdf8; }
+  #tip .b-aus { background: rgba(34,197,94,.16); color: #86efac; border: 1px solid #22c55e; }
+  @media (max-width: 560px) {
+    #fbhBar { left: 6px; right: 6px; bottom: 42px; max-width: none; padding: 5px 6px; }
+    #fbhBar .z { flex-wrap: nowrap; gap: 3px; }
+    #fbhBar .zw { gap: 3px; }
+    #fbhBar button { height: 28px; padding: 0 7px; font-size: 11px; }
+    #fbhBar .ltxt { display: none; }
+    #fbhBar .sep { margin: 0 1px; }
+    #fbhBar .sub { display: none; }
+    #fbhCard { left: 6px; right: 6px; width: auto; bottom: 88px; padding: 8px 10px; font-size: 11.5px; }
+    body.fbh #kopf { right: 8px; font-size: 12px; }
+    body.fbh #kopf b { font-size: 14px; }
+    body.fbh #kopf3 { display: block; max-width: 58%; }
+    body.fbh #legende { top: 68px; right: 8px; font-size: 9.5px; }
+    body.fbh #legende .bar { width: 82px; height: 6px; }
+    body.fbh.fbh-card #legende { display: none; }
+  }
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="kopf"><b>☀️ PV jetzt –</b><br><span class="g" id="kopf2"></span><br><span id="kopf3"></span></div>
+<div id="kopf"><b>PV jetzt –</b><br><span class="g" id="kopf2"></span><br><span id="kopf3"></span></div>
 <div id="legende">Leistung je Modul<div class="bar"></div>0 · · · 425 W</div>
 <div id="hinweis">Ziehen = drehen · Modul antippen/zeigen = Werte</div>
 <div id="sim" hidden>
-  <div class="z z1"><button id="simZurueck" title="1 Woche zurück">‹</button><span id="simTag"></span><button id="simVor" title="1 Woche vor">›</button>
+  <div class="z z1"><button id="simZurueck" title="1 Woche zurück"></button><span id="simTag"></span><button id="simVor" title="1 Woche vor"></button>
     <button data-d="3-21">21.3.</button><button data-d="6-21">21.6.</button><button data-d="heute">heute</button><button data-d="12-21">21.12.</button>
-    <button id="simZu" title="zurück zu jetzt">✕</button></div>
+    <button id="simZu" title="zurück zu jetzt"></button></div>
   <canvas id="simKurve"></canvas>
-  <div class="z"><button id="simKlein" title="Leiste ausblenden (☀ holt sie zurück)">▾</button><button id="simPlay" title="Tag abspielen">▶</button><input type="range" id="simMin" min="0" max="1435" step="5"><span id="simZeit"></span></div>
+  <div class="z"><button id="simKlein" title="Leiste ausblenden (Sonnen-Knopf holt sie zurück)"></button><button id="simPlay" title="Tag abspielen"></button><input type="range" id="simMin" min="0" max="1435" step="5"><span id="simZeit"></span></div>
   <div id="simInfo"></div>
 </div>
-<div id="knoepfe"><button id="zsonne" title="Sonnenstand einstellen (Datum + Uhrzeit)">☀</button><button id="zin" title="näher">+</button><button id="zout" title="weiter">−</button><button id="zmerk" title="Diese Ansicht als Startansicht merken">📌</button><button id="zreset" title="Zur Startansicht (Doppelklick: Standard)">⟲</button></div>
+<div id="fbhCard" hidden></div>
+<div id="fbhBar" hidden>
+  <div class="z">
+    <span class="zw" id="fbhEtagen"><button data-e="alle" class="an">Alle</button><button data-e="DG">DG</button><button data-e="OG">OG</button><button data-e="EG">EG</button><button data-e="KG">KG</button></span>
+    <span class="sep"></span>
+    <button id="fbhFaecher" class="opt" title="Geschosse vertikal auffächern">↕<span class="ltxt"> Fächer</span></button>
+    <button id="fbhModus" class="opt" title="Farbe nach Wärme (3 h) oder Rücklauf °C">RL<span class="ltxt"> °C</span></button>
+    <button id="fbhSchilder" class="opt an" title="Raum-Schilder ein-/ausblenden">🏷<span class="ltxt"> Schilder</span></button>
+    <button id="fbhZu" style="margin-left:auto" title="Röntgenansicht beenden">✕</button>
+  </div>
+  <div class="sub">
+    <span><i class="dot" style="background:#22c55e"></i>passt</span>
+    <span><i class="dot" style="background:#f97316"></i>zu warm</span>
+    <span><i class="dot" style="background:#3b82f6"></i>zu kühl</span>
+    <span><i class="ring"></i>bewusst kühl / kein Fühler</span>
+    <span>· Kreis antippen = Details</span>
+  </div>
+</div>
+<div id="knoepfe"><button id="zfbh" style="display:none" title="FBH-Röntgenansicht (Fußbodenheizung im Haus)"></button><button id="zsonne" title="Sonnenstand einstellen (Datum + Uhrzeit)"></button><button id="zin" title="näher"></button><button id="zout" title="weiter"></button><button id="zmerk" title="Diese Ansicht als Startansicht merken"></button><button id="zreset" title="Zur Startansicht (Doppelklick: Standard)"></button></div>
 <div id="tip"></div>
 <script type="module">
 import * as THREE from './lib/three.module.min.js';
 import { OrbitControls } from './lib/OrbitControls.js';
+
+// ---------- Linien-Icons (02.12.2026, Nutzer: „durchgängig wie im Küchen-Panel“) – Stil wie vgs_kueche.js ICON: viewBox 24, Strich 1,8, rund ----------
+const ICON = {
+  sonne: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+  fbh: '<path d="M4 7h12a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h12"/><path d="M4 4v16M20 4v16" opacity=".45"/>',   // Heizschlange (Gemini)
+  plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>',
+  pin: '<path d="M12 16v6M8 3h8l-1.5 6 3.5 3.5v1.5H6V12.5L9.5 9z"/>', ok: '<path d="M5 12l5 5 9-10"/>',
+  zurueck: '<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5"/>',
+  play: '<path d="M7 4.5l12 7.5-12 7.5z"/>', pause: '<path d="M8 5v14M16 5v14"/>',
+  zu: '<path d="M6 6l12 12M18 6L6 18"/>', ein: '<path d="M6 9l6 6 6-6"/>', links: '<path d="M15 5l-7 7 7 7"/>', rechts: '<path d="M9 5l7 7-7 7"/>',
+  fenster: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/>',
+  wp: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="4"/><path d="M9 8v8M5 12h8M16 9h2M16 12h2M16 15h2"/>',
+  tuer: '<path d="M4 21h16M6 21V3h8v18M14 5l5 2v14M11 12v1"/>',
+  wind: '<path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h8"/>',
+  faecher: '<path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/>', tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>',
+  schatten: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 7h6.5M12 11h9M12 15h8M12 19h4.5"/>' };
+const ic = (n, c = 'currentColor', g = 16) => `<svg class="ik" width="${g}" height="${g}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[n] || ''}</svg>`;
+for (const [id, n] of [['zfbh', 'fbh'], ['zsonne', 'sonne'], ['zin', 'plus'], ['zout', 'minus'], ['zmerk', 'pin'], ['zreset', 'zurueck'],
+  ['simZurueck', 'links'], ['simVor', 'rechts'], ['simZu', 'zu'], ['simKlein', 'ein'], ['simPlay', 'play'], ['fbhZu', 'zu']]) { const b = document.getElementById(id); if (b) b.innerHTML = ic(n); }
+{ const f = document.getElementById('fbhFaecher'), sc = document.getElementById('fbhSchilder');
+  if (f) f.innerHTML = ic('faecher') + '<span class="ltxt"> Fächer</span>'; if (sc) sc.innerHTML = ic('tag') + '<span class="ltxt"> Schilder</span>'; }
+const kopfTitel = (n, c, txt) => { document.querySelector('#kopf b').innerHTML = ic(n, c, 18) + txt; };
 
 // ---------- Maße (Bauplan) – Hauskoordinaten: x entlang First (0 = Wand zu Nr. 45 / NO, 6 = Südwest-Giebel),
 // y quer (0 = Gartenseite SO, 9.5 = Straßenseite NW), z Höhe über EG-Fußboden ----------
@@ -278,7 +381,8 @@ const WG = { x0: 0.04, x1: B - 0.04, y: -4.0, zh: 3.25, zv: 2.45 };   // zh 2,85
   for (let i = 0; i < 8; i++) if (i < 2 || i > 5) { const r = BR + 0.05; kiste(MX(i) + 0.035, MX(i + 1) - 0.035, WG.y - 0.02, WG.y + 0.02, r, r + 0.06, matWeiss); }   // Flügel unten (Tür 6 klappt)
   kiste(WG.x0, WG.x1, WG.y - 0.02, WG.y + 0.08, WG.zv - 0.1, WG.zv, matWeiss);                    // Rähm vorne
   kiste(TX[0], TX[1], WG.y - 0.02, WG.y + 0.02, 2.25, 2.3, matWeiss);                              // Kämpfer über den Türen (bleibt beim Öffnen stehen)
-  kiste(2.6, 3.4, -0.25, -0.02, 2.2, 2.5, matWeiss);
+  kiste(2.84, 3.67, -0.25, -0.02, 2.52, 2.97, matWeiss);   // Daikin-Innengerät (Foto Nutzer 02.12.2026): ~0,8 m breit, gut über der WZ-Öffnung, knapp unter dem Dachanschluss
+  kiste(3.64, 3.74, -0.12, -0.02, 2.97, WG.zh, matWeiss);   // Leitungskanal vom Gerät nach oben
   kiste(WG.x0, WG.x0 + 0.32, -2.1, -0.3, 0, 2.35, new THREE.MeshStandardMaterial({ color: 0x8b6b4a, roughness: 0.9 }));   // Bücherregal mit Tintin-Vitrine an der Wand zu Nr. 45
   kiste(WG.x0, WG.x0 + 0.45, -3.3, -0.3, 0, 0.45, matWeiss);   // Bank/Regal unten (Bücher unten)                                               // Daikin-Innengerät WiGa oben an der Hauswand
 }
@@ -316,7 +420,7 @@ const DKX = [B + 0.12, B + 0.12 + 0.408], DKY = [4.75 - 0.487, 4.75 + 0.487], DK
 kiste(DKX[0], DKX[1], DKY[0], DKY[1], DKZ, DKZ + 0.734, new THREE.MeshStandardMaterial({ color: 0xe5e7eb, roughness: 0.5 }));
 // 23.11.2026 (Nutzer): Daikin-Innengeräte sichtbar – WiGa: Luftstrom vom Innengerät in den Raum (rot heizt, blau kühlt);
 // Dachspitz + Emil: kleine Plakette außen am Raum. Außengerät-Fahne läuft mit der Summe aller drei (sensor.klima_leistung_geschatzt).
-const luftWG = pfeil([3.0, -0.3, 2.25], [0, -1, -0.55], 1.8, 0xef4444, 0.18, 0.6);
+const luftWG = pfeil([3.25, -0.3, 2.6], [0, -1, -0.55], 1.8, 0xef4444, 0.18, 0.6);
 function plakette(pos) { const c = document.createElement('canvas'); c.width = 320; c.height = 72; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); sp.scale.set(1.9, 1.9 * 72 / 320, 1); sp.position.copy(P(...pos)); sp.renderOrder = 11; sp.visible = false; inner.add(sp); ETIKETTEN.push(sp);
   sp.userData.malen = (txt, farbe) => { const g = c.getContext('2d'); g.clearRect(0, 0, 320, 72); g.fillStyle = 'rgba(17,20,24,0.85)'; g.strokeStyle = farbe; g.lineWidth = 4;
@@ -596,11 +700,26 @@ function tagesfarben(el) {
 
 // ---------- Daten ----------
 const GIST = 'https://gist.githubusercontent.com/RoyalTarget/f9832b91288808b13a203ac1635b6232/raw/data.json';
+const GIST_V = GIST.replace('data.json', 'verlauf.json');
 let quelle = 'ha';
-function haZustaende() { try { const h = parent !== window && parent.document.querySelector('home-assistant')?.hass; if (h && h.states) return h.states; } catch (e) {} return null; }
+const FBH = { an: false, etage: 'alle', faecher: false, modus: 'w', schilder: true, wahl: null, hover: null, zielY: null, daten: null, webFh: null };
+const SNAP = { geladen: false, states: null, zeit: null };
+async function ladeSnap() {
+  if (SNAP.geladen) return SNAP.states;
+  SNAP.geladen = true;
+  const Q = new URLSearchParams(location.search);
+  const lokal = Q.get('snap') === '1';   // Test-Schnappschuss nur auf Wunsch (Claude 02.12.2026)
+  if (!lokal || Q.get('live') === '1') return null;
+  try { const r = await fetch('./ha_snapshot.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); SNAP.states = j.states || null; SNAP.zeit = j.captured_at || null; } } catch (e) {}
+  return SNAP.states;
+}
+const nm = (t) => quelle === 'web' ? t : String(t).replace(/Kinderzimmer/g, 'Emil').replace(/KiZi/g, 'Emil');   // Dashboard „Emil“, Website ohne Namen (Regel 22.10.2026)
+function haZustaende() { try { const h = parent !== window && parent.document.querySelector('home-assistant')?.hass; if (h && h.states) return h.states; } catch (e) {} return SNAP.states || null; }
 async function werte() {
+  if (!haZustaende()) await ladeSnap();
   const st = haZustaende();
-  if (st) { quelle = 'ha'; const w = (e) => { const x = e && st[e]; if (!x) return null; let v = parseFloat(x.state); if (isNaN(v)) return null;
+  if (st) { quelle = SNAP.states && !(parent !== window && (() => { try { return !!parent.document.querySelector('home-assistant')?.hass?.states; } catch (e) { return false; } })()) ? 'snap' : 'ha';
+    const w = (e) => { const x = e && st[e]; if (!x) return null; let v = parseFloat(x.state); if (isNaN(v)) return null;
       const u = x.attributes?.unit_of_measurement; if (u === 'Wh') v /= 1000; if (u === 'kW') v *= 1000; return v; }; return w; }
   quelle = 'web';
   if (!werte.cache || Date.now() - werte.cache.t > 25000) { try { const r = await fetch(GIST + '?t=' + Date.now(), { cache: 'no-store' }); werte.cache = { t: Date.now(), d: await r.json() }; } catch (e) {} }
@@ -625,35 +744,37 @@ async function aktualisieren() {
   const Q = new URLSearchParams(location.search);
   const wpW = w('sensor.wp_leistung_elektrisch_gesamt'), dkW = w('sensor.klima_leistung_geschatzt');
   const abt = st && st['sensor.wolf_operating_mode_heater'] && st['sensor.wolf_operating_mode_heater'].state === 'Abtaubetrieb';
-  fahneWP.visible = Q.has('an') ? Q.get('an').includes('wp') : (wpW ?? 0) > 150; fahneWP.userData.farbe(abt ? 0xf59e0b : 0x60a5fa);
-  fahneDK.visible = Q.has('an') ? Q.get('an').includes('dk') : (dkW ?? 0) > 50;
+  fahneWP.visible = !FBH.an && (Q.has('an') ? Q.get('an').includes('wp') : (wpW ?? 0) > 150); fahneWP.userData.farbe(abt ? 0xf59e0b : 0x60a5fa);
+  fahneDK.visible = !FBH.an && (Q.has('an') ? Q.get('an').includes('dk') : (dkW ?? 0) > 50);
   // Daikin innen: läuft = geschätzte Leistung > 50 W; Modus aus climate.* (nur HA), sonst neutral
   const modus = (e) => { const x = st && st[e]; return x ? x.state : null; };
   const dk = [['WiGa', 'sensor.klima_wintergarten_leistung_geschatzt', 'climate.wintergarten_room_temperature'], ['Dachspitz', 'sensor.klima_dachspitz_leistung_geschatzt', 'climate.dachspitz_room_temperature'],
-    ['Emil', 'sensor.klima_emil_leistung_geschatzt', 'climate.emil_room_temperature']].map(([n, p, c]) => { const m = Q.get('dk_' + n.toLowerCase()) || modus(c);
+    ['Emil', 'sensor.klima_emil_leistung_geschatzt', 'climate.emil_room_temperature']].map(([n0, p, c]) => { const m = Q.get('dk_' + n0.toLowerCase()) || modus(c), n = quelle === 'web' && n0 === 'Emil' ? 'Kinderzimmer' : n0;
       const an = Q.has('dk_' + n.toLowerCase()) || (w(p) ?? 0) > 50; return { n, an, m, f: m === 'cool' ? 0x3b82f6 : m === 'heat' ? 0xef4444 : m === 'fan_only' ? 0x9ca3af : 0xe5e7eb,
         txt: m === 'cool' ? 'kühlt' : m === 'heat' ? 'heizt' : m === 'dry' ? 'trocknet' : m === 'fan_only' ? 'lüftet' : 'läuft' }; });
-  luftWG.visible = dk[0].an; luftWG.userData.farbe(dk[0].f);
-  for (const [sp, d] of [[plDach, dk[1]], [plEmil, dk[2]]]) { sp.visible = d.an; if (d.an) sp.userData.malen(`Daikin ${d.n} ${d.txt}`, '#' + new THREE.Color(d.f).getHexString()); }
+  luftWG.visible = !FBH.an && dk[0].an; luftWG.userData.farbe(dk[0].f);
+  for (const [sp, d] of [[plDach, dk[1]], [plEmil, dk[2]]]) { sp.visible = !FBH.an && d.an; if (d.an) sp.userData.malen(`Daikin ${d.n} ${d.txt}`, '#' + new THREE.Color(d.f).getHexString()); }
   const wx = st && st['weather.forecast_home'], wq = Q.get('wind');
-  const wAus = wq ? +wq.split(',')[0] : (quelle === 'ha' && wx ? Number(wx.attributes?.wind_bearing) : null), wKmh = wq ? +wq.split(',')[1] : (quelle === 'ha' && wx ? Number(wx.attributes?.wind_speed) : null);
-  windSetzen(Number.isFinite(wAus) ? wAus : null, Number.isFinite(wKmh) ? wKmh : null);
+  const wAus = wq ? +wq.split(',')[0] : ((quelle === 'ha' || quelle === 'snap') && wx ? Number(wx.attributes?.wind_bearing) : null), wKmh = wq ? +wq.split(',')[1] : ((quelle === 'ha' || quelle === 'snap') && wx ? Number(wx.attributes?.wind_speed) : null);
+  windSetzen(!FBH.an && Number.isFinite(wAus) ? wAus : null, !FBH.an && Number.isFinite(wKmh) ? wKmh : null);
   const lt = lichterTueren(st, Q);
+  if (FBH.an) { await fbhAktualisieren(); return; }
   const s = sonneSetzen(); let fText = '';
   for (const [seite, ent] of Object.entries(FENSTER)) { const f = FLUEGEL[seite], x = ent && st && st[ent];
     const pos = x ? Math.max(0, Math.min(Number(x.attributes?.current_position ?? (x.state === 'open' ? 100 : 0)) || 0, 100)) : 0;
-    f.pos = pos; f.soll = f.max * pos / 100; if (pos > 0) fText += `${fText ? ' · ' : ''}🪟 ${seite === 'west' ? 'West' : 'Ost'} ${pos} %`; }
+    f.pos = pos; f.soll = f.max * pos / 100; if (pos > 0) fText += `${fText ? ' · ' : ''}${ic('fenster', '#93c5fd', 14)}${seite === 'west' ? 'West' : 'Ost'} ${pos} %`; }
   if (Object.values(FLUEGEL).some((f) => Math.abs(f.soll - f.ist) > 0.001)) anfordern();
-  document.querySelector('#kopf b').textContent = `☀️ PV jetzt ${zahl(summe / 1000, 2)} kW`;
-  document.getElementById('kopf2').textContent = `heute ${zahl(heute, 1)} kWh · Sonne ${s.el > 0 ? zahl(s.el) + '° hoch, aus ' + himmel(s.az) : 'unter dem Horizont'}${quelle === 'web' ? ' · Stand ≤ 1 min' : ''}`;
+  kopfTitel('sonne', '#facc15', `PV jetzt ${zahl(summe / 1000, 2)} kW`);
+  document.getElementById('kopf2').textContent = `heute ${zahl(heute, 1)} kWh · Sonne ${s.el > 0 ? zahl(s.el) + '° hoch, aus ' + himmel(s.az) : 'unter dem Horizont'}${quelle === 'web' ? ' · Stand ≤ 1 min' : quelle === 'snap' && SNAP.zeit ? ' · Schnappschuss ' + SNAP.zeit.slice(8, 10) + '.' + SNAP.zeit.slice(5, 7) + '. ' + SNAP.zeit.slice(11, 16) : ''}`;
   { const g = []; if (fahneWP.visible) g.push(abt ? 'WP taut ab' : 'WP läuft');
     const dl = dk.filter((d) => d.an).map((d) => `${d.n} ${d.txt}`); if (dl.length) g.push('Daikin ' + dl.join(', '));
-    if (g.length) fText += `${fText ? ' · ' : ''}♨️ ${g.join(' · ')}`; }
-  if (lt.tueren.length) fText += `${fText ? ' · ' : ''}🚪 offen: ${lt.tueren.join(', ')}`;
+    if (g.length) fText += `${fText ? ' · ' : ''}${ic('wp', '#fca5a5', 14)}${g.join(' · ')}`; }
+  if (lt.tueren.length) fText += `${fText ? ' · ' : ''}${ic('tuer', '#fdba74', 14)}offen: ${lt.tueren.join(', ')}`;
   if (windPfeil.visible) { const g = ((Math.round(wAus / 10) * 10 % 360) + 360) % 360 || 360, kt = Math.round(wKmh / 1.852);
-    fText += `${fText ? ' · ' : ''}💨 Wind ${kt < 1 ? 'still' : String(g).padStart(3, '0') + '° / ' + kt + ' kt'} (${zahl(wKmh)} km/h aus ${himmel(((wAus % 360) + 360) % 360)})`; }
+    fText += `${fText ? ' · ' : ''}${ic('wind', '#cbd5e1', 14)}Wind ${kt < 1 ? 'still' : String(g).padStart(3, '0') + '° / ' + kt + ' kt'} (${zahl(wKmh)} km/h aus ${himmel(((wAus % 360) + 360) % 360)})`; }
   if (SIM.an) { simAnwenden(); return; }
-  document.getElementById('kopf3').textContent = fText;   // Fenster eigene Zeile (06.10.2026: kollidierte am iPhone mit der Legende)
+  document.getElementById('zfbh').style.display = quelle === 'web' ? 'none' : '';   // FBH-Röntgen nur im HA-Dashboard (Claude 02.12.2026)
+  document.getElementById('kopf3').innerHTML = fText;   // Fenster eigene Zeile (06.10.2026: kollidierte am iPhone mit der Legende)
   anfordern();   // neue Farben/Schilder/Sonnenstand zeichnen
 }
 const himmel = (az) => ['N', 'NO', 'O', 'SO', 'S', 'SW', 'W', 'NW'][Math.round(az / 45) % 8];
@@ -662,8 +783,11 @@ const himmel = (az) => ['N', 'NO', 'O', 'SO', 'S', 'SW', 'W', 'NW'][Math.round(a
 const tip = document.getElementById('tip'), ray = new THREE.Raycaster(), maus = new THREE.Vector2();
 let hover = null;
 function treffer(ev) { const r = cv.getBoundingClientRect(); maus.set((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1);
-  ray.setFromCamera(maus, cam); const t = ray.intersectObjects(module, false)[0]; return t ? (t.object.userData.geplant ? 'geplant:' + t.object.userData.key : t.object.userData.key) : null; }
+  ray.setFromCamera(maus, cam);
+  if (FBH.an) return fbhTreffer(ray);
+  const t = ray.intersectObjects(module, false)[0]; return t ? (t.object.userData.geplant ? 'geplant:' + t.object.userData.key : t.object.userData.key) : null; }
 function zeigeTip(key, ev) {
+  if (FBH.an) { fbhHover(key, ev); return; }
   for (const m of module) m.scale.setScalar(key && (m.userData.geplant ? 'geplant:' : '') + m.userData.key === key ? 1.03 : 1);
   if (!key) { tip.style.display = 'none'; return; }
   if (key.startsWith('geplant:')) { const f = F[key.slice(8)];
@@ -683,13 +807,14 @@ cv.addEventListener('pointermove', (ev) => { if (ev.pointerType === 'mouse' && !
 cv.addEventListener('pointerleave', () => { zeigeTip(null); });
 let down = null;
 cv.addEventListener('pointerdown', (ev) => { down = [ev.clientX, ev.clientY]; });
-cv.addEventListener('pointerup', (ev) => { if (down && Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) < 6 && ev.pointerType !== 'mouse') zeigeTip(treffer(ev), ev); down = null; });
+cv.addEventListener('pointerup', (ev) => { if (down && Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) < 6) {
+  if (FBH.an) fbhKlick(treffer(ev)); else if (ev.pointerType !== 'mouse') zeigeTip(treffer(ev), ev); } down = null; });
 document.getElementById('zin').onclick = () => { cam.position.lerp(controls.target, 0.2); controls.update(); };
 document.getElementById('zout').onclick = () => { cam.position.sub(controls.target).multiplyScalar(1.25).add(controls.target); controls.update(); };
 document.getElementById('zreset').onclick = () => reset();
 document.getElementById('zreset').ondblclick = () => { try { localStorage.removeItem('pv3d_blick'); } catch (e) {} reset(true); };
 document.getElementById('zmerk').onclick = () => { try { localStorage.setItem('pv3d_blick', JSON.stringify({ pos: cam.position.toArray(), ziel: controls.target.toArray() })); } catch (e) {}
-  const b = document.getElementById('zmerk'); b.textContent = '✓'; setTimeout(() => { b.textContent = '📌'; }, 1200); };
+  const b = document.getElementById('zmerk'); b.innerHTML = ic('ok', '#4ade80'); setTimeout(() => { b.innerHTML = ic('pin'); }, 1200); };
 
 // ---------- Sonnen-Regler (Entwurf 02.12.2026, Nutzer: „kannst ja mal bauen“) ----------
 // ☀ öffnet Datum + Uhrzeit. Die Sonne steht dann dort, Schatten fallen echt (Kamin, Gauben, Dachüberstand, Nachbarhaus SW).
@@ -807,11 +932,11 @@ function simAnwenden() {
     else schildMalen(k, `${zahl(z.w)} W`, '#' + farbe(z.w / z.n / PMOD).getHexString()); }
   const sonnenPos = sonne.position.clone().normalize().multiplyScalar(26);
   sonnenBall.position.copy(sonnenPos); sonnenBall.visible = s.el > -1;
-  document.querySelector('#kopf b').textContent = `☀️ ${tagText(SIM.tag)} ${hhmm(SIM.min)} · klarer Himmel ${zahl(summe / 1000, 2)} kW`;
+  kopfTitel('sonne', '#facc15', `${tagText(SIM.tag)} ${hhmm(SIM.min)} · klarer Himmel ${zahl(summe / 1000, 2)} kW`);
   document.getElementById('kopf2').textContent = s.el > 0 ? `Sonne ${zahl(s.el)}° hoch, aus ${himmel(s.az)} (${zahl(s.az)}°)` : 'Sonne unter dem Horizont';
   const ug = {}; for (const z of Object.values(SIMW)) for (const [u, x] of Object.entries(z.urs)) ug[u] = (ug[u] || 0) + x;
   const ul = Object.entries(ug).sort((a, b) => b[1] - a[1]).map(([u]) => u).slice(0, 3).join(', ');
-  document.getElementById('kopf3').textContent = schatten ? `◐ ${schatten} von ${n} Modulen im Schatten (${ul})` : (s.el > 0 ? 'kein Modul im Schatten' : '');
+  document.getElementById('kopf3').innerHTML = schatten ? `${ic('schatten', '#60a5fa', 14)}${schatten} von ${n} Modulen im Schatten (${ul})` : (s.el > 0 ? 'kein Modul im Schatten' : '');
   document.getElementById('simZeit').textContent = hhmm(SIM.min);
   document.getElementById('simTag').textContent = tagText(SIM.tag);
   kurveMalen(); anfordern();
@@ -870,12 +995,13 @@ function simTagSetzen(d) { d = new Date(d); d.setHours(0, 0, 0, 0); SIM.tag = d;
     b.classList.toggle('an', d.getMonth() + 1 === mo && d.getDate() === ta); }
   simAnwenden(); }
 function simStart() {
+  if (FBH.an) fbhEnde();
   const jetzt = new Date(); SIM.an = true; SIM.min = Math.floor((jetzt.getHours() * 60 + jetzt.getMinutes()) / 5) * 5;
   document.getElementById('sim').hidden = false; document.body.classList.add('sim'); document.getElementById('zsonne').classList.add('an');
   document.getElementById('simMin').value = SIM.min; sonnenBall.visible = true;
   simTagSetzen(jetzt); if (bahn) bahn.visible = true;
 }
-function simStop() { if (SIM.spielt) { clearInterval(SIM.spielt); SIM.spielt = null; document.getElementById('simPlay').textContent = '▶'; } }
+function simStop() { if (SIM.spielt) { clearInterval(SIM.spielt); SIM.spielt = null; document.getElementById('simPlay').innerHTML = ic('play'); } }
 function simEnde() { simStop(); SIM.an = false; document.getElementById('sim').hidden = true; document.body.classList.remove('sim'); document.getElementById('zsonne').classList.remove('an');
   sonnenBall.visible = false; if (bahn) bahn.visible = false; tip.style.display = 'none'; aktualisieren(); }
 // ☀: aus → Simulation mit Leiste; Leiste weg (▾) → ☀ holt sie zurück; Leiste offen → ☀ blendet sie aus. Ende nur mit ✕.
@@ -890,19 +1016,940 @@ for (const b of document.querySelectorAll('#sim [data-d]')) b.onclick = () => { 
   if (b.dataset.d === 'heute') simTagSetzen(h); else { const [mo, ta] = b.dataset.d.split('-').map(Number); simTagSetzen(new Date(h.getFullYear(), mo - 1, ta)); } };
 document.getElementById('simPlay').onclick = () => { if (SIM.spielt) return simStop();
   const t = simTagRechnen(SIM.tag); if (t.auf != null && (SIM.min < t.auf - 30 || SIM.min >= t.unter)) SIM.min = Math.max(0, Math.floor((t.auf - 30) / 5) * 5);
-  document.getElementById('simPlay').textContent = '⏸';
+  document.getElementById('simPlay').innerHTML = ic('pause');
   SIM.spielt = setInterval(() => { SIM.min += 5; if (SIM.min > Math.min(1435, (t.unter ?? 1435) + 30)) return simStop();
     document.getElementById('simMin').value = SIM.min; simAnwenden(); }, 80); };
 new ResizeObserver(() => { if (SIM.an) kurveMalen(); }).observe(kv);
 
+// ---------- FBH-Röntgenansicht (Entwurf 02.12.2026) ----------
+// Alle 17 Heizkreise nach JOCO-Verlegeplänen 2012 (EG/OG/DG) + Bauplan (z: EG 0, OG 2,75, DG 5,425).
+// Keine Personennamen (Website-Regel: Kinderzimmer / KiZi 1 & 2).
+const hausObjekte = [...inner.children];   // alles vor FBH-Geometrie → wird im Röntgenmodus transparent
+const fbhRoot = new THREE.Group(); fbhRoot.visible = false; inner.add(fbhRoot);
+const fbhArch = new THREE.Group(); fbhRoot.add(fbhArch);
+const SCHIMMER_C = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 4; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 128, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.42, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,1)'); gr.addColorStop(0.58, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 4); return c; })();
+const fbhEtagen = { EG: new THREE.Group(), OG: new THREE.Group(), DG: new THREE.Group() };
+for (const g of Object.values(fbhEtagen)) fbhRoot.add(g);
+const FBH_Z = { EG: 0.05, OG: 2.80, DG: 5.48 };
+const FBH_FAEC = { EG: 0, OG: 1.65, DG: 3.30 };
+
+// 17 Kreise: Geometrie (poly = Boden-Polygon [x,y] oder wand = {achse:'x'|'y', fix, a0, a1, z0, z1}), Fläche m², RA cm, Rohrausrichtung, Raum, Ventil-Quelle, Thermostat-Stufe
+const FBH_KREISE = [
+  // DG (z = 5,425)
+  { e: 'sensor.rl_bad_wand', k: 'Bad D W', g: 'DG', raum: 'Bad DG', a: 2.4, ra: 12.5, dir: 'h', istDef: 0.5,
+    ventil: 'binary_sensor.bad_dg_waermeanforderung', vIdx: 25, vText: 'Mini .60 (HKV DG K2)', th: 'Gira Stufe 5 (Bad DG)',
+    wand: { achse: 'y', fix: 4.68, a0: 4.62, a1: 5.5, z0: 5.6, z1: 7.2 }, l: 'Bad DG Wandheizung (Wand zum GZ, zwischen Dusche und Giebel – Nutzer 02.12.2026)' },
+  { e: 'sensor.rl_bad_fussboden', k: 'Bad D', g: 'DG', raum: 'Bad DG', a: 5.3, ra: 12.5, dir: 'y', istDef: 1.0, sollDef: 1.2,
+    ventil: 'binary_sensor.bad_dg_waermeanforderung', vIdx: 25, vText: 'Mini .60 (HKV DG K2)', th: 'Gira Stufe 5 (Bad DG)',
+    poly: [[4.58, 4.65], [5.52, 4.65], [5.52, 6.65], [4.76, 6.65], [4.76, 8.58], [3.98, 8.58], [3.98, 5.65], [4.58, 5.65]], l: 'Bad DG Boden · HK 6/2 · 5,3 m²' },
+  { e: 'sensor.rl_dg_3', k: 'GZ', g: 'DG', raum: 'Gästezimmer', a: 21.0, ra: 25, dir: 'x', istDef: 0.75, sollDef: 1.3,
+    ventil: 'binary_sensor.gz_waermeanforderung', vIdx: 23, vText: 'Mini .154 (HKV DG K1)', th: 'Gira Stufe 3',
+    poly: [[0.45, 0.85], [5.52, 0.85], [5.52, 4.35], [0.45, 4.35]], l: 'Gästezimmer · HK 6/1 · 21,0 m²' },
+  { e: 'sensor.rl_dg_4', k: 'LZ', g: 'DG', raum: 'Lesezimmer', a: 10.9, ra: 25, dir: 'y', istDef: 0.3, sollDef: 1.7,
+    ventil: 'binary_sensor.lz_waermeanforderung', vIdx: 24, vText: 'Mini .114 (HKV DG K3)', th: 'Gira Stufe 3',
+    poly: [[2.05, 4.55], [3.05, 4.55], [3.05, 5.45], [3.82, 5.45], [3.82, 8.68], [0.48, 8.68], [0.48, 7.18], [2.05, 7.18]], l: 'Lesezimmer + Flur DG · HK 6/3 · 10,9 m²' },
+  // OG (z = 2,75)
+  { e: 'sensor.rl_yoga', k: 'Yoga', g: 'OG', raum: 'Yoga', a: 10.8, ra: 25, dir: 'y', istDef: 0.4, sollDef: 1.0,
+    ventil: 'binary_sensor.yoga_waermeanforderung', vIdx: 27, vText: 'Mini .124 (HKV OG K3)', th: 'Gira Stufe 4 (schaltet auch Flur OG)',
+    poly: [[3.22, 4.92], [5.68, 4.92], [5.68, 9.22], [3.22, 9.22]], l: 'Yoga · HK 5/2 · 10,8 m²' },
+  { e: 'sensor.rl_og_bad', k: 'Bad O', g: 'OG', raum: 'Bad OG', a: 3.2, ra: 12.5, dir: 'x', istDef: 1.6, sollDef: 0.9,
+    ventil: 'binary_sensor.bad_og_waermeanforderung', vIdx: 26, vText: 'Mini .147 (HKV OG K2)', th: 'Gira Stufe 4 (Bad OG)',
+    poly: [[1.22, 7.38], [3.04, 7.38], [3.04, 9.22], [1.22, 9.22]], l: 'Bad OG Boden · HK 5/3 · 3,2 m²' },
+  { e: 'sensor.rl_og_bad_wand', k: 'Bad O W', g: 'OG', raum: 'Bad OG', a: 2.0, ra: 12.5, dir: 'h', istDef: 0.75,
+    ventil: 'binary_sensor.bad_og_waermeanforderung', vIdx: 26, vText: 'Mini .147 (HKV OG K2)', th: 'Gira Stufe 4 (Bad OG)',
+    wand: { achse: 'y', fix: 9.2, a0: 1.98, a1: 3.0, z0: 2.98, z1: 4.65 }, l: 'Bad OG Wandheizung (Außenwand links vom Fenster, vom Bad aus – Nutzer 02.12.2026)' },
+  { e: 'sensor.rl_og_flur', k: 'Flur O', g: 'OG', raum: 'Flur OG', raumPlan: 'Flur/Treppe', a: 3.7, ra: 25, dir: 'y', istDef: 0.2,
+    ventil: 'binary_sensor.yoga_waermeanforderung', vIdx: 27, vText: 'Mini .124 (via Gira Yoga)', th: 'Gira Yoga Stufe 4',
+    poly: [[1.88, 4.35], [3.08, 4.35], [3.08, 7.12], [1.88, 7.12]], l: 'Flur OG · HK 5/1 · 3,7 m²' },
+  { e: 'sensor.rl_og_5', k: 'KiZi 1', g: 'OG', raum: 'Kinderzimmer', a: 11.5, ra: 12.5, dir: 'y', istDef: 1.0,
+    ventil: 'binary_sensor.emil_waermeanforderung', vIdx: 28, vText: 'Shelly .68 (KaMo-Phase)', th: 'Gira Stufe 4 (KaMo)',
+    poly: [[3.02, 0.28], [5.68, 0.28], [5.68, 4.45], [3.02, 4.45]], l: 'Kinderzimmer West · KaMo „W.“' },
+  { e: 'sensor.rl_og_6', k: 'KiZi 2', g: 'OG', raum: 'Kinderzimmer', a: 11.5, ra: 12.5, dir: 'y', istDef: 1.1,
+    ventil: 'binary_sensor.emil_waermeanforderung', vIdx: 28, vText: 'Shelly .68 (KaMo-Phase)', th: 'Gira Stufe 4 (KaMo)',
+    poly: [[0.28, 0.28], [2.94, 0.28], [2.94, 4.18], [0.28, 4.18]], l: 'Kinderzimmer Ost · KaMo „O.“' },
+  // EG (z = 0)
+  { e: 'sensor.rl_wz_1', k: 'WZ 1', g: 'EG', raum: 'Wohnen', a: 11.6, ra: 12.5, dir: 'y', istDef: 1.5, sollDef: 2.1,
+    ventil: 'switch.wz_antriebe', vIdx: 20, vText: 'Shelly 2PM .159 O1', th: 'HA-Regel WZ',
+    poly: [[0.28, 0.28], [2.94, 0.28], [2.94, 4.76], [0.28, 4.76]], l: 'Wohnen links (NO) · HK 4/4' },
+  { e: 'sensor.rl_wz_2', k: 'WZ 2', g: 'EG', raum: 'Wohnen', a: 11.6, ra: 12.5, dir: 'y', istDef: 1.8, sollDef: 2.1,
+    ventil: 'switch.wz_antriebe', vIdx: 20, vText: 'Shelly 2PM .159 O1', th: 'HA-Regel WZ',
+    poly: [[3.02, 0.28], [5.68, 0.28], [5.68, 4.76], [3.02, 4.76]], l: 'Wohnen rechts (SW) · HK 4/3' },
+  { e: 'sensor.rl_wohnzimmer', k: 'WG I', g: 'EG', raum: 'WiGa', a: 11.3, ra: 12.5, dir: 'x', istDef: 1.9, sollDef: 2.1,
+    ventil: 'switch.wiga_antriebe', vIdx: 21, vText: 'Shelly 2PM .159 O2', th: 'HA-Regel WiGa Mitte',
+    poly: [[0.25, -1.94], [5.72, -1.94], [5.72, -0.18], [0.25, -0.18]], l: 'WiGa Hausseite · HK 4/2' },
+  { e: 'sensor.rl_wz_aussen', k: 'WG A', g: 'EG', raum: 'WiGa', a: 11.4, ra: 12.5, dir: 'x', istDef: 1.9, sollDef: 2.1,
+    ventil: 'switch.wiga_antriebe', vIdx: 21, vText: 'Shelly 2PM .159 O2', th: 'HA-Regel WiGa Mitte',
+    poly: [[0.25, -3.82], [5.72, -3.82], [5.72, -2.02], [0.25, -2.02]], l: 'WiGa Glasfront · HK 4/1' },
+  { e: 'sensor.rl_wz_5', k: 'WG W', g: 'EG', raum: 'WiGa', a: 4.0, ra: 12.5, dir: 'h', istDef: 2.4,
+    ventil: 'switch.wiga_antriebe', vIdx: 21, vText: 'Shelly 2PM .159 O2', th: 'HA-Regel WiGa Mitte',
+    wand: { achse: 'x', fix: 0.16, a0: -3.45, a1: -0.45, z0: 0.50, z1: 2.10 }, l: 'Wandheizung im WiGa' },
+  { e: 'sensor.rl_wc', k: 'WC', g: 'EG', raum: 'WC', a: 1.6, ra: 12.5, dir: 'y', istDef: 0.25, sollDef: 0.3,
+    ventil: null, vIdx: null, vText: 'kein Sensor (Durchfluss/RL)', th: 'Gira Stufe 4',
+    poly: [[0.28, 7.45], [1.24, 7.45], [1.24, 9.22], [0.28, 9.22]], l: 'WC EG · HK 4/6 · 1,6 m²' },
+  { e: 'sensor.rl_flur', k: 'Flur E', g: 'EG', raum: 'Flur EG', raumPlan: 'Flur/Treppe', a: 10.6, ra: 12.5, dir: 'y', istDef: 0.6, sollDef: 2.1,
+    ventil: null, vIdx: null, vText: 'kein Sensor (Durchfluss/RL)', th: 'Gira Stufe 4',
+    poly: [[1.82, 5.10], [2.98, 5.10], [2.98, 9.48], [3.62, 9.48], [3.62, 11.15], [1.46, 11.15], [1.46, 7.45], [1.82, 7.45]], l: 'Flur/Diele + Windfang · HK 4/5 · 10,6 m²' },
+];
+const FBH_FI = FBH_KREISE.map((k) => k.e);   // Reihenfolge identisch zu SQL sensor.fbh_waermebild Index 0..16!
+const FBH_BY_E = Object.fromEntries(FBH_KREISE.map((k, i) => [k.e, { ...k, idx: i }]));
+
+// Räume (JOCO-Plan, Wunschtemp., Fühler-Zuordnung wie fbh_waermebild.html – ohne Personennamen)
+const FBH_RAEUME = {
+  'Bad DG':       { g: 'DG', last: 568,  norm: 24, soll: 24,   pos: [4.85, 6.40, 6.22], kreise: ['sensor.rl_bad_fussboden', 'sensor.rl_bad_wand'], rm: null, gira: 'Gira 5' },
+  'Gästezimmer':  { g: 'DG', last: 984,  norm: 20, soll: 20,   pos: [2.85, 2.55, 6.22], kreise: ['sensor.rl_dg_3'], rm: 'kuehl_b', gira: 'Gira 3' },
+  'Lesezimmer':   { g: 'DG', last: 760,  norm: 20, soll: 20,   pos: [1.95, 7.55, 6.22], kreise: ['sensor.rl_dg_4'], rm: 'kuehl_b', gira: 'Gira 3' },
+  'Yoga':         { g: 'OG', last: 633,  norm: 20, soll: 20,   pos: [4.55, 7.15, 3.55], kreise: ['sensor.rl_yoga'], rm: 'kuehl_b', gira: 'Gira 4' },
+  'Bad OG':       { g: 'OG', last: 464,  norm: 24, soll: 24,   pos: [2.05, 8.35, 3.55], kreise: ['sensor.rl_og_bad', 'sensor.rl_og_bad_wand'], rm: null, gira: 'Gira 4' },
+  'Flur OG':      { g: 'OG', last: null, norm: 18, soll: 21.5, pos: [2.45, 5.75, 3.50], kreise: ['sensor.rl_og_flur'], rm: 'kein', gira: 'Gira Yoga 4', nurEtage: true },
+  'Kinderzimmer': { g: 'OG', last: 1068, norm: 20, soll: 22,   pos: [2.95, 2.20, 3.55], kreise: ['sensor.rl_og_5', 'sensor.rl_og_6'], rm: null, gira: 'Gira 4' },
+  'Wohnen':       { g: 'EG', last: 811,  norm: 20, soll: 22.5, pos: [3.15, 2.55, 0.88], kreise: ['sensor.rl_wz_1', 'sensor.rl_wz_2'], rm: null, gira: 'HA-Regel' },
+  'WiGa':         { g: 'EG', last: 2628, norm: 20, soll: 20.5, pos: [3.05, -2.35, 0.92], kreise: ['sensor.rl_wohnzimmer', 'sensor.rl_wz_aussen', 'sensor.rl_wz_5'], rm: null, gira: 'HA-Regel' },
+  'WC':           { g: 'EG', last: 154,  norm: 20, soll: 20,   pos: [0.75, 8.35, 0.85], kreise: ['sensor.rl_wc'], rm: 'passt', gira: 'Gira 4' },
+  'Flur EG':      { g: 'EG', last: 783,  norm: 18, soll: 21.5, pos: [2.55, 10.15, 0.85], kreise: ['sensor.rl_flur'], rm: null, gira: 'Gira 4', planKreise: ['sensor.rl_flur', 'sensor.rl_og_flur'] },
+};
+const FBH_ST_F = { kein: ['#94a3b8', 'kein Fühler'], passt: ['#22c55e', 'passt'], kuehl: ['#3b82f6', 'zu kühl'], kuehl_b: ['#93c5fd', 'bewusst kühl'], warm: ['#f97316', 'zu warm'] };
+const FBH_HT_ORT = { 'Bad DG': 'Bad DG', 'Bad OG': 'Bad OG', 'WiGa-Ecke': 'WiGa', 'WiGa-Ende': 'WiGa', 'WZ-Mitte': 'Wohnen', 'Yoga': 'Yoga',
+  'WC EG': 'WC', 'Flur EG': 'Flur EG', 'Emils Zimmer': 'Kinderzimmer', 'Kinderzimmer': 'Kinderzimmer', 'Lesezimmer': 'Lesezimmer', 'Gästezimmer': 'Gästezimmer' };
+const FBH_RAUM_T = {
+  'Wohnen': [['sensor.ht_wohnzimmer_temperatur', 'Fühler WZ'], ['sensor.cmi_t_raum', 'CMI']],
+  'Flur EG': [['sensor.ht_flur_eg_temperatur', 'Flur EG']],
+  'Bad DG': [['sensor.ht_bad_dg_temperatur', 'Bad DG']],
+  'WiGa': [['sensor.ht_wiga_mitte_temperatur', 'WiGa Mitte']],
+};
+
+// Architektur-Drahtgitter + Geschossdecken (räumliche Orientierung im Röntgenmodus)
+const fbhGuides = new THREE.Group(); fbhGuides.visible = false; fbhArch.add(fbhGuides);
+const fbhEtageBadges = {};
+{
+  const matLin = new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.34 });
+  const matLinDach = new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.28 });
+  const seg = (a, b, mat = matLin, grp = fbhArch) => { grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([P(...a), P(...b)]), mat)); };
+  const boxLin = (x0, x1, y0, y1, z0, z1, mat = matLin) => {
+    for (const z of [z0, z1]) { seg([x0, y0, z], [x1, y0, z], mat); seg([x1, y0, z], [x1, y1, z], mat); seg([x1, y1, z], [x0, y1, z], mat); seg([x0, y1, z], [x0, y0, z], mat); }
+    for (const [x, y] of [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) seg([x, y, z0], [x, y, z1], mat);
+  };
+  boxLin(0, B, 0, T, 0, TR);   // Hauptkubus
+  for (const x of [0, B]) { seg([x, 0, TR], [x, T / 2, FI], matLinDach); seg([x, T, TR], [x, T / 2, FI], matLinDach); }   // Giebel
+  seg([0, T / 2, FI], [B, T / 2, FI], matLinDach);   // First
+  // WiGa + Windfang Umriss
+  seg([WG.x0, 0, 0], [WG.x0, WG.y, 0]); seg([WG.x0, WG.y, 0], [WG.x1, WG.y, 0]); seg([WG.x1, WG.y, 0], [WG.x1, 0, 0]);
+  seg([WG.x0, WG.y, 0], [WG.x0, WG.y, WG.zv]); seg([WG.x1, WG.y, 0], [WG.x1, WG.y, WG.zv]);
+  seg([WG.x0, WG.y, WG.zv], [WG.x1, WG.y, WG.zv]); seg([WG.x0, WG.y, WG.zv], [WG.x0, 0, WG.zh]); seg([WG.x1, WG.y, WG.zv], [WG.x1, 0, WG.zh]);
+  boxLin(WF[0], WF[1], T, T + WFT, 0, WFH, matLinDach);
+  // Geschossdecken (je Etagen-Gruppe, fahren beim Auffächern mit!)
+  const decke = (et, pts, z, mitKueche = false) => {
+    const sh = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
+    const g = new THREE.ShapeGeometry(sh), pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) { const v = P(pos.getX(i), pos.getY(i), z); pos.setXYZ(i, v.x, v.y, v.z); }
+    g.computeVertexNormals();
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x1e293b, transparent: true, opacity: 0.42, depthWrite: false, side: THREE.DoubleSide }));
+    fbhEtagen[et].add(m);
+    const lPts = [...pts, pts[0]].map(([x, y]) => P(x, y, z + 0.005));
+    fbhEtagen[et].add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(lPts), new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.55 })));
+    // Treppenhaus-Markierung (links Mitte)
+    const tr = [[0.28, 4.95], [1.78, 4.95], [1.78, 7.25], [0.28, 7.25], [0.28, 4.95]].map(([x, y]) => P(x, y, z + 0.01));
+    fbhEtagen[et].add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(tr), new THREE.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.5 })));
+    // Etagen-Etikett an der SW-Kante
+    const c = document.createElement('canvas'); c.width = 128; c.height = 48; const ctx = c.getContext('2d');
+    ctx.fillStyle = 'rgba(15,23,42,0.86)'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(4, 4, 120, 40, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 24px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(et, 64, 25);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false }));
+    sp.scale.set(1.15, 0.43, 1); sp.position.copy(P(B + 0.95, 0.1, z + 0.22)); sp.renderOrder = 14; fbhEtagen[et].add(sp); fbhEtageBadges[et] = sp;
+    if (mitKueche) {
+      const kp = [[3.15, 5.05], [5.68, 5.05], [5.68, 9.22], [3.15, 9.22]];
+      const kc = document.createElement('canvas'); kc.width = 256; kc.height = 384; const kg = kc.getContext('2d');
+      kg.fillStyle = 'rgba(30,41,59,0.55)'; kg.fillRect(0, 0, 256, 384);
+      kg.strokeStyle = 'rgba(100,116,139,0.5)'; kg.lineWidth = 4; kg.setLineDash([12, 10]); kg.strokeRect(4, 4, 248, 376);
+      kg.fillStyle = 'rgba(148,163,184,0.75)'; kg.font = '600 26px system-ui'; kg.textAlign = 'center'; kg.fillText('Küche', 128, 178);
+      kg.font = '20px system-ui'; kg.fillText('(ohne FBH)', 128, 210);
+      const km = new THREE.Mesh(new THREE.PlaneGeometry(5.68 - 3.15, 9.22 - 5.05), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(kc), transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+      km.rotation.x = -Math.PI / 2; km.position.copy(P((3.15 + 5.68) / 2, (5.05 + 9.22) / 2, z + 0.02)); fbhEtagen[et].add(km);
+    }
+  };
+  decke('EG', [[0, -4.0], [B, -4.0], [B, T], [WF[1], T], [WF[1], T + WFT], [WF[0], T + WFT], [WF[0], T], [0, T]], 0.01, true);
+  decke('OG', [[0, 0], [B, 0], [B, T], [0, T]], 2.75);
+  decke('DG', [[0.25, 0.55], [B - 0.25, 0.55], [B - 0.25, T - 0.55], [0.25, T - 0.55]], 5.425);
+  // Vertikale Führungslinien für Fächer-Ansicht
+  const matG = new THREE.LineDashedMaterial({ color: 0x38bdf8, dashSize: 0.28, gapSize: 0.22, transparent: true, opacity: 0.45 });
+  for (const [x, y] of [[0, 0], [B, 0], [B, T], [0, T]]) {
+    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([P(x, y, 0), P(x, y, 5.425 + FBH_FAEC.DG)]), matG); l.computeLineDistances(); fbhGuides.add(l);
+  }
+}
+
+// 17 Kreis-Meshes + prozedurale Heizschlangen-Texturen (seitenverhältnistreu in px/m!)
+const fbhMeshes = [], fbhMeshByE = {}, fbhSprites = {};
+function fbhGeometrie(k) {
+  if (k.wand) {
+    const { achse, fix, a0, a1, z0, z1 } = k.wand;
+    // achse === 'x' blickt Richtung +x (SW-Kamera): +y läuft von rechts nach links → u gespiegelt (1→0), damit Text lesbar bleibt!
+    const pts = achse === 'x' ? [P(fix, a1, z0), P(fix, a0, z0), P(fix, a0, z1), P(fix, a1, z1)] : [P(a0, fix, z0), P(a1, fix, z0), P(a1, fix, z1), P(a0, fix, z1)];
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute([pts[0], pts[1], pts[2], pts[0], pts[2], pts[3]].flatMap((v) => [v.x, v.y, v.z]), 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1], 2));
+    g.computeVertexNormals();
+    return { g, wM: Math.abs(a1 - a0), hM: Math.abs(z1 - z0) };
+  }
+  const xs = k.poly.map((p) => p[0]), ys = k.poly.map((p) => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const sh = new THREE.Shape(k.poly.map(([x, y]) => new THREE.Vector2(x, y)));
+  const g = new THREE.ShapeGeometry(sh), pos = g.attributes.position, uvs = new Float32Array(pos.count * 2);
+  const z = FBH_Z[k.g];
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i);
+    uvs[i * 2] = (x - x0) / Math.max(x1 - x0, 0.01);
+    uvs[i * 2 + 1] = 1 - (y - y0) / Math.max(y1 - y0, 0.01);
+    const v = P(x, y, z); pos.setXYZ(i, v.x, v.y, v.z);
+  }
+  g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2)); g.computeVertexNormals();
+  return { g, wM: x1 - x0, hM: y1 - y0 };
+}
+for (const k of FBH_KREISE) {
+  const { g, wM, hM } = fbhGeometrie(k);
+  const pxM = 120;
+  const c = document.createElement('canvas');
+  c.width = Math.max(180, Math.min(640, Math.round(wM * pxM)));
+  c.height = Math.max(180, Math.min(640, Math.round(hM * pxM)));
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.96, depthWrite: false, side: THREE.DoubleSide });
+  const m = new THREE.Mesh(g, mat); m.renderOrder = k.wand ? 8 : 6;
+  m.userData = { fbhE: k.e, g: k.g, c, tex, wM, hM };
+  fbhEtagen[k.g].add(m); fbhMeshes.push(m); fbhMeshByE[k.e] = m;
+  // Schimmer (Nutzer 02.12.2026): helles Band wandert über die Schlange, solange der Kreis offen ist
+  const st = new THREE.CanvasTexture(SCHIMMER_C); st.wrapS = st.wrapT = THREE.RepeatWrapping; st.repeat.set(Math.max(1, wM / 1.6), 1);
+  const sm = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: st, color: 0xffd28a, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  sm.renderOrder = (k.wand ? 8 : 6) + 0.5; sm.visible = false; sm.raycast = () => {}; m.add(sm); m.userData.schimmer = sm;
+}
+// Raum-Plaketten (Sprites)
+for (const [rname, r] of Object.entries(FBH_RAEUME)) {
+  const c = document.createElement('canvas'); c.width = 360; c.height = 104;
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+  sp.scale.set(2.55, 2.55 * 104 / 360, 1); sp.position.copy(P(...r.pos)); sp.renderOrder = 16;
+  sp.userData = { fbhRaum: rname, fbhE: r.kreise[0], g: r.g, c, tex };
+  fbhEtagen[r.g].add(sp); fbhSprites[rname] = sp;
+}
+
+// Farbskalen: Wärme (W/m² 3 h) und Rücklauf (°C)
+const fbhMix = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
+const fbhHex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+function fbhSkala(stops, v) {
+  if (v <= stops[0][0]) return stops[0][1];
+  for (let i = 1; i < stops.length; i++) if (v <= stops[i][0]) {
+    const [a, ca] = stops[i - 1], [b, cb] = stops[i]; return fbhMix(ca, cb, (v - a) / (b - a)); }
+  return stops[stops.length - 1][1];
+}
+const S_WM2 = [[0, fbhHex('#334155')], [12, fbhHex('#9a3412')], [28, fbhHex('#ea580c')], [48, fbhHex('#f59e0b')], [75, fbhHex('#fef08a')]];
+const S_RLT = [[23, fbhHex('#1d4ed8')], [26, fbhHex('#3b82f6')], [28.5, fbhHex('#8b5cf6')], [30.5, fbhHex('#ea580c')], [33, fbhHex('#facc15')]];
+const fbhRgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+function fbhKreisMalen(k, info, selektiert) {
+  const m = fbhMeshByE[k.e], { c, tex, wM, hM } = m.userData, g = c.getContext('2d'), W = c.width, H = c.height;
+  g.clearRect(0, 0, W, H);
+  const st = info || {};
+  const pumpeAus = st.pumpeAus, zu = st.zu, exakt = true, w3 = st.w3 ?? 0, rl = st.rl, taktet = zu && w3 > 30;
+  const val = FBH.modus === 'rl' ? (rl ?? 24) : (w3 / Math.max(k.a, 1));
+  const col = fbhSkala(FBH.modus === 'rl' ? S_RLT : S_WM2, val);
+
+  // 1) Hintergrundfläche + Schraffur bei ZU / Pumpe aus
+  if (pumpeAus) {
+    g.fillStyle = 'rgba(15,23,42,0.88)'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(34,197,94,0.58)'; g.lineWidth = 7;
+    for (let d = -H; d < W + H; d += 26) { g.beginPath(); g.moveTo(d, H); g.lineTo(d + H, 0); g.stroke(); }
+  } else if (zu) {
+    g.fillStyle = taktet ? 'rgba(42,26,16,0.88)' : 'rgba(20,22,28,0.90)'; g.fillRect(0, 0, W, H);
+    if (taktet) { g.fillStyle = fbhRgb(col, 0.24); g.fillRect(0, 0, W, H); }
+    g.strokeStyle = exakt ? 'rgba(250,204,21,0.72)' : 'rgba(250,204,21,0.42)';
+    g.lineWidth = exakt ? 8 : 5;
+    if (!exakt) g.setLineDash([14, 10]);
+    for (let d = -H; d < W + H; d += 28) { g.beginPath(); g.moveTo(d, 0); g.lineTo(d + H, H); g.stroke(); }
+    g.setLineDash([]);
+  } else {
+    g.fillStyle = fbhRgb(col, exakt ? 0.56 : 0.44); g.fillRect(0, 0, W, H);
+  }
+
+  // 2) Heizschlangen (Serpentinen nach echter RA-Dichte und JOCO-Richtung)
+  const nSchleifen = k.wand ? 5 : Math.max(3, Math.min(9, Math.round((k.dir === 'x' ? hM : wM) / (k.ra === 25 ? 0.42 : 0.28))));
+  const pad = 26;
+  g.save();
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  g.lineWidth = k.wand ? 10 : (selektiert ? 10 : 7.5);
+  if (pumpeAus || zu) {
+    g.strokeStyle = taktet ? 'rgba(251,146,60,0.42)' : 'rgba(148,163,184,0.22)';
+    if (!exakt) g.setLineDash([12, 10]);
+  } else {
+    g.strokeStyle = exakt ? fbhRgb(fbhMix(col, [255, 255, 255], 0.48), 0.95) : 'rgba(254,240,138,0.85)';
+    if (!exakt) g.setLineDash([16, 12]);   // geschätzt offen → klar gestrichelte Rohre!
+  }
+  g.beginPath();
+  const horiz = k.dir === 'x' || k.dir === 'h';
+  if (horiz) {
+    const step = (H - 2 * pad) / Math.max(nSchleifen - 1, 1);
+    for (let i = 0; i < nSchleifen; i++) {
+      const y = pad + i * step, xA = i % 2 === 0 ? pad : W - pad, xB = i % 2 === 0 ? W - pad : pad;
+      if (i === 0) g.moveTo(xA, y); else g.lineTo(xA, y);
+      g.lineTo(xB, y);
+    }
+  } else {
+    const step = (W - 2 * pad) / Math.max(nSchleifen - 1, 1);
+    for (let i = 0; i < nSchleifen; i++) {
+      const x = pad + i * step, yA = i % 2 === 0 ? pad : H - pad, yB = i % 2 === 0 ? H - pad : pad;
+      if (i === 0) g.moveTo(x, yA); else g.lineTo(x, yA);
+      g.lineTo(x, yB);
+    }
+  }
+  g.stroke(); g.setLineDash([]); g.restore();
+
+  // 3) Rahmen: durchgezogen = exakt, gestrichelt cyan = geschätzt, dick weiß = ausgewählt
+  g.save();
+  g.lineWidth = selektiert ? 16 : (exakt ? 8 : 9);
+  g.strokeStyle = selektiert ? '#ffffff' : pumpeAus ? '#22c55e' : !exakt ? '#7dd3fc' : zu ? '#facc15' : fbhRgb(fbhMix(col, [255, 255, 255], 0.35), 0.9);
+  if (!exakt && !selektiert) g.setLineDash([18, 12]);
+  g.strokeRect(5, 5, W - 10, H - 10);
+  g.restore();
+
+  // 4) Dezentes Kreis-Kürzel auf der Fläche (skaliert sauber auf schmale/breite Flächen)
+  const label = k.k;
+  const fsz = Math.max(24, Math.min(44, Math.round(Math.min(W, H) * 0.22)));
+  g.save();
+  g.font = `bold ${fsz}px system-ui`;
+  const tw = g.measureText(label).width + Math.round(fsz * 0.6), th = Math.round(fsz * 1.35);
+  const bx = (W - tw) / 2, by = (H - th) / 2;
+  g.fillStyle = 'rgba(13,19,29,0.80)'; g.beginPath(); g.roundRect(bx, by, tw, th, 10); g.fill();
+  g.strokeStyle = selektiert ? '#fff' : !exakt ? '#7dd3fc' : zu ? '#facc15' : 'rgba(255,255,255,0.28)';
+  g.lineWidth = 3; if (!exakt) g.setLineDash([8, 6]); g.stroke(); g.setLineDash([]);
+  g.fillStyle = zu ? '#fde047' : '#f8fafc'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(nm(label), W / 2, H / 2 + 1);
+  g.restore();
+  tex.needsUpdate = true;
+}
+
+function fbhSchildMalen(rname, rInfo) {
+  const sp = fbhSprites[rname]; if (!sp) return;
+  const { c, tex } = sp.userData, g = c.getContext('2d'), W = c.width, H = c.height;
+  g.clearRect(0, 0, W, H);
+  const stCol = FBH_ST_F[rInfo.st]?.[0] || '#94a3b8';
+  // Pill-Hintergrund
+  g.fillStyle = 'rgba(13,19,29,0.90)';
+  g.strokeStyle = rInfo.alleZu ? '#facc15' : 'rgba(148,163,184,0.55)';
+  g.lineWidth = 3;
+  g.beginPath(); g.roundRect(4, 4, W - 8, H - 8, 18); g.fill(); g.stroke(); g.setLineDash([]);
+
+  // Zeile 1: Status-Punkt (● gemessen / ○ Rückmeldung) + Raumname + ggf. ZU/~ Badge
+  g.beginPath(); g.arc(28, 34, 9, 0, Math.PI * 2);
+  if (rInfo.rm) { g.strokeStyle = stCol; g.lineWidth = 3.5; g.stroke(); } else { g.fillStyle = stCol; g.fill(); }
+  g.fillStyle = '#f8fafc'; g.font = 'bold 28px system-ui'; g.textAlign = 'left'; g.textBaseline = 'middle';
+  g.fillText(nm(rname), 46, 35);
+  // Rechts Badge
+  const badge = rInfo.pumpeAus ? 'AUS' : rInfo.alleZu ? 'ZU' : null;
+  if (badge) {
+    g.font = 'bold 20px system-ui'; const bw = g.measureText(badge).width + 18;
+    g.fillStyle = rInfo.pumpeAus ? 'rgba(34,197,94,0.22)' : rInfo.alleZu ? 'rgba(250,204,21,0.22)' : 'rgba(56,189,248,0.18)';
+    g.strokeStyle = rInfo.pumpeAus ? '#22c55e' : rInfo.alleZu ? '#facc15' : '#38bdf8'; g.lineWidth = 2;
+    g.beginPath(); g.roundRect(W - bw - 14, 17, bw, 32, 10); g.fill(); g.stroke();
+    g.fillStyle = rInfo.pumpeAus ? '#86efac' : rInfo.alleZu ? '#fde047' : '#7dd3fc';
+    g.textAlign = 'center'; g.fillText(badge, W - bw / 2 - 14, 34);
+  }
+  // Zeile 2: Raumtemp vs Soll + Wärme 3 h
+  g.textAlign = 'left'; g.font = '600 23px system-ui';
+  const tTxt = rInfo.tR != null ? `${zahl(rInfo.tR, 1)} / ${zahl(rInfo.soll, rInfo.soll % 1 ? 1 : 0)}°` : rInfo.gira;
+  g.fillStyle = rInfo.tR != null ? stCol : '#94a3b8';
+  g.fillText(tTxt, 20, 74);
+  const wTxt = rInfo.pumpeAus ? 'Pumpe aus' : rInfo.alleZu && rInfo.w3 > 30 ? `3 h ${zahl(rInfo.w3)} W` : `${zahl(rInfo.w3)} W`;
+  g.textAlign = 'right'; g.fillStyle = rInfo.w3 > 20 ? '#fdba74' : '#94a3b8';
+  g.fillText(wTxt, W - 18, 74);
+  tex.needsUpdate = true;
+}
+
+// Validierte 3-h-Rechnung & Schätzung (wie fbh_waermebild.html berechneQ + schaetzeZu)
+async function fbhDatenRechnen() {
+  const st = haZustaende();
+  let fc = null, binS = 1800, n = 0, K = null, tage = [];
+  if (st && st['sensor.fbh_waermebild']?.attributes?.fc) {
+    const a = st['sensor.fbh_waermebild'].attributes;
+    fc = typeof a.fc === 'string' ? JSON.parse(a.fc) : a.fc;
+    binS = Number(a.bin) || 1800; n = Number(a.n) || 0;
+    K = st['sensor.fbh_kreise']?.attributes?.kreise || null;
+    tage = st['sensor.fbh_abgleich']?.attributes?.tage || [];
+  } else if (quelle === 'web') {
+    if (!FBH.webFh) { try { const r = await fetch(GIST_V + '?t=' + Date.now(), { cache: 'no-store' }); FBH.webFh = (await r.json()).fh; } catch (e) {} }
+    if (FBH.webFh?.fc) {
+      fc = {}; (Array.isArray(FBH.webFh.fc) ? FBH.webFh.fc : []).forEach((l, i) => { if (Array.isArray(l)) fc[String(i)] = l; });
+      binS = Number(FBH.webFh.bin) || 1800; n = Math.max(0, ...Object.values(fc).map((l) => l.length));
+      K = FBH.webFh.k || null;
+      tage = (FBH.webFh.ta || []).map((t) => ({ ...t, kr: (t.kr || []).map((r) => [r[0], null, r[1], null, r[2]]) }));
+    }
+  }
+  const kMap = Object.fromEntries((K || []).map((x) => [x.e, x]));
+  const num = (e) => { const v = parseFloat(st?.[e]?.state ?? FBH.webFh?.s?.[e]); return isNaN(v) ? null : v; };
+  const vlLive = num('sensor.cmi_hk_vorlauf'), rlLive = num('sensor.hk_ruecklauf'), qLive = num('sensor.cmi_hk_durchfluss'), taLive = num('sensor.cmi_t_aussen');
+  const pumpeAus = st?.['binary_sensor.cmi_hk_pumpe'] ? st['binary_sensor.cmi_hk_pumpe'].state === 'off' : (qLive != null && qLive < 30);
+  const Q_KAL = 1039 / 1077;
+  const Q = new URLSearchParams(location.search), simZu = (Q.get('sim_zu') || '').toLowerCase().split(',').filter(Boolean);
+
+  // Messnächte-Mittel je Kreis (W) als Referenz
+  const knByName = Object.fromEntries(FBH_KREISE.map((k) => [kMap[k.e]?.k || k.k, { ...k, ist: kMap[k.e]?.ist ?? k.istDef }]));
+  const wNacht = {}; for (const k of FBH_KREISE) wNacht[k.e] = 0;
+  if (tage.length) {
+    for (const t of tage) {
+      const of = (t.kr || []).filter((r) => !r[4] && knByName[r[0]] && typeof knByName[r[0]].ist === 'number');
+      const sq = of.reduce((a, r) => a + knByName[r[0]].ist, 0); const f = t.q && sq > 0 ? t.q / 60 / sq : 1;
+      for (const r of of) { const x = knByName[r[0]]; wNacht[x.e] += (x.ist * f * r[2] * 69.78) / tage.length; }
+    }
+  }
+
+  // 3-h-Wärme + Ventil-Schätzung aus fc (identisch zu fbh_waermebild.html)
+  const w3Map = {}, open3Map = {}, zuGeschMap = {};
+  for (const k of FBH_KREISE) { w3Map[k.e] = null; open3Map[k.e] = null; zuGeschMap[k.e] = false; }
+  if (fc && n > 0) {
+    const vl = fc['17'] || [], rlp = fc['18'] || [], q = fc['19'] || [];
+    const m3 = Math.max(1, Math.round(3 * 3600 / binS));
+    // (a) RL-Abstand-Schätzung für unüberwachte Kreise (WC, Flur E) wie schaetzeZu()
+    const zuS = {};
+    for (const k of FBH_KREISE) {
+      if (k.vIdx != null) continue;
+      const r = fc[String(FBH_BY_E[k.e].idx)] || [];
+      const ab = new Array(n).fill(null);
+      for (let i = 0; i < n; i++) if (r[i] != null && rlp[i] != null && (q[i] ?? 0) >= 30) ab[i] = r[i] - rlp[i];
+      const hw = Math.round(36 * 3600 / binS), blk = Math.max(1, Math.round(3600 / binS)), bas = new Array(n).fill(null);
+      for (let b0 = 0; b0 < n; b0 += blk) {
+        const w = []; for (let j = Math.max(0, b0 - hw); j < Math.min(n, b0 + hw); j++) if (ab[j] != null) w.push(ab[j]);
+        if (w.length < 10) continue; w.sort((a, b) => a - b); const v = w[Math.floor(w.length * 0.75)];
+        for (let j = b0; j < Math.min(n, b0 + blk); j++) bas[j] = v;
+      }
+      const z = new Array(n).fill(0);
+      for (let i = 0; i < n; i++) if (ab[i] != null && bas[i] != null && bas[i] - ab[i] >= 1.0) z[i] = 1;
+      zuS[k.e] = z;
+    }
+    const wk = {}; for (const k of FBH_KREISE) wk[k.e] = [];
+    const zuQ = {}; for (const k of FBH_KREISE) zuQ[k.e] = new Array(n).fill(0);
+    for (let i = 0; i < n; i++) {
+      const qi = q[i], vli = vl[i], rpi = rlp[i];
+      if (qi == null || qi < 30 || vli == null) continue;
+      let of = [];
+      for (const k of FBH_KREISE) {
+        const idx = FBH_BY_E[k.e].idx, rli = fc[String(idx)]?.[i];
+        const ist = kMap[k.e]?.ist ?? k.istDef;
+        const vf = k.vIdx != null ? fc[String(k.vIdx)]?.[i] : null;
+        const zuEx = vf != null && vf < 0.5;
+        if (!zuEx && rli != null) of.push({ k, ist, rli, vf: vf != null ? vf : 1 });
+      }
+      let sq = of.reduce((a, o) => a + o.ist * o.vf, 0); if (sq <= 0) continue;
+      // (b) Durchfluss-Lücke > 25 l/h für unüberwachte Kreise (WC, Flur E)
+      const D = sq * 60 * Q_KAL - qi;
+      if (D > 25 && rpi != null) {
+        const unueb = of.filter((o) => o.k.vIdx == null);
+        let best = null;
+        for (let mask = 1; mask < (1 << unueb.length); mask++) {
+          const zuL = unueb.filter((_, j) => mask & (1 << j)), op = of.filter((o) => !zuL.includes(o));
+          const so = op.reduce((a, o) => a + o.ist * o.vf, 0); if (so <= 0) continue;
+          if (Math.abs(so * 60 * Q_KAL - qi) > 30) continue;
+          const mix = op.reduce((a, o) => a + o.ist * o.vf * o.rli, 0) / so, fe = Math.abs(mix - rpi);
+          if (!best || fe < best.fe - 0.05) best = { fe, zuL, op, so };
+        }
+        if (best) { for (const o of best.zuL) zuQ[o.k.e][i] = 1; of = best.op; sq = best.so; }
+      }
+      const f = qi / 60 / sq;
+      for (const k of FBH_KREISE) {
+        const o = of.find((x) => x.k.e === k.e);
+        if (o) wk[k.e].push(o.ist * o.vf * f * (vli - o.rli) * 69.78);
+        else {
+          const vf = k.vIdx != null ? fc[String(k.vIdx)]?.[i] : null;
+          wk[k.e].push((vf != null && vf < 0.5) || zuQ[k.e][i] ? 0 : null);
+        }
+      }
+    }
+    for (const k of FBH_KREISE) {
+      const arr = wk[k.e].filter((v) => v != null).slice(-m3);
+      if (arr.length) w3Map[k.e] = arr.reduce((a, b) => a + b, 0) / arr.length;
+      if (k.vIdx != null) {
+        const va = (fc[String(k.vIdx)] || []).filter((v) => v != null).slice(-m3);
+        if (va.length) open3Map[k.e] = va.reduce((a, b) => a + b, 0) / va.length * 100;
+      } else {
+        // letzter gültiger Bin für Schätzung WC / Flur E
+        let li = n - 1; while (li >= 0 && q[li] == null) li--;
+        if (li >= 0) zuGeschMap[k.e] = !!(zuQ[k.e][li] || zuS[k.e]?.[li]);
+      }
+    }
+  }
+
+  // Live-Zustand je Kreis zusammenführen
+  const kreisInfo = {};
+  let sumW3 = 0, nOffen = 0, nZu = 0, nGesch = 0;
+  for (const k of FBH_KREISE) {
+    const km = kMap[k.e] || {};
+    const rl = num(k.e);
+    const vState = k.ventil ? (st?.[k.ventil]?.state ?? (k.vIdx != null && fc?.[String(k.vIdx)] ? (() => {
+      const a = fc[String(k.vIdx)].filter((v) => v != null); return a.length ? (a[a.length - 1] >= 0.5 ? 'on' : 'off') : null; })() : null)) : null;
+    const exakt = k.ventil != null && (vState === 'on' || vState === 'off');
+    let zu = exakt ? (vState === 'off') : zuGeschMap[k.e];
+    if (simZu.includes(k.k.toLowerCase()) || simZu.includes(k.e.toLowerCase())) zu = true;
+    const w3 = w3Map[k.e] ?? 0;
+    if (!pumpeAus) { if (zu) nZu++; else nOffen++; if (!exakt) nGesch++; sumW3 += w3; }
+    // Live Thermostat-Text (WZ / WiGa live aus input_number)
+    let thTxt = k.th;
+    if (k.e === 'sensor.rl_wz_1' || k.e === 'sensor.rl_wz_2') {
+      const wzS = num('input_number.wz_soll') ?? 22.5;
+      thTxt = `HA-Regel · Soll ${zahl(wzS, 1)} °C (Gira abgeklemmt)`;
+    } else if (k.raum === 'WiGa') {
+      const mAuf = num('input_number.wiga_mitte_auf') ?? 20.6, mZu = num('input_number.wiga_mitte_zu') ?? 21.1;
+      const fz = st?.['input_boolean.wiga_frost_zu']?.state === 'on';
+      thTxt = `HA-Regel WiGa Mitte (${zahl(mAuf, 1)}–${zahl(mZu, 1)} °C${fz ? ' · Frost-zu' : ''})`;
+    }
+    kreisInfo[k.e] = {
+      ...k, ist: km.ist ?? k.istDef, sollRoehr: km.soll ?? k.sollDef ?? null,
+      rl, vl: vlLive, spr: (vlLive != null && rl != null && !zu && !pumpeAus) ? vlLive - rl : null,
+      exakt, zu, pumpeAus, w3, kwh3: w3 * 3 / 1000, wNacht: tage.length ? wNacht[k.e] : null,
+      open3: open3Map[k.e], thTxt,
+    };
+  }
+
+  // Raum-Infos (Raumtemp gegen Soll + 3-h-Summe + % vom JOCO-Plan)
+  const raumInfo = {};
+  for (const [rname, r] of Object.entries(FBH_RAEUME)) {
+    const temps = [];
+    for (const x of ['a', 'b', 'c']) {
+      const ort = st?.['input_select.ht_' + x + '_standort']?.state;
+      if (FBH_HT_ORT[ort] === rname) {
+        const v = num('sensor.ht_' + x + '_temperatur');
+        if (v != null) temps.push({ k: ({ 'WiGa-Ecke': 'WiGa Ecke', 'Emils Zimmer': 'Emil' })[ort] || ort, v });
+      }
+    }
+    for (const [e, label] of (FBH_RAUM_T[rname] || [])) {
+      const v = num(e); if (v != null) temps.push({ k: label, v });
+    }
+    let soll = r.soll;
+    if (rname === 'Wohnen') soll = num('input_number.wz_soll') ?? 22.5;
+    if (rname === 'WiGa') soll = num('input_number.daikin_mitte_ziel') ?? 20.5;
+    const haupt = (rname === 'WiGa' ? temps.find((t) => t.k === 'WiGa Mitte') : null) || temps[0] || null;
+    const tR = haupt ? haupt.v : null, dT = tR != null ? tR - soll : null;
+    const rm = dT == null;
+    const stKey = rm ? (r.rm || 'kein') : Math.abs(dT) <= 0.5 ? 'passt' : dT < 0 ? 'kuehl' : 'warm';
+    const ks = r.kreise.map((e) => kreisInfo[e]);
+    const w3 = ks.reduce((a, x) => a + (x?.w3 || 0), 0);
+    const planKs = (r.planKreise || r.kreise).map((e) => kreisInfo[e]);
+    const w3Plan = planKs.reduce((a, x) => a + (x?.w3 || 0), 0);
+    const bed = (r.last != null && taLive != null) ? Math.max(1, r.last * (soll - taLive) / (r.norm + 16)) : null;
+    raumInfo[rname] = {
+      ...r, name: rname, soll, temps, tR, dT, rm, st: stKey,
+      w3, w3Plan, bed, pct: bed ? Math.round(w3Plan / bed * 100) : null,
+      alleZu: ks.every((x) => x.zu), gesch: ks.some((x) => !x.exakt), pumpeAus,
+    };
+  }
+  return { kreisInfo, raumInfo, vlLive, rlLive, qLive, taLive, pumpeAus, sumW3, nOffen, nZu, nGesch };
+}
+
+// X-Ray Transparenz der Haushülle (sauberes Speichern/Wiederherstellen)
+const fbhMatOrig = new Map(), fbhMeshOrig = new Map();
+function fbhRoentgen(an) {
+  if (an) {
+    for (const root of hausObjekte) {
+      root.traverse((o) => {
+        if (!fbhMeshOrig.has(o)) fbhMeshOrig.set(o, { visible: o.visible, castShadow: o.castShadow, receiveShadow: o.receiveShadow });
+        if (o.isSprite || root === fahneWP || root === fahneDK || root === luftWG || root === plDach || root === plEmil || root === fuehler) { o.visible = false; return; }
+        if (!o.isMesh) return;
+        const ms = Array.isArray(o.material) ? o.material : [o.material];
+        if (ms.some((m) => m.userData?.verdeckt)) { o.visible = false; return; }   // Nachbarhaus ausblenden
+        o.castShadow = false; o.receiveShadow = false;
+        const istMod = module.includes(o);
+        for (const m of ms) {
+          if (m === matUnsicht) continue;
+          if (!fbhMatOrig.has(m)) fbhMatOrig.set(m, { transparent: m.transparent, opacity: m.opacity, depthWrite: m.depthWrite });
+          m.transparent = true; m.depthWrite = false;
+          m.opacity = istMod ? 0.14 : (m === matGlas || m === matGlasDach) ? 0.09 : m === matDach ? 0.065 : 0.085;
+          m.needsUpdate = true;
+        }
+      });
+    }
+    windPfeil.visible = false;
+    scene.background = new THREE.Color(0x0d131d); document.body.style.background = '#0d131d';
+    boden.material.color.set(0x111924);
+    fbhRoot.visible = true;
+  } else {
+    for (const [m, orig] of fbhMatOrig.entries()) { Object.assign(m, orig); m.needsUpdate = true; }
+    for (const [o, orig] of fbhMeshOrig.entries()) Object.assign(o, orig);
+    fbhRoot.visible = false;
+  }
+}
+
+function fbhLegendeMalen() {
+  const leg = document.getElementById('legende');
+  if (!FBH.an) { leg.innerHTML = 'Leistung je Modul<div class="bar"></div>0 · · · 425 W'; return; }
+  const barStyle = FBH.modus === 'rl'
+    ? 'background:linear-gradient(90deg,#1d4ed8,#3b82f6,#8b5cf6,#ea580c,#facc15)'
+    : 'background:linear-gradient(90deg,#334155,#9a3412,#ea580c,#f59e0b,#fef08a)';
+  leg.innerHTML = (FBH.modus === 'rl' ? 'Rücklauf °C' : 'Wärme 3 h (W/m²)')
+    + `<div class="bar" style="${barStyle}"></div>`
+    + (FBH.modus === 'rl' ? '23 · · · 33 °C' : '0 · · · 75 W/m²')
+    + `<div class="fleg">`
+    + `<span class="fl"><i class="sw zu-ex"></i>Ventil zu</span>`
+    + `</div>`;
+}
+
+function fbhEtageAnwenden() {
+  const istAlle = FBH.etage === 'alle';
+  fbhGuides.visible = FBH.faecher;
+  for (const [et, sp] of Object.entries(fbhEtageBadges)) sp.visible = istAlle || et === FBH.etage;
+  for (const k of FBH_KREISE) {
+    const m = fbhMeshByE[k.e], aktiv = istAlle || k.g === FBH.etage;
+    m.material.opacity = aktiv ? 0.96 : 0.08;
+    m.renderOrder = aktiv ? (k.wand ? 8 : 6) : 2;
+  }
+  const schmal = window.innerWidth < 520;
+  for (const [rname, r] of Object.entries(FBH_RAEUME)) {
+    const sp = fbhSprites[rname], aktiv = istAlle || r.g === FBH.etage;
+    sp.visible = FBH.schilder && aktiv && !(istAlle && r.nurEtage && !FBH.faecher);
+    const sc = (istAlle && !FBH.faecher) ? (schmal ? 1.95 : 2.15) : (schmal ? 2.35 : 2.55);
+    sp.scale.set(sc, sc * 104 / 360, 1);
+  }
+  FBH.zielY = FBH.etage === 'KG' ? -1.3 : FBH.etage === 'EG' ? 1.1 : FBH.etage === 'OG' ? (3.5 + (FBH.faecher ? FBH_FAEC.OG : 0))
+    : FBH.etage === 'DG' ? (6.1 + (FBH.faecher ? FBH_FAEC.DG : 0)) : (FBH.faecher ? 5.6 : 4.5);
+  document.querySelectorAll('#fbhEtagen button').forEach((b) => b.classList.toggle('an', b.dataset.e === FBH.etage));
+  document.getElementById('fbhFaecher').classList.toggle('an', FBH.faecher);
+  document.getElementById('fbhModus').classList.toggle('an', FBH.modus === 'rl');
+  document.getElementById('fbhSchilder').classList.toggle('an', FBH.schilder);
+  if (FL_OK) flussEtagen();
+  anfordern();
+}
+
+function fbhDetailsHtml(e, alsKarte = false) {
+  const d = FBH.daten; if (!d || !d.kreisInfo[e]) return '';
+  const k = d.kreisInfo[e], r = d.raumInfo[k.raum];
+  const stFarbe = FBH_ST_F[r.st]?.[0] || '#94a3b8', stWort = FBH_ST_F[r.st]?.[1] || '';
+  const titel = k.k === k.raum ? `${k.g} · ${k.k}` : `${k.g} · ${k.k} (${k.raum})`;
+  const fmtR = (v) => zahl(v, 2).replace(/,00$/, '').replace(/(,\d)0$/, '$1');
+  const vBadge = k.pumpeAus ? '<span class="badge b-aus">Pumpe aus</span>'
+    : k.zu ? '<span class="badge b-zu">ZU</span>' : '<span class="badge b-auf">OFFEN</span>';
+  const rlTxt = k.pumpeAus ? '– (Pumpe aus)' : (k.exakt && k.zu) ? '– (Ventil zu)' : k.rl != null ? `${zahl(k.rl, 1)} °C${k.spr != null ? ` (Δ ${zahl(k.spr, 1)} K)` : ''}` : '–';
+  const openTxt = k.open3 != null ? `${Math.round(k.open3)} % offen in 3 h` : 'Durchfluss-/RL-Schätzung';
+  const raumTxt = r.tR != null
+    ? `<span style="color:${stFarbe}">${zahl(r.tR, 1)} °C</span> / Soll ${zahl(r.soll, r.soll % 1 ? 1 : 0)} °C (<span style="color:${stFarbe}">${r.st === 'passt' ? 'passt' : (r.dT > 0 ? '+' : '−') + zahl(Math.abs(r.dT), 1) + ' K'}</span>)`
+    : `<span style="color:${stFarbe}">${stWort}</span> <span class="g">(kein Fühler)</span>`;
+  const nebenT = r.temps.length > 1 ? ` <span class="g">(${r.temps.map((t) => `${t.k} ${zahl(t.v, 1)}°`).join(' · ')})</span>` : '';
+  const planTxt = r.pct != null ? ` · Raum ${zahl(r.w3Plan)} W (${r.pct} % Plan)` : '';
+  const nachtTxt = k.wNacht != null ? ` · Ø Nacht ${zahl(k.wNacht)} W` : '';
+  if (!alsKarte) {
+    return `<div class="n">${titel}${vBadge}</div>`
+      + `<div class="g">${k.l} · Röhrchen ${fmtR(k.ist)}${k.sollRoehr ? ' / ' + fmtR(k.sollRoehr) : ''} l/min</div>`
+      + `Ventil: <span class="g">${k.vText} · ${openTxt}</span><br>`
+      + `Rücklauf: <b style="color:#f59e0b">${rlTxt}</b> <span class="g">(VL ${zahl(k.vl, 1)} °C)</span><br>`
+      + `Wärme (3 h): <b style="color:#fdba74">${zahl(k.w3)} W</b> <span class="g">(${zahl(k.kwh3, 2)} kWh${planTxt}${nachtTxt})</span><br>`
+      + `Raum: ${raumTxt}${nebenT}<br>`
+      + `Thermostat: <span style="color:#e2e8f0">${k.thTxt}</span>`;
+  }
+  const liste = fbhSichtbareKreise(), pos = liste.indexOf(e);
+  return `<div class="hd"><span class="n">${titel}${vBadge}</span>`
+    + `<button id="fbhPrev" title="Vorheriger Kreis">‹</button><button id="fbhNext" title="Nächster Kreis">›</button>`
+    + `<button id="fbhCardZu" title="Schließen">${ic('zu')}</button></div>`
+    + `<div style="color:var(--grau);font-size:11px;margin-bottom:4px">${k.l} · Röhrchen ${fmtR(k.ist)}${k.sollRoehr ? ' / ' + fmtR(k.sollRoehr) : ''} l/min · ${pos + 1}/${liste.length}</div>`
+    + `<div class="row"><span class="k">Ventil</span><span class="v">${openTxt}</span></div>`
+    + `<div class="row"><span class="k">Rücklauf / VL</span><span class="v" style="color:#f59e0b">${rlTxt} <span style="color:var(--grau);font-weight:400">/ ${zahl(k.vl, 1)} °C</span></span></div>`
+    + `<div class="row"><span class="k">Wärme zuletzt (3 h)</span><span class="v" style="color:#fdba74">${zahl(k.w3)} W (${zahl(k.kwh3, 2)} kWh)${r.pct != null ? ` · ${r.pct} %` : ''}</span></div>`
+    + `<div class="row"><span class="k">Raum gegen Soll</span><span class="v">${raumTxt}</span></div>`
+    + (nebenT ? `<div class="row"><span class="k">Weitere Fühler</span><span class="v" style="font-weight:400">${r.temps.map((t) => `${t.k} ${zahl(t.v, 1)} °C`).join(' · ')}</span></div>` : '')
+    + `<div class="row"><span class="k">Thermostat</span><span class="v" style="font-weight:500">${k.thTxt}</span></div>`;
+}
+
+function fbhSichtbareKreise() { return FBH_KREISE.filter((k) => FBH.etage === 'alle' || k.g === FBH.etage).map((k) => k.e); }
+function fbhKarteZeigen(e) {
+  FBH.wahl = e;
+  const card = document.getElementById('fbhCard');
+  if (!e || !FBH.daten?.kreisInfo[e]) { card.hidden = true; document.body.classList.remove('fbh-card'); fbhAlleMalen(); return; }
+  card.innerHTML = nm(fbhDetailsHtml(e, true)); card.hidden = false; document.body.classList.add('fbh-card');
+  const liste = fbhSichtbareKreise(), idx = liste.indexOf(e);
+  document.getElementById('fbhCardZu').onclick = () => fbhKarteZeigen(null);
+  document.getElementById('fbhPrev').onclick = () => fbhKarteZeigen(liste[(idx - 1 + liste.length) % liste.length]);
+  document.getElementById('fbhNext').onclick = () => fbhKarteZeigen(liste[(idx + 1) % liste.length]);
+  fbhAlleMalen();
+}
+function fbhAlleMalen() {
+  if (!FBH.daten) return;
+  for (const k of FBH_KREISE) fbhKreisMalen(k, FBH.daten.kreisInfo[k.e], FBH.wahl === k.e || FBH.hover === k.e);
+  for (const [rn, ri] of Object.entries(FBH.daten.raumInfo)) fbhSchildMalen(rn, ri);
+  anfordern();
+}
+
+function fbhTreffer(rc) {
+  const ziele = fbhMeshes.filter((m) => FBH.etage === 'alle' || m.userData.g === FBH.etage);
+  const t = rc.intersectObjects(ziele, false)[0];
+  if (t) return t.object.userData.fbhE;
+  if (FBH.schilder) {
+    const sps = Object.values(fbhSprites).filter((s) => s.visible);
+    const ts = rc.intersectObjects(sps, false)[0];
+    if (ts) return ts.object.userData.fbhE;
+  }
+  return null;
+}
+function fbhHover(key, ev) {
+  if (FBH.hover !== key) { FBH.hover = key; fbhAlleMalen(); }
+  if (!key || !ev) { tip.style.display = 'none'; return; }
+  tip.innerHTML = nm(fbhDetailsHtml(key, false)); tip.style.display = 'block';
+  const r = cv.getBoundingClientRect();
+  let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 12;
+  if (x + tip.offsetWidth > r.width - 6) x = ev.clientX - r.left - tip.offsetWidth - 14;
+  if (y + tip.offsetHeight > r.height - 6) y = r.height - tip.offsetHeight - 6;
+  tip.style.left = Math.max(x, 4) + 'px'; tip.style.top = Math.max(y, 4) + 'px';
+}
+function fbhKlick(key) {
+  tip.style.display = 'none';
+  if (!key) { fbhKarteZeigen(null); return; }
+  fbhKarteZeigen(FBH.wahl === key ? null : key);
+}
+
+async function fbhAktualisieren() {
+  const d = await fbhDatenRechnen(); FBH.daten = d;
+  fbhAlleMalen(); fbhLegendeMalen(); fbhEtageAnwenden();
+  if (FBH.wahl) fbhKarteZeigen(FBH.wahl);
+  const spr = (d.vlLive != null && d.rlLive != null) ? d.vlLive - d.rlLive : null;
+  document.querySelector('#kopf b').innerHTML = ic('fbh', '#fb923c', 18) + (d.pumpeAus
+    ? 'FBH-Röntgen · HK-Pumpe aus'
+    : `FBH-Röntgen · ${zahl(d.sumW3 / 1000, 2)} kW (3 h) · ${d.nOffen}/17 offen`);
+  document.getElementById('kopf2').textContent = `VL ${zahl(d.vlLive, 1)} °C · RL ${zahl(d.rlLive, 1)} °C${spr != null ? ` (Δ ${zahl(spr, 1)} K)` : ''} · ${zahl(d.qLive)} l/h · außen ${zahl(d.taLive, 1)} °C`;
+  const snapTxt = quelle === 'snap' && SNAP.zeit ? ` · Schnappschuss ${SNAP.zeit.slice(8, 10)}.${SNAP.zeit.slice(5, 7)}. ${SNAP.zeit.slice(11, 16)}` : '';
+  document.getElementById('kopf3').textContent = d.pumpeAus ? `alle Kreise stehen${snapTxt}`
+    : `${d.nZu} zu${FBH.etage !== 'alle' ? ' · Etage ' + FBH.etage : ''}${snapTxt}`;
+  anfordern();
+}
+
+async function fbhStart(opts = {}) {
+  if (SIM.an) simEnde();
+  FBH.blick = { pos: cam.position.clone(), ziel: controls.target.clone() };
+  FBH.an = true;
+  if (opts.etage) FBH.etage = opts.etage;
+  if (opts.faecher != null) FBH.faecher = !!opts.faecher;
+  if (opts.modus) FBH.modus = opts.modus;
+  if (opts.schilder != null) FBH.schilder = !!opts.schilder;
+  document.body.classList.add('fbh');
+  document.getElementById('zfbh').classList.add('an');
+  document.getElementById('fbhBar').hidden = false;
+  tip.style.display = 'none';
+  fbhRoentgen(true);
+  await fbhAktualisieren();
+  if (opts.kreis) fbhKarteZeigen(opts.kreis);
+}
+function fbhEnde() {
+  FBH.an = false; FBH.wahl = null; FBH.hover = null; FBH.zielY = null;
+  document.body.classList.remove('fbh', 'fbh-card');
+  document.getElementById('zfbh').classList.remove('an');
+  document.getElementById('fbhBar').hidden = true;
+  document.getElementById('fbhCard').hidden = true;
+  tip.style.display = 'none';
+  if (FL_OK) flussEtagen();   // zuerst KG-Ausblendung zurücknehmen (Gemini-Fund: sonst bleiben Nachbarhaus/Fühler weg)
+  fbhRoentgen(false); fbhLegendeMalen();
+  if (FBH.blick) { cam.position.copy(FBH.blick.pos); controls.target.copy(FBH.blick.ziel); controls.update(); FBH.blick = null; }
+  aktualisieren();
+}
+
+// ---------- Keller + Wasserfluss im FBH-Röntgen (Entwurf 02.12.2026, Nutzer: Skizze + Fotos Keller/fotos_2026-12-02) ----------
+// Lage (Hauskoordinaten x 0 = Nr. 45 … 5,98 SW, y 0 = Garten … 9,5 Straße): Kamin (Doppelschacht im EG-Bauplan zwischen Diele und Küche) x 3,1–3,7 / y 4,4–5,3
+// = Steigleitungen VL/RL; alle 3 HKV genau übereinander in der Flurwand daneben (x 3,0, längs in y). Keller: Werkstatt (Garten, Nr. 45 bis Flurkante),
+// Musikzimmer (Garten, SW), Flur/Vorrat (Mitte), Waschraum/Technik (L-förmig zur Straße). Geräte nach Nutzer-Skizze.
+// Fluss: WP → Inneneinheit → Umschaltventil: FBH (T-Stück, Puffer parallel) → PMG → Decke Vorratsgang → Kamin → HKV → offene Kreise; bei WW-Ladung → BWWP.
+var FL_OK = false;   // var: wird vor diesem Block schon abgefragt (Etagen-Wahl beim Start)
+const KZ = -2.42, KD = -0.22, KR = -0.42;   // Kellerboden, Kellerdecke, Rohrhöhe unter der Decke
+const KAMIN = { x: 3.33, y: 5.08 }, HKV = { x: 3.0, y: 4.9 };   // Kamin = straßenseitiger Zug des Doppelschachts (Nutzer: der gartenseitige ist leer)
+const fbhKG = new THREE.Group(); fbhRoot.add(fbhKG);
+const FL = { pfade: [], t0: performance.now(), stand: 0 };
+const kgMat = (c, o = 1) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6, emissive: c, emissiveIntensity: 0.25, transparent: o < 1, opacity: o });
+function kgBox(grp, x0, x1, y0, y1, z0, z1, mat) { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, z1 - z0, y1 - y0), mat); m.position.copy(P((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)); grp.add(m); return m; }
+function kgZyl(grp, x, y, r, z0, z1, mat) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, z1 - z0, 28), mat); m.position.copy(P(x, y, (z0 + z1) / 2)); grp.add(m); return m; }
+function kgSchild(grp, txt, pos, farbe = '#cbd5e1', gr = 1) {
+  const c = document.createElement('canvas'); c.width = 300; c.height = 64; const g = c.getContext('2d');
+  g.fillStyle = 'rgba(15,23,42,.82)'; g.beginPath(); g.roundRect(2, 2, 296, 60, 12); g.fill(); g.strokeStyle = farbe; g.lineWidth = 3; g.stroke();
+  g.fillStyle = '#f1f5f9'; g.font = 'bold 28px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 150, 33);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.scale.set(1.25 * gr, 0.27 * gr, 1); s.position.copy(P(...pos)); s.renderOrder = 14; grp.add(s); return s;
+}
+// Kellerräume (Boden + Umriss + Name)
+{ const R = [['Werkstatt', [[0, 0], [3.64, 0], [3.64, 4.45], [0, 4.45]]], ['Musikzimmer', [[3.72, 0], [5.98, 0], [5.98, 4.44], [3.72, 4.44]]],
+    ['Flur', [[1.86, 4.46], [3.65, 4.46], [3.65, 7.28], [1.86, 7.28]]],
+    ['Waschraum / Technik', [[3.65, 4.46], [5.98, 4.46], [5.98, 9.5], [0, 9.5], [0, 7.28], [3.65, 7.28]]]];
+  for (const [n, poly] of R) {
+    const sh = new THREE.Shape(poly.map(([x, y]) => new THREE.Vector2(x, y)));
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: n.startsWith('Wasch') ? 0x1e293b : 0x18212f, transparent: true, opacity: 0.85, side: THREE.DoubleSide }));
+    m.rotation.x = Math.PI / 2; m.position.y = KZ; fbhKG.add(m);   // Shape liegt in (x, y) → Haus-y = Welt-z
+    const l = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(poly.map(([x, y]) => P(x, y, KZ + 0.01))), new THREE.LineBasicMaterial({ color: 0x64748b }));
+    fbhKG.add(l);
+    const cx = n.startsWith('Wasch') ? 4.8 : poly.reduce((a, p) => a + p[0], 0) / poly.length, cy = n.startsWith('Wasch') ? 8.4 : poly.reduce((a, p) => a + p[1], 0) / poly.length;
+    kgSchild(fbhKG, n, [cx, cy, KZ + 0.35], '#64748b', 0.9);
+  }
+  const kl = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([P(0, 0, KD), P(B, 0, KD), P(B, T, KD), P(0, T, KD)]), new THREE.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.6 }));
+  fbhKG.add(kl); kgSchild(fbhKG, 'Keller', [B + 0.9, T - 0.5, KZ + 0.2], '#475569', 0.8);
+}
+// Geräte (Nutzer-Skizze 02.12.2026)
+const KGG = {
+  innen: kgBox(fbhKG, 1.18, 1.62, 7.3, 7.58, KZ + 1.0, KZ + 1.85, kgMat(0xf1f5f9)),
+  puffer: kgZyl(fbhKG, 0.47, 7.71, 0.36, KZ, KZ + 1.75, kgMat(0x9ca3af)),
+  bwwp: kgZyl(fbhKG, 4.18, 5.07, 0.33, KZ, KZ + 1.9, kgMat(0xf8fafc)),
+  pmg: kgBox(fbhKG, 3.08, 3.42, 7.12, 7.27, KZ + 0.95, KZ + 1.55, kgMat(0x111827, 1)),
+  hv: kgBox(fbhKG, 2.8, 3.5, 9.3, 9.46, KZ + 0.8, KZ + 1.85, kgMat(0xf1f5f9)),
+  wasch: kgBox(fbhKG, 0.1, 0.7, 8.1, 8.7, KZ, KZ + 1.7, kgMat(0xe5e7eb)),   // direkt neben dem Puffer (Foto IMG_9627)
+  pv: kgBox(fbhKG, 5.82, 5.95, 5.4, 7.6, KZ + 0.5, KZ + 1.9, kgMat(0x1d4ed8)),
+  akku: kgBox(fbhKG, 5.2, 5.92, 4.52, 5.06, KZ, KZ + 0.48, kgMat(0x334155)) };   // 2 Module übereinander, halb so hoch (Nutzer)   // Akku gegenüber der BWWP in der anderen Ecke (Nutzer 02.12.2026)
+kgSchild(fbhKG, 'Inneneinheit', [1.4, 7.45, KZ + 2.05], '#f59e0b'); kgSchild(fbhKG, 'Puffer', [0.47, 7.71, KZ + 1.95], '#94a3b8');
+kgSchild(fbhKG, 'BWWP', [4.18, 5.07, KZ + 2.1], '#e2e8f0'); kgSchild(fbhKG, 'PMG', [3.25, 7.2, KZ + 1.75], '#f87171');
+kgSchild(fbhKG, 'Verteilerschrank', [3.15, 9.3, KZ + 2.05], '#94a3b8', 0.9); kgSchild(fbhKG, 'Waschm. + Trockner', [0.4, 8.4, KZ + 1.95], '#94a3b8', 0.9);
+kgSchild(fbhKG, 'PV-Wechselrichter', [5.7, 6.5, KZ + 2.1], '#60a5fa', 0.9); kgSchild(fbhKG, 'Akku', [5.56, 4.79, KZ + 0.8], '#4ade80', 0.85);
+{ kgBox(fbhKG, WPX[0], WPX[1], WPY0, WPY0 + 0.56, 0, 0.98, kgMat(0xd1d5db)); kgSchild(fbhKG, 'Wärmepumpe', [(WPX[0] + WPX[1]) / 2, WPY0 + 0.28, 1.35], '#f59e0b'); }
+// HKV je Geschoss (Kasten in der Flurwand) + Steigleitung im Kamin
+const ETZ = { EG: 0, OG: 2.75, DG: 5.425 };
+for (const [g, z] of Object.entries(ETZ)) {
+  kgBox(fbhEtagen[g], HKV.x - 0.06, HKV.x + 0.06, HKV.y - 0.42, HKV.y + 0.42, z + 0.25, z + 0.9, kgMat(0x7f1d1d, 0.9));
+  kgSchild(fbhEtagen[g], 'HKV ' + g, [HKV.x - 0.1, HKV.y, z + 1.15], '#f87171', 0.85);
+}
+// Treppen (Nutzer 02.12.2026, EG-Bauplan): U-Lauf, beide Enden zur Diele, zwei gewendelte Knicke an der Wand zu Nr. 45;
+// unten Straßenseite, oben Gartenseite (gegenüber HKV). Leicht dargestellt: dünne Trittstufen + angedeutete Setzstufen, in den Knicken als Wendelstufen.
+{ const lauf = [[1.85, 6.85], [0.5, 6.85], [0.5, 4.9], [1.85, 4.9]], W = 0.425;   // endet vor der Waschraum-Wand (y 7,28)   // Laufbreite 0,85
+  const teile = []; let L = 0;   // Mittellinie: Geraden + Viertelkreise (Mittelpunkt = innere Ecke)
+  const dir = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
+  let start = lauf[0];
+  for (let k = 1; k < lauf.length; k++) {
+    const d0 = dir(lauf[k - 1], lauf[k]), ende = k < lauf.length - 1 ? [lauf[k][0] - d0[0] * W, lauf[k][1] - d0[1] * W] : lauf[k];
+    const lg = Math.hypot(ende[0] - start[0], ende[1] - start[1]); teile.push({ t: 'g', a: start, d: d0, l: lg, s: L }); L += lg;
+    if (k < lauf.length - 1) { const d1 = dir(lauf[k], lauf[k + 1]), c = [lauf[k][0] + (d1[0] - d0[0]) * W, lauf[k][1] + (d1[1] - d0[1]) * W];
+      const w0 = Math.atan2(ende[1] - c[1], ende[0] - c[0]), dreh = Math.sign(d0[0] * d1[1] - d0[1] * d1[0]);
+      teile.push({ t: 'b', c, w0, dreh, l: W * Math.PI / 2, s: L }); L += W * Math.PI / 2; start = [lauf[k][0] + d1[0] * W, lauf[k][1] + d1[1] * W]; }
+  }
+  const an = (s) => { const q = teile.find((t) => s <= t.s + t.l + 1e-6) || teile[teile.length - 1], u = s - q.s;   // Punkt + Normale (nach links)
+    if (q.t === 'g') return { p: [q.a[0] + q.d[0] * u, q.a[1] + q.d[1] * u], n: [-q.d[1], q.d[0]] };
+    const w = q.w0 + q.dreh * u / W, r = [Math.cos(w), Math.sin(w)], tg = [-q.dreh * r[1] * -1 * -1, q.dreh * r[0]];
+    return { p: [q.c[0] + r[0] * W, q.c[1] + r[1] * W], n: q.dreh > 0 ? [-r[0], -r[1]] : r }; };
+  const matTritt = new THREE.MeshStandardMaterial({ color: 0xa8b3c2, emissive: 0x334155, emissiveIntensity: 0.4, transparent: true, opacity: 0.38, depthWrite: false, side: THREE.DoubleSide });
+  const matSetz = new THREE.MeshBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide });
+  const matKante = new THREE.LineBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.45 });
+  for (const [grp, z0, z1] of [[fbhKG, KZ, 0], [fbhEtagen.EG, 0, 2.75], [fbhEtagen.OG, 2.75, 5.425]]) {
+    const n = Math.round((z1 - z0) / 0.18), h = (z1 - z0) / n, tritt = [], setz = [], kant = [];
+    const kante = (s) => { const q = an(s); return [[q.p[0] - q.n[0] * W, q.p[1] - q.n[1] * W], [q.p[0] + q.n[0] * W, q.p[1] + q.n[1] * W]]; };
+    for (let i = 0; i < n; i++) {
+      const [a1, a2] = kante(i / n * L), [b1, b2] = kante((i + 1) / n * L), zt = z0 + h * (i + 1);
+      const q = [a1, a2, b2, b1].map(([x, y]) => P(x, y, zt));
+      tritt.push(q[0], q[1], q[2], q[0], q[2], q[3]);
+      const u1 = P(a1[0], a1[1], zt - h), u2 = P(a2[0], a2[1], zt - h); setz.push(u1, u2, q[1], u1, q[1], q[0]);
+      kant.push(q[0], q[1], q[1], q[2], q[2], q[3], q[3], q[0]);
+    }
+    const geo = (pts) => new THREE.BufferGeometry().setFromPoints(pts);
+    const t = new THREE.Mesh(geo(tritt), matTritt); t.geometry.computeVertexNormals(); grp.add(t);
+    grp.add(new THREE.Mesh(geo(setz), matSetz)); grp.add(new THREE.LineSegments(geo(kant), matKante));
+  }
+}
+// Rohre + Teilchen
+const RV = 0xef4444, RR = 0x3b82f6;
+const FLUSS_TEX = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 4; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 64, 0); gr.addColorStop(0, 'rgba(255,255,255,0.15)'); gr.addColorStop(0.55, 'rgba(255,255,255,1)'); gr.addColorStop(0.7, 'rgba(255,255,255,0.15)');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 4); return c; })();
+function rohr(grp, pts, farbe, art, r = 0.038) {   // Rohr rot/blau; läuft Wasser, wandert ein helles Strichmuster in Flussrichtung (wie Heizungsschema)
+  const v = pts.map((p) => P(...p)), cp = new THREE.CurvePath(); for (let i = 1; i < v.length; i++) cp.add(new THREE.LineCurve3(v[i - 1], v[i]));
+  const len = cp.getLength(), tex = new THREE.CanvasTexture(FLUSS_TEX); tex.wrapS = THREE.RepeatWrapping; tex.repeat.set(Math.max(1, len / 0.32), 1);
+  const mat = new THREE.MeshBasicMaterial({ color: farbe, map: tex, transparent: true, opacity: 0.95, depthWrite: false });
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(cp, Math.max(16, Math.round(len * 24)), r, 8, false), mat);
+  tube.renderOrder = 9; grp.add(tube);
+  const p = { cp, len, tube, tex, mat, farbe, art, grp, f: 0 }; FL.pfade.push(p); return p;
+}
+const V = (pts, d = 0.12) => pts.map(([x, y, z]) => [x + d, y, z]);   // Rücklauf parallel versetzt
+// Rohrführung Keller (Nutzer 02.12.2026 + Foto IMG_7885): WP-Leitungen an der Grenze zu Nr. 45, kommen über dem Trockner dicht unter der
+// Kellerdecke rein, laufen die Wand entlang um die Ecke hinter dem Puffer zur Inneneinheit. WP-VL → in die Inneneinheit; WP-RL → runter in den
+// Haupt-RL am Boden (T-Stück zum Puffer). Inneneinheit-VL → runter, T-Stück: rechts zur PMG, links in den Puffer. Dritte Leitung = VL zur BWWP.
+const KB = KZ + 0.3;   // Höhe der Hauptleitungen über dem Kellerboden
+{ const wx = (WPX[0] + WPX[1]) / 2, zu = (d) => [[WPX[0] + 0.1 + d, WPY0 + 0.28, 0.08], [WPX[0] + 0.1 + d, WPY0 + 0.28, -0.5], [0.12 + d, WPY0 + 0.28, -0.5],   // Auslass CHA-07 unten ganz links (Nutzer 02.12.2026)
+    [0.12 + d, T, KR + d * 0.5], [0.12 + d, 7.42 + d, KR + d * 0.5], [1.32 + d, 7.42 + d, KR + d * 0.5]];
+  rohr(fbhKG, [...zu(0).slice(0, -1), [1.08, 7.42, KR], [1.08, 7.42, KZ + 0.85], [1.32, 7.42, KZ + 0.85], [1.32, 7.42, KZ + 1.0]], RV, 'wp');   // WP-VL → Inneneinheit von unten (Nutzer)
+  rohr(fbhKG, [[1.12, 7.5, KB], [1.12, 7.5, KR + 0.06], ...zu(0.14).reverse()].reverse().reverse(), RR, 'wp'); }   // Haupt-RL → WP
+// Inneneinheit-VL runter → T-Stück: rechts zur PMG, links in den Puffer
+rohr(fbhKG, [[1.5, 7.42, KZ + 1.0], [1.5, 7.42, KB + 0.12]], RV, 'fbh');   // Inneneinheit → T-Stück (WP heizt)
+rohr(fbhKG, [[1.5, 7.42, KB + 0.12], [3.25, 7.42, KB + 0.12], [3.25, 7.2, KB + 0.12], [3.25, 7.2, KZ + 0.95]], RV, 'hk');   // T-Stück → PMG (HK-Pumpe)
+rohr(fbhKG, [[1.5, 7.42, KB + 0.12], [1.0, 7.42, KB + 0.12], [1.0, 7.42, KZ + 1.45], [0.8, 7.55, KZ + 1.45]], RV, 'puffer');   // VL oben in den Puffer (Foto Nutzer), RL unten raus
+// Haupt-RL am Boden: PMG → T-Stück → Puffer bzw. zurück zur WP (Aufstieg bei x 1,12 oben)
+rohr(fbhKG, [[3.38, 7.2, KZ + 0.95], [3.38, 7.5, KB], [1.12, 7.5, KB]], RR, 'hk');
+rohr(fbhKG, [[0.72, 7.6, KB], [0.72, 7.5, KB], [1.12, 7.5, KB]], RR, 'puffer');
+// VL/RL zur BWWP (Fotos IMG_9642–9647): von der Inneneinheit runter an den Boden, unter dem Ausguss entlang zum Wandpfeiler neben der Tür
+// zum Treppenvorraum, dort senkrecht hoch zur Decke, an der Decke um die Ecke und die Flurwand entlang zur BWWP
+{ const PF = 3.5;   // Wandpfeiler (x): erst rechts der PMG hoch zur Decke (Nutzer)
+  const weg = (d) => [[1.58 + d, 7.4 + d, KB + 0.24], [PF + d, 7.4 + d, KB + 0.24], [PF + d, 7.4 + d, KR + 0.06], [3.72 + d, 7.4 + d, KR + 0.06], [3.72 + d, 5.07, KR + 0.06], [4.0, 5.07 + d, KR + 0.06]];
+  // Anschlüsse an der BWWP hinten (Wandseite): VL mittig, RL unten (Nutzer 02.12.2026, will es noch prüfen)
+  rohr(fbhKG, [[1.58, 7.42, KZ + 1.0], ...weg(0).slice(0, 5), [3.72, 4.95, KR + 0.06], [3.72, 4.95, KZ + 0.95], [3.86, 4.95, KZ + 0.95]], RV, 'ww');
+  rohr(fbhKG, [[3.86, 5.2, KZ + 0.3], [3.85, 5.2, KZ + 0.3], [3.85, 5.2, KR + 0.06], ...weg(0.13).slice(1, 4).reverse(), [1.71, 7.53, KB + 0.24], [1.71, 7.53, KB], [1.12, 7.5, KB]], RR, 'ww'); }
+// PMG → Decke Vorratsgang → Kamin → Steigleitung → HKV je Geschoss
+{ const a = [[3.25, 7.2, KZ + 0.95], [3.25, 7.2, KR], [KAMIN.x, 7.2, KR], [KAMIN.x, KAMIN.y, KR], [KAMIN.x, KAMIN.y, KD]];
+  rohr(fbhKG, a, RV, 'hk'); rohr(fbhKG, V(a).reverse(), RR, 'hk');
+  const st = [['EG', 0, 2.75], ['OG', 2.75, 5.425], ['DG', 5.425, 5.425]];
+  for (const [g, z0, z1] of st) { const grp = fbhEtagen[g], zh = z0 + 0.55;
+    const up = g === 'DG' ? [[KAMIN.x, KAMIN.y, z0 - 0.02], [KAMIN.x, KAMIN.y, zh], [HKV.x + 0.06, HKV.y, zh]] : [[KAMIN.x, KAMIN.y, z0 - 0.02], [KAMIN.x, KAMIN.y, z1 - 0.02]];
+    rohr(grp, up, RV, 'hk'); rohr(grp, V(up).reverse(), RR, 'hk');
+    if (g !== 'DG') { const ab = [[KAMIN.x, KAMIN.y + 0.08, zh], [HKV.x + 0.06, HKV.y + 0.08, zh]]; rohr(grp, ab, RV, 'hk'); } }
+}
+// HKV → Kreise (Vorlauf, nur offen)
+const KREIS_ROHR = {};
+for (const k of FBH_KREISE) { const z = ETZ[k.g] + 0.13, grp = fbhEtagen[k.g];
+  let cx, cy; if (k.wand) { const w = k.wand; cx = w.achse === 'x' ? w.fix : (w.a0 + w.a1) / 2; cy = w.achse === 'x' ? (w.a0 + w.a1) / 2 : w.fix; }
+  else { cx = k.poly.reduce((a, p) => a + p[0], 0) / k.poly.length; cy = k.poly.reduce((a, p) => a + p[1], 0) / k.poly.length; }
+  const ende = k.wand ? [[cx, cy, z], [cx, cy, k.wand.z0 + 0.1]] : [[cx, cy, z]];   // Wandheizung: bis an die Wandfläche hoch
+  KREIS_ROHR[k.e] = rohr(grp, [[HKV.x, HKV.y, ETZ[k.g] + 0.3], [HKV.x, HKV.y, z], [cx, HKV.y, z], ...ende], RV, 'kreis:' + k.e, 0.026); }
+// Durchflüsse lesen (alle 3 s) und Teilchen bewegen
+function flussLesen() {
+  const st = haZustaende() || {}, n = (e) => { const v = parseFloat(st[e]?.state); return isNaN(v) ? null : v; };
+  const wpAn = (n('sensor.wp_leistung_elektrisch_gesamt') ?? 0) > 150, ww = st['binary_sensor.cmi_anforderung_wp_ww_ladung']?.state === 'on';
+  const qLade = n('sensor.cmi_durchfluss_ladekreis') ?? 0, qHK = n('sensor.cmi_hk_durchfluss') ?? 0, pumpe = st['binary_sensor.cmi_hk_pumpe']?.state === 'on';
+  const ki = FBH.daten?.kreisInfo || {};
+  for (const p of FL.pfade) {
+    let q = 0;   // l/h → Teilchentempo
+    if (p.art === 'wp') q = wpAn ? qLade : 0;
+    else if (p.art === 'ww') q = wpAn && ww ? qLade : 0;
+    else if (p.art === 'fbh') q = wpAn && !ww ? qLade : 0;
+    else if (p.art === 'puffer') q = (wpAn && !ww ? qLade : 0) - (pumpe ? qHK : 0);   // > 0 Puffer lädt, < 0 entlädt (Richtung umgekehrt)
+    else if (p.art === 'hk') q = pumpe ? qHK : 0;
+    else if (p.art.startsWith('kreis:')) { const k = ki[p.art.slice(6)]; q = pumpe && k && !k.zu ? (k.ist ?? 0) * 60 * 2 : 0; }
+    const e = FBH.etage, et = p.grp === fbhKG ? 'KG' : Object.keys(fbhEtagen).find((g) => fbhEtagen[g] === p.grp), sicht = e === 'alle' || e === et;
+    if (p.art.startsWith('kreis:')) { const m = fbhMeshByE[p.art.slice(6)]; if (m && m.userData.schimmer) m.userData.schimmer.visible = sicht && Math.abs(q) > 20; }
+    const lauf = Math.abs(q) > 20; p.f = lauf ? q : 0; p.tube.visible = sicht; p.mat.map = lauf ? p.tex : null; p.mat.opacity = lauf ? 0.95 : 0.35; p.mat.needsUpdate = true;
+  }
+  FL.stand = performance.now();
+}
+function flussSchritt() {
+  if (!FBH.an) return false;
+  const jetzt = performance.now(); if (jetzt - FL.stand > 3000) flussLesen();
+  const dt = Math.min(0.1, (jetzt - FL.t0) / 1000); FL.t0 = jetzt; let bewegt = false;
+  for (const p of FL.pfade) { if (!p.f || !p.tube.visible || !p.grp.visible) continue;
+    p.tex.offset.x -= Math.sign(p.f) * dt * (0.25 + Math.abs(p.f) / 1500) / 0.32; bewegt = true;
+    if (p.art.startsWith('kreis:')) { const sm = fbhMeshByE[p.art.slice(6)]?.userData.schimmer; if (sm && sm.visible) sm.material.map.offset.x -= dt * 0.35; } }   // Tempo ~ Durchfluss
+  return bewegt;
+}
+const KG_AUS = new Map();
+function flussEtagen() {
+  const e = FBH.etage, alle = e === 'alle', nurKG = FBH.an && e === 'KG';
+  fbhKG.visible = alle || e === 'KG';
+  // Lesbarkeit (Nutzer 02.12.2026): bei „KG“ Haus, Böden der Geschosse und Erdboden ausblenden, Blick schräg von der Straße
+  if (nurKG && !KG_AUS.size) { for (const o of [...hausObjekte, boden, ...Object.values(fbhEtagen), fbhArch]) { KG_AUS.set(o, o.visible); o.visible = false; }
+    const w = cv.clientWidth < 520 ? 1.6 : 1;   // iPhone: weiter weg, damit WP und Akku im Bild sind
+    cam.position.copy(inner.localToWorld(P(1.8 + 10.2 * w, 9.2 + 12.3 * w, -1.2 + 6.7 * w))); controls.target.copy(inner.localToWorld(P(1.8, 9.2, -1.2))); FBH.zielY = null; controls.update(); }
+  else if (!nurKG && KG_AUS.size) { for (const [o, v] of KG_AUS) o.visible = v; KG_AUS.clear(); }
+  for (const c of fbhKG.children) if (c.isSprite) c.visible = FBH.schilder && e === 'KG';   // KG-Schilder nur in der KG-Ansicht
+  boden.material.transparent = FBH.an; boden.material.opacity = FBH.an ? (fbhKG.visible ? 0.25 : 0.85) : 1; boden.material.depthWrite = !FBH.an; boden.material.needsUpdate = true;
+  flussLesen();
+}
+FL_OK = true;
+
+document.getElementById('zfbh').onclick = () => FBH.an ? fbhEnde() : fbhStart();
+document.getElementById('fbhZu').onclick = fbhEnde;
+document.querySelectorAll('#fbhEtagen button').forEach((b) => { b.onclick = () => { FBH.etage = b.dataset.e;
+  if (FBH.wahl && FBH.etage !== 'alle' && FBH_BY_E[FBH.wahl]?.g !== FBH.etage) fbhKarteZeigen(null);
+  fbhEtageAnwenden(); if (FBH.daten) { const d = FBH.daten; const snapTxt = quelle === 'snap' && SNAP.zeit ? ` · Schnappschuss ${SNAP.zeit.slice(8, 10)}.${SNAP.zeit.slice(5, 7)}. ${SNAP.zeit.slice(11, 16)}` : '';
+    document.getElementById('kopf3').textContent = d.pumpeAus ? `alle Kreise stehen${snapTxt}` : `${d.nZu} zu${FBH.etage !== 'alle' ? ' · Etage ' + FBH.etage : ''}${snapTxt}`; } }; });
+document.getElementById('fbhFaecher').onclick = () => { FBH.faecher = !FBH.faecher; fbhEtageAnwenden(); };
+document.getElementById('fbhModus').onclick = () => { FBH.modus = FBH.modus === 'w' ? 'rl' : 'w'; fbhLegendeMalen(); fbhEtageAnwenden(); fbhAlleMalen(); };
+document.getElementById('fbhSchilder').onclick = () => { FBH.schilder = !FBH.schilder; fbhEtageAnwenden(); };
+
 // ---------- Größe + Schleife ----------
 function groesse() { const w = cv.clientWidth, h = cv.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h;
-  cam.fov = w / h < 1.1 ? 50 : 38; cam.updateProjectionMatrix(); try { anfordern(); } catch (e) {} }
+  cam.fov = w / h < 1.1 ? 50 : 38; cam.updateProjectionMatrix(); if (FBH.an) fbhEtageAnwenden(); try { anfordern(); } catch (e) {} }
 new ResizeObserver(groesse).observe(cv); groesse(); reset();
 // Schilder ausblenden, wenn das Haus zwischen Kamera und Schild liegt (Sichtstrahl gegen Hausflächen, ohne Module/Glas)
 const verdecker = () => inner.children.filter((o) => o.isMesh && !module.includes(o) && o.material !== matGlas && o.material !== matGlasDach && !o.material.transparent);
 const sr = new THREE.Raycaster(), wp = new THREE.Vector3();
-function sichtbarkeit() { const vd = verdecker();
+function sichtbarkeit() {
+  if (FBH.an) { for (const s of [...Object.values(schilder).map((o) => o.s), ...ETIKETTEN]) s.visible = false; return; }
+  const vd = verdecker();
   for (const s of [...Object.values(schilder).map((o) => o.s), ...ETIKETTEN]) { s.getWorldPosition(wp); const d = wp.distanceTo(cam.position);
     sr.set(cam.position, wp.clone().sub(cam.position).normalize()); sr.far = d - 0.4; s.visible = sr.intersectObjects(vd, false).length === 0; } }
 // Zeichnen nur bei Bedarf (04.10.2026): vorher Dauerschleife mit 60 Bildern/s → iPhone/Dashboard träge.
@@ -912,14 +1959,33 @@ function anfordern() { bedarf = true; if (!laeuft) { laeuft = true; requestAnima
 function schleife() { const bew = controls.update(); let fl = false;
   for (const d of Object.values(DREH)) { const e = d.soll - d.ist; if (Math.abs(e) > 0.001) { d.ist += Math.sign(e) * Math.min(Math.abs(e), 0.03); d.g.rotation.y = d.richtung * d.ist; fl = bedarf = true; } }
   for (const f of Object.values(FLUEGEL)) { const d = f.soll - f.ist; if (Math.abs(d) > 0.001) { f.ist += Math.sign(d) * Math.min(Math.abs(d), 0.012); f.dreh.rotation.x = f.vz * f.ist; fl = bedarf = true; } }
+  if (FBH.an) {
+    if (FL_OK && flussSchritt()) { fl = true; const t = performance.now(); if (t - (FL.zeichnen || 0) > 50) { FL.zeichnen = t; bedarf = true; } }
+    for (const g of ['EG', 'OG', 'DG']) {
+      const soll = FBH.faecher ? FBH_FAEC[g] : 0, e = soll - fbhEtagen[g].position.y;
+      if (Math.abs(e) > 0.004) { fbhEtagen[g].position.y += e * 0.16; fl = bedarf = true; } else if (Math.abs(e) > 0) { fbhEtagen[g].position.y = soll; }
+    }
+    if (FBH.zielY != null) {
+      const dy = FBH.zielY - controls.target.y;
+      if (Math.abs(dy) > 0.01) { controls.target.y += dy * 0.14; controls.update(); fl = bedarf = true; } else { controls.target.y = FBH.zielY; FBH.zielY = null; }
+    }
+  }
   if (bew || bedarf) { if (!bew || fr++ % 6 === 0) sichtbarkeit(); renderer.render(scene, cam); bedarf = false; }
   if (bew || zieht || fl) requestAnimationFrame(schleife); else laeuft = false; }
 controls.addEventListener('change', anfordern);
-controls.addEventListener('start', () => { zieht = true; anfordern(); });
+controls.addEventListener('start', () => { zieht = true; FBH.zielY = null; anfordern(); });
 controls.addEventListener('end', () => { zieht = false; anfordern(); });
 anfordern();
-aktualisieren(); setInterval(aktualisieren, 5000);
-window.__pv3d = { SIM, SIMW, simStart, simTagRechnen, DREH, windPfeil, inner, haus, P, schilder, cam, inner, THREE, controls, FLUEGEL };   // für Tests
+aktualisieren().then(() => {
+  const Q = new URLSearchParams(location.search);
+  if (Q.get('fbh') === '1' && quelle !== 'web') {
+    const eParam = Q.get('etage');
+    const etage = ['alle', 'DG', 'OG', 'EG'].includes(eParam) ? eParam : 'alle';
+    fbhStart({ etage, faecher: Q.get('faecher') === '1', modus: Q.get('modus') === 'rl' ? 'rl' : 'w', schilder: Q.get('schilder') !== '0', kreis: Q.get('kreis') || null });
+  }
+});
+setInterval(aktualisieren, 5000);
+window.__pv3d = { SIM, SIMW, simStart, simTagRechnen, FBH, fbhStart, fbhEnde, fbhKarteZeigen, fbhEtageAnwenden, FBH_KREISE, DREH, windPfeil, inner, haus, P, schilder, cam, THREE, controls, FLUEGEL };   // für Tests
 </script>
 </body>
 </html>
