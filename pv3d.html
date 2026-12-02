@@ -108,9 +108,46 @@ function kiste(x0, x1, y0, y1, z0, z1, mat) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, z1 - z0, y1 - y0), mat);
   m.position.copy(P((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)); m.castShadow = true; m.receiveShadow = true; inner.add(m); return m;
 }
-// Außenwände + Giebel
-kiste(0, B, 0, T, 0, TR, matWand);
-for (const x of [0, B]) poly([[x, 0, TR], [x, T, TR], [x, T / 2, FI]], matWand);
+// 02.12.2026 (Nutzer): Türen gehen nach innen auf → echte Öffnung (dunkle Nische) hinter Küchen- und Haustür, Flügel dreht sichtbar hinein
+const KT = { x0: 4.05, xm: 4.6, x1: 5.15, z1: 2.3 }, NT = 0.8;   // Küchen-Flügeltür (Sensor-Flügel x0–xm), Nischentiefe
+const matInnen = new THREE.MeshStandardMaterial({ color: 0x2b2b30, roughness: 1, side: THREE.DoubleSide });
+function nische(x0, x1, yv, yh, z1) {   // yv = Wandfläche, yh = Rückwand innen; ohne Schattenempfang (sonst Streifen)
+  x0 += 0.01; x1 -= 0.01; yh += Math.sign(yv - yh) * 0.01; z1 -= 0.01;   // 1 cm vor den Kistenflächen (sonst Flimmern)
+  for (const f of [[[x0, yh, 0], [x1, yh, 0], [x1, yh, z1], [x0, yh, z1]], [[x0, yv, 0.005], [x1, yv, 0.005], [x1, yh, 0.005], [x0, yh, 0.005]], [[x0, yv, z1], [x1, yv, z1], [x1, yh, z1], [x0, yh, z1]],
+    [[x0, yv, 0], [x0, yh, 0], [x0, yh, z1], [x0, yv, z1]], [[x1, yv, 0], [x1, yh, 0], [x1, yh, z1], [x1, yv, z1]]]) poly(f, matInnen, false).receiveShadow = false; }
+// Außenwände + Giebel. 02.12.2026 (Nutzer): Fenster/Türen an Emil, Yoga, Bad OG, Bad DG, GZ, Küche, Haustür ≈ 15 cm eingerückt →
+// Garten-, Straßen- und SW-Giebelwand als Flächen mit echten Löchern (WAND[..].loch, gebaut in waendeBauen()), Hauskörper ohne diese 3 Seiten
+const EIN = 0.25, matUnsicht = new THREE.MeshBasicMaterial({ visible: false });   // Einrückung (Nutzer: 15 cm zu wenig → 25 cm)
+kiste(0, B, 0, T, 0, TR, [matUnsicht, matWand, matWand, matWand, matUnsicht, matUnsicht]);   // Flächen +x (SW), -x, oben, unten, +y (Straße), -y (Garten)
+poly([[0, 0, TR], [0, T, TR], [0, T / 2, FI]], matWand);
+// Wände mit Löchern: punkt(u, v) = Hauskoordinaten, innen = Richtung ins Gebäude (Welt), quer = u läuft entlang Haus-y
+const WAND = {
+  str: { punkt: (u, v) => P(u, T, v), innen: new THREE.Vector3(0, 0, -1), umriss: [[0, 0], [B, 0], [B, TR], [0, TR]] },
+  gar: { punkt: (u, v) => P(u, 0, v), innen: new THREE.Vector3(0, 0, 1), umriss: [[0, 0], [B, 0], [B, TR], [0, TR]] },
+  sw: { punkt: (u, v) => P(B, u, v), innen: new THREE.Vector3(-1, 0, 0), quer: true, umriss: [[0, 0], [T, 0], [T, TR], [T / 2, FI], [0, TR]] } };
+for (const w of Object.values(WAND)) w.loch = [];
+const wandPunkt = (seite, u, v, e = 0) => WAND[seite].punkt(u, v).addScaledVector(WAND[seite].innen, e);
+function laibung(seite, u0, u1, v0, v1, t = EIN, bank = true) {   // Loch merken + Laibung (Wandfarbe) von der Fläche t nach innen
+  WAND[seite].loch.push([u0, u1, v0, v1]); const q = (u, v, e) => wandPunkt(seite, u, v, e);
+  const flaeche = (pts) => { const g = new THREE.BufferGeometry(), a = [pts[0], pts[1], pts[2], pts[0], pts[2], pts[3]].flatMap((v) => [v.x, v.y, v.z]);
+    g.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, matWand); m.receiveShadow = true; inner.add(m); };
+  flaeche([q(u0, v1, 0), q(u1, v1, 0), q(u1, v1, t), q(u0, v1, t)]); if (bank) flaeche([q(u0, v0, 0), q(u1, v0, 0), q(u1, v0, t), q(u0, v0, t)]);
+  for (const u of [u0, u1]) flaeche([q(u, v0, 0), q(u, v1, 0), q(u, v1, t), q(u, v0, t)]); }
+const matFensterRahmen = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.6 });
+function rahmenAuf(seite, u0, u1, v0, v1, t = EIN - 0.02, w = 0.06) {   // weißer Fensterrahmen in der Laibung, knapp vor dem Glas
+  const quer = WAND[seite].quer, box = (ua, ub, va, vb) => { const m = new THREE.Mesh(quer ? new THREE.BoxGeometry(0.04, vb - va, ub - ua) : new THREE.BoxGeometry(ub - ua, vb - va, 0.04), matFensterRahmen);
+    m.position.copy(wandPunkt(seite, (ua + ub) / 2, (va + vb) / 2, t)); inner.add(m); };
+  box(u0, u1, v0, v0 + w); box(u0, u1, v1 - w, v1); box(u0, u0 + w, v0, v1); box(u1 - w, u1, v0, v1); }
+function glasIn(seite, u0, u1, v0, v1, mat, t = EIN) {   // eingerücktes Glas mit Loch, Laibung, Rahmen
+  laibung(seite, u0, u1, v0, v1, t); rahmenAuf(seite, u0, u1, v0, v1, t - 0.02);
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(u1 - u0, v1 - v0), mat); g.position.copy(wandPunkt(seite, (u0 + u1) / 2, (v0 + v1) / 2, t));
+  g.lookAt(g.position.clone().sub(WAND[seite].innen)); inner.add(g); return g; }
+function waendeBauen() {
+  for (const w of Object.values(WAND)) { const sh = new THREE.Shape(w.umriss.map(([u, v]) => new THREE.Vector2(u, v)));
+    for (const [u0, u1, v0, v1] of w.loch) sh.holes.push(new THREE.Path([new THREE.Vector2(u0, v0), new THREE.Vector2(u1, v0), new THREE.Vector2(u1, v1), new THREE.Vector2(u0, v1)]));
+    const g = new THREE.ShapeGeometry(sh), pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) { const a = w.punkt(pos.getX(i), pos.getY(i)); pos.setXYZ(i, a.x, a.y, a.z); }
+    g.computeVertexNormals(); const m = new THREE.Mesh(g, matWand); m.castShadow = m.receiveShadow = true; inner.add(m); } }
 // Hauptdach mit Überstand (Gaubenbereich wird von den Gauben überdeckt)
 const zDach = (y) => TR + NEIG * (y <= T / 2 ? y : T - y);
 poly([[-UEBX, -UEB, TR - NEIG * UEB], [B + UEBX, -UEB, TR - NEIG * UEB], [B + UEBX, T / 2, FI], [-UEBX, T / 2, FI]], matDach);
@@ -156,7 +193,8 @@ const FENSTER = { west: 'cover.fenster_west', ost: 'cover.fenster_ost' }, OFFEN_
   stab([xa, T / 2, zf + 0.04], [xb, T / 2, zf + 0.04], 0.12); }
 // Südwest-Giebel (Nutzer 30.09.2026): oben zwei ganz kleine Fenster, darunter die 8 Module, darunter zwei Fenstertüren,
 // die unten auf der Dachterrasse der Garage enden. Lage/Höhen aus der Südwest-Ansicht (Maßstab ≈ 84 px/m).
-const fenster = (y, z, b, h) => { const f = new THREE.Mesh(new THREE.PlaneGeometry(b, h), matFenster.clone()); f.position.copy(P(B + 0.02, y, z)); f.rotation.y = Math.PI / 2; inner.add(f); return f; };
+const fenster = (y, z, b, h) => { const f = new THREE.Mesh(new THREE.PlaneGeometry(b, h), matFenster.clone()); f.position.copy(P(B - EIN, y, z)); f.rotation.y = Math.PI / 2; inner.add(f);
+  laibung('sw', y - b / 2, y + b / 2, z - h / 2, z + h / 2); rahmenAuf('sw', y - b / 2, y + b / 2, z - h / 2, z + h / 2); return f; };   // 02.12.2026: 15 cm eingerückt
 const SW_TUER = {}, SW_KLEIN = {};   // 23.11.2026: Fenstertüren links Yoga (y 5,95) / rechts Emil (3,55); kleine Fenster links Bad DG (5,95) / rechts GZ (3,55)
 for (const y of [3.55, 5.95]) SW_TUER[y] = fenster(y, 3.66, 1.0, 2.0);           // Fenstertüren (OG) auf die Garagenterrasse, direkt unter dem Modulfeld
 for (const y of [3.55, 5.95]) SW_KLEIN[y] = fenster(y, 7.35, 0.9, 0.6);           // kleine Giebelfenster, direkt über dem Modulfeld (Foto 30.09.2026)
@@ -170,20 +208,39 @@ kiste(B, B + 3.12, GAR[0], GAR[1], GH, GH + 0.08, new THREE.MeshStandardMaterial
   k.position.copy(P(B + 0.25, 1.15, 4.35)); k.castShadow = true; inner.add(k); }   // Kamin an der Gartenecke des Giebels (Nutzer)
 // Windfang Straßenseite (Dach 7°, +2,85) und Wintergarten Gartenseite (Glas)
 const WF = [1.2, 3.9], WFT = 1.9;
-kiste(WF[0], WF[1], T, T + WFT, 0, 2.62, matWand);
+const HT = { x0: 2.05, x1: 3.05, z1: 2.15, y: T + WFT }, HN = 1.4, WFH = 2.62, GB = [2.22, 2.54];   // Haustür vorn, Nischentiefe, Windfang-Höhe, Glasband unten/oben
+// 02.12.2026: Windfang als 3 Wände mit Löchern (Haustür + Glasband vorn, Glasband auch an beiden Seiten), alles eingerückt
+WAND.wfv = { punkt: (u, v) => P(u, T + WFT, v), innen: new THREE.Vector3(0, 0, -1), umriss: [[WF[0], 0], [WF[1], 0], [WF[1], WFH], [WF[0], WFH]], loch: [] };
+WAND.wfn = { punkt: (u, v) => P(WF[0], u, v), innen: new THREE.Vector3(1, 0, 0), quer: true, umriss: [[T, 0], [T + WFT, 0], [T + WFT, WFH], [T, WFH]], loch: [] };
+WAND.wfs = { punkt: (u, v) => P(WF[1], u, v), innen: new THREE.Vector3(-1, 0, 0), quer: true, umriss: [[T, 0], [T + WFT, 0], [T + WFT, WFH], [T, WFH]], loch: [] };
+poly([[WF[0], T, WFH], [WF[1], T, WFH], [WF[1], T + WFT, WFH], [WF[0], T + WFT, WFH]], matWand);
+laibung('wfv', HT.x0, HT.x1, 0, HT.z1, EIN, false); nische(HT.x0, HT.x1, HT.y - EIN, HT.y - HN, HT.z1);
 poly([[WF[0] - 0.1, T, 2.85], [WF[1] + 0.1, T, 2.85], [WF[1] + 0.1, T + WFT + 0.15, 2.85 - G7 * (WFT + 0.15)], [WF[0] - 0.1, T + WFT + 0.15, 2.85 - G7 * (WFT + 0.15)]], matBlech);
 // Wintergarten 5,90 × 4,0 m (Nutzer 01.10.2026). 23.11.2026 (Fotos): Dach zum Garten geneigt (Hauswand +2,85 → vorne +2,45),
-// links (Garten-Blick = SW) Glas über einer Brüstung ≈ 0,6 m, Tür etwa in der Mitte (Sensor), weiße Rahmen
+// Front + SW-Seite Glas in weißen Rahmen (Aufteilung siehe unten, 02.12.2026)
 const WG = { x0: 0.04, x1: B - 0.04, y: -4.0, zh: 2.85, zv: 2.45 };
 { const matWGDach = new THREE.MeshStandardMaterial({ color: 0xdbeafe, roughness: 0.2, transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide });
   matGlas.depthWrite = false;   // sonst verdeckt das Glas die Lichtpunkte im Wintergarten (Sortierung nach Mesh-Ursprung)
-  for (const m of [poly([[WG.x0, WG.y, 0], [WG.x1, WG.y, 0], [WG.x1, WG.y, WG.zv], [WG.x0, WG.y, WG.zv]], matGlas, false),
+  const TX = [WG.x0 + 5 * (WG.x1 - WG.x0) / 8 + 0.035, WG.x0 + 6 * (WG.x1 - WG.x0) / 8 - 0.035];   // Sensor-Tür (Modul 6) ohne festes Glas, eigener Flügel
+  for (const m of [poly([[WG.x0, WG.y, 0], [TX[0], WG.y, 0], [TX[0], WG.y, WG.zv], [WG.x0, WG.y, WG.zv]], matGlas, false),
+                   poly([[TX[1], WG.y, 0], [WG.x1, WG.y, 0], [WG.x1, WG.y, WG.zv], [TX[1], WG.y, WG.zv]], matGlas, false),
                    poly([[WG.x0, 0, 0], [WG.x0, WG.y, 0], [WG.x0, WG.y, WG.zv], [WG.x0, 0, WG.zh]], matWand, false),   // 23.11.2026 (Innenfotos): Seite zu Nr. 45 = Wand mit Regal, kein Glas
                    poly([[WG.x1, 0, 0], [WG.x1, WG.y, 0], [WG.x1, WG.y, WG.zv], [WG.x1, 0, WG.zh]], matGlas, false),
                    poly([[WG.x0 - 0.05, 0, WG.zh + 0.02], [WG.x1 + 0.05, 0, WG.zh + 0.02], [WG.x1 + 0.05, WG.y - 0.12, WG.zv - 0.01], [WG.x0 - 0.05, WG.y - 0.12, WG.zv - 0.01]], matWGDach, false)]) m.receiveShadow = false;
   const matWeiss = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.6 });
-  kiste(2.75, WG.x1, WG.y, WG.y + 0.15, 0, 0.6, matWand);                                         // Brüstung links (Esstisch-Seite)
-  for (const x of [WG.x0, 1.05, 1.9, 2.75, 4.35, WG.x1]) kiste(x - 0.04, x + 0.04, WG.y - 0.02, WG.y + 0.06, 0, WG.zv, matWeiss);   // Pfosten vorne
+  // 02.12.2026 (Nutzer + Fotos): Front SO 8 Module (von Nr. 45 → SW): 2 Fenster · 4 bodentiefe Türen · 2 Fenster; SW-Seite 5 Fenster;
+  // alle Fenster auf einem Mäuerchen ≈ 0,40 m, Wand zu Nr. 45 ohne Glas. Sensor-Tür = SW-äußerste Tür (von innen die rechte), Modul 6
+  const MW = (WG.x1 - WG.x0) / 8, MX = (i) => WG.x0 + i * MW, BR = 0.4, SW5 = -WG.y / 5;
+  kiste(MX(0), MX(2), WG.y - 0.03, WG.y + 0.2, 0, BR, matWand); kiste(MX(6), MX(8), WG.y - 0.03, WG.y + 0.2, 0, BR, matWand);   // Mäuerchen vorne
+  kiste(WG.x1 - 0.2, WG.x1 + 0.03, WG.y - 0.03, 0, 0, BR, matWand);                                                               // Mäuerchen SW
+  for (let i = 0; i <= 8; i++) kiste(MX(i) - 0.035, MX(i) + 0.035, WG.y - 0.02, WG.y + 0.06, 0, WG.zv, matWeiss);                // Pfosten vorne
+  for (let i = 0; i < 5; i++) { const yy = WG.y + i * SW5; kiste(WG.x1 - 0.06, WG.x1 + 0.02, yy - 0.035, yy + 0.035, 0, WG.zv + (WG.zh - WG.zv) * (i / 5), matWeiss); }   // Pfosten SW
+  for (const [a, b] of [[0, 2], [6, 8]]) kiste(MX(a), MX(b), WG.y - 0.04, WG.y + 0.22, BR, BR + 0.05, matWeiss);                 // Fensterbank vorne
+  kiste(WG.x1 - 0.22, WG.x1 + 0.04, WG.y, 0, BR, BR + 0.05, matWeiss);
+  // Dach: Stahlträger je Modul von der Hauswand (unter Emils Fenstern) Richtung SO zur Front, Glasfelder dazwischen (Nutzer 02.12.2026)
+  for (let i = 0; i <= 8; i++) { const x = MX(i), tr = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.08, Math.hypot(WG.y, WG.zh - WG.zv) + 0.1), matWeiss);
+    tr.position.copy(P(x, WG.y / 2, (WG.zh + WG.zv) / 2 + 0.05)); tr.rotation.x = -Math.atan2(WG.zh - WG.zv, -WG.y); inner.add(tr); }                                                            // Fensterbank SW
+  for (let i = 0; i < 8; i++) if (i !== 5) { const r = i >= 2 && i <= 5 ? 0 : BR + 0.05; kiste(MX(i) + 0.035, MX(i + 1) - 0.035, WG.y - 0.02, WG.y + 0.02, r, r + 0.06, matWeiss); }   // Flügel unten (Tür 6 klappt)
   kiste(WG.x0, WG.x1, WG.y - 0.02, WG.y + 0.08, WG.zv - 0.1, WG.zv, matWeiss);                    // Rähm vorne
   kiste(2.6, 3.4, -0.25, -0.02, 2.2, 2.5, matWeiss);
   kiste(WG.x0, WG.x0 + 0.32, -2.1, -0.3, 0, 2.35, new THREE.MeshStandardMaterial({ color: 0x8b6b4a, roughness: 0.9 }));   // Bücherregal mit Tintin-Vitrine an der Wand zu Nr. 45
@@ -276,8 +333,9 @@ const matLaden = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.
 const RAUM = {};   // Raum → Liste von Glas-Materialien, die bei Licht warm leuchten
 function glas(raum) { const m = matGlasLicht(); (RAUM[raum] = RAUM[raum] || []).push(m); return m; }
 // Fenster in einer Hauswand: seite 'str' (y = T, nach außen +y) oder 'gar' (y = 0, nach außen −y); x0..x1, z0..z1
-function wandFenster(seite, x0, x1, z0, z1, raum, rahmen = true) {
-  const y = seite === 'str' ? T : 0, d = seite === 'str' ? 1 : -1, b = x1 - x0, h = z1 - z0;
+function wandFenster(seite, x0, x1, z0, z1, raum, rahmen = true, tief = 0) {   // tief > 0: Loch + Laibung, Glas so weit eingerückt
+  let y = seite === 'str' ? T : 0; const d = seite === 'str' ? 1 : -1, b = x1 - x0, h = z1 - z0;
+  if (tief) { laibung(seite, x0, x1, z0, z1, tief); rahmenAuf(seite, x0, x1, z0, z1, tief - 0.02); y -= d * tief; rahmen = false; }
   if (rahmen) { const r = new THREE.Mesh(new THREE.PlaneGeometry(b + 0.16, h + 0.16), matRahmenW); r.position.copy(P((x0 + x1) / 2, y + d * 0.012, (z0 + z1) / 2)); if (d < 0) r.rotation.y = Math.PI; inner.add(r); }
   const g = new THREE.Mesh(new THREE.PlaneGeometry(b, h), raum ? glas(raum) : matFenster); g.position.copy(P((x0 + x1) / 2, y + d * 0.022, (z0 + z1) / 2)); if (d < 0) g.rotation.y = Math.PI; inner.add(g);
   return g;
@@ -285,43 +343,42 @@ function wandFenster(seite, x0, x1, z0, z1, raum, rahmen = true) {
 function laden(seite, x0, x1, z0, z1) { const y = seite === 'str' ? T : 0, d = seite === 'str' ? 1 : -1;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), matLaden); m.position.copy(P((x0 + x1) / 2, y + d * 0.03, (z0 + z1) / 2)); if (d < 0) m.rotation.y = Math.PI; inner.add(m); }
 // Straßenseite (Blick von der Straße: links = Nr. 45 = kleines x). Maße aus Bauplan NW-Ansicht + Fotos
-wandFenster('str', 0.74, 1.93, 3.9, 5.3, 'bad_og'); laden('str', 0.2, 0.68, 3.9, 5.3); laden('str', 1.99, 2.47, 3.9, 5.3);     // OG links Bad OG
-wandFenster('str', 3.47, 4.66, 3.9, 5.3, 'yoga'); laden('str', 2.93, 3.41, 3.9, 5.3); laden('str', 4.72, 5.2, 3.9, 5.3);       // OG rechts Yoga
-wandFenster('str', 0.4, 0.85, 1.85, 2.5, 'wc');                                                                                  // WC EG, links vom Windfang
+wandFenster('str', 0.74, 1.93, 3.9, 5.3, 'bad_og', true, EIN); laden('str', 0.2, 0.68, 3.9, 5.3); laden('str', 1.99, 2.47, 3.9, 5.3);     // OG links Bad OG
+wandFenster('str', 3.47, 4.66, 3.9, 5.3, 'yoga', true, EIN); laden('str', 2.93, 3.41, 3.9, 5.3); laden('str', 4.72, 5.2, 3.9, 5.3);       // OG rechts Yoga
+wandFenster('str', 0.4, 0.85, 1.85, 2.5, 'wc', true, EIN);                                                                                  // WC EG, links vom Windfang
 // Küche: Flügeltür bis zum Boden rechts vom Windfang, Sensor am Flügel näher am Windfang (links)
-const KT = { x0: 4.05, xm: 4.6, x1: 5.15, z1: 2.3 };
-wandFenster('str', KT.x0, KT.x1, 0.05, KT.z1, null).visible = false; laden('str', 5.25, 5.8, 0.05, KT.z1);
+laden('str', 5.25, 5.8, 0.05, KT.z1); laibung('str', KT.x0, KT.x1, 0, KT.z1, EIN, false); nische(KT.x0, KT.x1, T - EIN, T - EIN - NT, KT.z1);   // 02.12.2026: Tür 15 cm eingerückt, dahinter dunkle Nische
+const DREH = {};   // 02.12.2026: Türflügel, drehen nach innen (Animation in schleife)
+function drehTuer(name, xs, y, richtung) { const g = new THREE.Group(); g.position.copy(P(xs, y, 0)); inner.add(g); DREH[name] = { g, richtung, soll: 0, ist: 0 }; return g; }
+const rahmenFl = (g, b, h, sx = 1) => { for (const [w, hh, x, z] of [[0.06, h, sx * 0.03, h / 2], [0.06, h, sx * (b - 0.03), h / 2], [b, 0.07, sx * b / 2, 0.035], [b, 0.07, sx * b / 2, h - 0.035]]) {
+  const r = new THREE.Mesh(new THREE.BoxGeometry(w, hh, 0.05), matRahmenW); r.position.set(x, z, 0); g.add(r); } };
 const kuecheFluegel = wandFenster('str', KT.x0 + 0.04, KT.xm - 0.03, 0.12, KT.z1 - 0.06, 'kueche', false);
-wandFenster('str', KT.xm + 0.03, KT.x1 - 0.04, 0.12, KT.z1 - 0.06, 'kueche', false);
+{ const g = drehTuer('kueche', KT.x0, T - EIN, 1), b = KT.xm - KT.x0; g.add(kuecheFluegel); kuecheFluegel.position.set(b / 2, KT.z1 / 2, 0.03); rahmenFl(g, b, KT.z1); }
+{ const g = new THREE.Group(); g.position.copy(P(KT.xm, T - EIN + 0.01, 0)); inner.add(g); rahmenFl(g, KT.x1 - KT.xm, KT.z1); }   // fester Flügel rechts: Rahmen
+wandFenster('str', KT.xm + 0.03, KT.x1 - 0.04, 0.12, KT.z1 - 0.06, 'kueche', false).position.z -= EIN;   // P: Haus-y = Welt-z
 // Haustür (blau, 4 Glasfelder) vorn im Windfang + Glasband darüber → Flur EG
-const HT = { x0: 2.05, x1: 3.05, z1: 2.15, y: T + WFT };
 const matTuerBlau = new THREE.MeshStandardMaterial({ color: 0x1e2a78, roughness: 0.6, side: THREE.DoubleSide });
-const haustuer = new THREE.Group(); inner.add(haustuer);
-{ const t = new THREE.Mesh(new THREE.PlaneGeometry(HT.x1 - HT.x0, HT.z1), matTuerBlau); t.position.copy(P((HT.x0 + HT.x1) / 2, HT.y + 0.02, HT.z1 / 2)); haustuer.add(t);
-  for (let i = 0; i < 4; i++) { const gz = 0.35 + i * 0.47, g = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.32), glas('flur_eg')); g.position.copy(P((HT.x0 + HT.x1) / 2 + 0.05, HT.y + 0.03, gz)); haustuer.add(g); } }
-{ const g = new THREE.Mesh(new THREE.PlaneGeometry(WF[1] - WF[0] - 0.5, 0.32), glas('flur_eg')); g.position.copy(P((WF[0] + WF[1]) / 2, HT.y + 0.02, 2.38)); inner.add(g); }
+const haustuer = drehTuer('haustuer', HT.x1, HT.y - EIN, -1);   // Scharnier rechts (von der Straße, Seite Garage), nach innen (Nutzer 02.12.2026)
+{ const b = HT.x1 - HT.x0, t = new THREE.Mesh(new THREE.BoxGeometry(b, HT.z1, 0.04), matTuerBlau); t.position.set(-b / 2, HT.z1 / 2, 0); haustuer.add(t);
+  for (let i = 0; i < 4; i++) { const gz = 0.35 + i * 0.47, g = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.32), glas('flur_eg')); g.position.set(-b / 2 + 0.05, gz, 0.025); haustuer.add(g); } }
+glasIn('wfv', WF[0] + 0.25, WF[1] - 0.25, GB[0], GB[1], glas('flur_eg'));   // Glasband vorn + beide Seiten (Nutzer 02.12.2026), eingerückt
+for (const w of ['wfn', 'wfs']) glasIn(w, T + 0.25, T + WFT - 0.25, GB[0], GB[1], glas('flur_eg'));
 // Gartenseite (Blick vom Garten: links = SW = großes x): OG beide Fenster Emil; EG hinter dem Wintergarten Öffnung zum Wohnzimmer
-wandFenster('gar', 3.7, 5.0, 3.85, 5.3, 'emil'); wandFenster('gar', 0.6, 1.9, 3.85, 5.3, 'emil');   // 25.11.2026 (Nutzer): beide Emil-Fenster gleich groß
+wandFenster('gar', 3.7, 5.0, 3.85, 5.3, 'emil', true, EIN); wandFenster('gar', 0.6, 1.9, 3.85, 5.3, 'emil', true, EIN);   // 25.11.2026 (Nutzer): beide Emil-Fenster gleich groß
 wandFenster('gar', 1.0, 5.0, 0.05, 2.15, 'wz');
 // Gauben: Garten (GZ) zwei große Flügelfenster fast bis zum Gaubenboden, Straße (LZ) breites Band mit 4 Flügeln (Geländer 24.11.2026 entfernt)
 { const so = GAUBE_FENSTER.so, nw = GAUBE_FENSTER.nw;
   so.geometry = new THREE.PlaneGeometry(GAUBE_SO[1] - GAUBE_SO[0] - 0.5, 1.6); so.position.copy(P((GAUBE_SO[0] + GAUBE_SO[1]) / 2, -0.02, TR + 0.88)); so.material = glas('gz');
   nw.geometry = new THREE.PlaneGeometry(GAUBE_NW[1] - GAUBE_NW[0] - 0.5, 1.25); nw.position.copy(P((GAUBE_NW[0] + GAUBE_NW[1]) / 2, T + 0.02, TR + 1.0)); nw.material = glas('lz');
 }  // Geländer an den Traufen entfernt (Nutzer 24.11.2026)
+waendeBauen();   // erst jetzt: alle Löcher bekannt
 SW_KLEIN[5.95].material = glas('bad_dg'); SW_KLEIN[3.55].material = glas('gz'); SW_TUER[5.95].material = glas('yoga'); SW_TUER[3.55].material = glas('emil');
-// Wintergarten-Tür (Sensor) etwa in der Mitte, geht nach außen auf; Scharnier bei x 2,73
-const wigaTuer = new THREE.Group(); wigaTuer.position.copy(P(2.73, WG.y - 0.03, 0)); inner.add(wigaTuer);
-{ const b = 0.83, f = new THREE.Mesh(new THREE.PlaneGeometry(b, 2.25), new THREE.MeshStandardMaterial({ color: 0xbfdbfe, roughness: 0.1, transparent: true, opacity: 0.4, side: THREE.DoubleSide }));
+// Wintergarten-Tür (Sensor) = SW-äußerste der 4 Türen (Modul 6 von Nr. 45, von innen die rechte), geht nach innen auf; Scharnier SW-Seite (02.12.2026 Nutzer)
+const WGM = (WG.x1 - WG.x0) / 8, wigaTuer = drehTuer('wiga', WG.x0 + 6 * WGM - 0.035, WG.y, 1);
+{ const b = WGM - 0.07, f = new THREE.Mesh(new THREE.PlaneGeometry(b, 2.25), new THREE.MeshStandardMaterial({ color: 0xbfdbfe, roughness: 0.1, transparent: true, opacity: 0.4, side: THREE.DoubleSide }));
   f.position.set(-b / 2, 1.13, 0); wigaTuer.add(f);
   for (const [w, h, x, z] of [[0.06, 2.25, -0.03, 1.13], [0.06, 2.25, -b + 0.03, 1.13], [b, 0.07, -b / 2, 0.03], [b, 0.07, -b / 2, 2.22]]) { const r = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.05), matRahmenW); r.position.set(x, z, 0); wigaTuer.add(r); } }
-// Tür offen ohne Sichtbarkeit nach außen (Haustür, Küche): Öffnung dunkel + oranger Rahmen
-function offenRahmen(cx, y, b, h, d) { const g = new THREE.Group(); g.visible = false; inner.add(g);
-  const m = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
-  for (const [w, hh, x, z] of [[0.06, h, -b / 2, h / 2], [0.06, h, b / 2, h / 2], [b, 0.06, 0, h]]) { const r = new THREE.Mesh(new THREE.BoxGeometry(w, hh, 0.04), m); r.position.copy(P(cx + x, y + d * 0.05, z)); g.add(r); }
-  const loch = new THREE.Mesh(new THREE.PlaneGeometry(b, h), new THREE.MeshBasicMaterial({ color: 0x0b0b0b })); loch.position.copy(P(cx, y + d * 0.045, h / 2)); g.add(loch); return g; }
 { const g = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.05), matLaden); g.position.copy(P(B + 0.36 + 1.2, GAR[1] + 0.02, 1.03)); inner.add(g); }   // Garagentor blau
-const haustuerOffen = offenRahmen((HT.x0 + HT.x1) / 2, HT.y, HT.x1 - HT.x0, HT.z1, 1);
-const kuecheOffen = offenRahmen((KT.x0 + KT.xm) / 2, T, KT.xm - KT.x0, KT.z1, 1);
 // Lichtpunkte (Wintergarten innen, Garten): weiches Leuchten als Sprite, nur sichtbar wenn an
 const GLUT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
   r.addColorStop(0, 'rgba(255,236,190,1)'); r.addColorStop(0.25, 'rgba(255,200,110,0.85)'); r.addColorStop(1, 'rgba(255,170,60,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
@@ -365,8 +422,8 @@ function lichterTueren(st, Q) {
   for (const [n, sp] of Object.entries(PUNKTE)) { const ein = imHA && n.split('|').some(an); for (const s of sp) s.visible = ein; neu += ein ? '1' : '0'; }
   const tAlle = Q.get('tuer') === 'alle', tz = (e) => tAlle || (quelle === 'ha' && st && st[e] && st[e].state === 'on');
   const htOff = tz('binary_sensor.nuki_door_sensor'), kOff = tz('binary_sensor.tuer_kueche_offen'), wOff = tz('binary_sensor.tuer_wiga_offen');
-  haustuer.visible = !htOff; haustuerOffen.visible = htOff; kuecheFluegel.visible = !kOff; kuecheOffen.visible = kOff;
-  wigaTuer.rotation.y = wOff ? -1.2 : 0;
+  DREH.haustuer.soll = htOff ? 1.1 : 0; DREH.kueche.soll = kOff ? 1.0 : 0; DREH.wiga.soll = wOff ? 1.0 : 0;   // nach innen, Bewegung in schleife
+  if (Object.values(DREH).some((d) => Math.abs(d.soll - d.ist) > 0.001)) anfordern();
   return { tueren: [htOff && 'Haustür', kOff && 'Küche', wOff && 'Wintergarten'].filter(Boolean) };
 }
 
@@ -600,6 +657,7 @@ function sichtbarkeit() { const vd = verdecker();
 let fr = 0, laeuft = false, bedarf = true, zieht = false;
 function anfordern() { bedarf = true; if (!laeuft) { laeuft = true; requestAnimationFrame(schleife); } }
 function schleife() { const bew = controls.update(); let fl = false;
+  for (const d of Object.values(DREH)) { const e = d.soll - d.ist; if (Math.abs(e) > 0.001) { d.ist += Math.sign(e) * Math.min(Math.abs(e), 0.03); d.g.rotation.y = d.richtung * d.ist; fl = bedarf = true; } }
   for (const f of Object.values(FLUEGEL)) { const d = f.soll - f.ist; if (Math.abs(d) > 0.001) { f.ist += Math.sign(d) * Math.min(Math.abs(d), 0.012); f.dreh.rotation.x = f.vz * f.ist; fl = bedarf = true; } }
   if (bew || bedarf) { if (!bew || fr++ % 6 === 0) sichtbarkeit(); renderer.render(scene, cam); bedarf = false; }
   if (bew || zieht || fl) requestAnimationFrame(schleife); else laeuft = false; }
@@ -608,7 +666,7 @@ controls.addEventListener('start', () => { zieht = true; anfordern(); });
 controls.addEventListener('end', () => { zieht = false; anfordern(); });
 anfordern();
 aktualisieren(); setInterval(aktualisieren, 5000);
-window.__pv3d = { windPfeil, inner, haus, P, schilder, cam, inner, THREE, controls, FLUEGEL };   // für Tests
+window.__pv3d = { DREH, windPfeil, inner, haus, P, schilder, cam, inner, THREE, controls, FLUEGEL };   // für Tests
 </script>
 </body>
 </html>
