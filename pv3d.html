@@ -561,7 +561,7 @@ function lichterTueren(st, Q) {
   const alle = Q.get('licht') === 'alle', inv = (st && st['sensor.lichter_inventar'] && st['sensor.lichter_inventar'].attributes && st['sensor.lichter_inventar'].attributes.liste) || [];
   const qL = Q.get('licht') && !alle ? Q.get('licht').split(',') : [];   // Test: ?licht=Dachspitz,Couch 1
   const an = (praefix) => alle || qL.some((q) => praefix.startsWith(q)) || inv.some((l) => l && typeof l.n === 'string' && l.n.startsWith(praefix) && l.an === true);
-  const imHA = quelle === 'ha' || alle || qL.length > 0;
+  const imHA = (quelle === 'ha' || alle || qL.length > 0) && !(typeof FBH !== 'undefined' && FBH.an);   // im FBH-Röntgen keine Lichter (Nutzer 02.12.2026: stören)
   let neu = '';
   for (const [raum, mats] of Object.entries(RAUM)) { const ein = imHA && (RAUM_LICHT[raum] || []).some(an);
     const halb = !ein && imHA && (RAUM_MIT[raum] || []).some((r) => (RAUM_LICHT[r] || []).some(an)); neu += ein ? '1' : halb ? 'h' : '0';
@@ -1725,7 +1725,7 @@ async function fbhStart(opts = {}) {
   document.getElementById('zfbh').classList.add('an');
   document.getElementById('fbhBar').hidden = false;
   tip.style.display = 'none';
-  fbhRoentgen(true);
+  fbhRoentgen(true); lichterTueren(haZustaende(), new URLSearchParams(location.search));   // Lichter aus
   await fbhAktualisieren();
   if (opts.kreis) fbhKarteZeigen(opts.kreis);
 }
