@@ -293,3 +293,7 @@ vgs-hv-card { display: block; --primary-text-color: var(--text); --secondary-tex
 /* 19.11.2026: Linien-Icons Sprungleiste/Kategorien (Farbe = --k der Kategorie) */
 .sprung .ico, .kat-titel .ico { stroke: var(--k); vertical-align: -3px; margin-right: 6px; width: 16px; height: 16px; }
 .kat-titel .ico { width: 24px; height: 24px; vertical-align: -4px; margin-right: 8px; }
+
+/* 02.12.2026 Einheitliche Zeitwahl (gleich wie Dashboard-Karten) */
+.zw{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 6px}.zw button{font:500 12px system-ui,-apple-system,sans-serif;line-height:1.35;padding:4px 10px;border-radius:999px;border:1px solid #3a3a40;background:transparent;color:var(--text,#e5e7eb);cursor:pointer}
+.zw button[aria-pressed=true]{background:#facc15;color:#111;border-color:#facc15}.zw .zt{color:var(--leise,#9ca3af);font-size:12.5px;margin-left:6px}
