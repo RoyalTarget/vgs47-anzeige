@@ -110,6 +110,64 @@
     body.fbh #legende .bar { width: 82px; height: 6px; }
     body.fbh.fbh-card #legende { display: none; }
   }
+  /* Licht-Röntgenansicht (Entwurf 02.12.2026) */
+  #knoepfe button#zlicht.an { background: #f59e0b; color: #111; border-color: #fde047; }
+  body.licht #hinweis { display: none; }
+  #legende .lleg { margin-top: 4px; display: flex; flex-direction: column; gap: 3px; align-items: flex-end; font-size: 10.5px; }
+  #legende .lleg .ll { display: inline-flex; align-items: center; gap: 5px; }
+  #legende .ldot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+  #legende .ldot.an { background: #fde047; box-shadow: 0 0 7px #f59e0b; }
+  #legende .ldot.aus { background: #7b8798; border: 1px solid #cbd5e1; }
+  #legende .ldot.unb { background: rgba(100,116,139,.25); border: 1.5px dashed #64748b; box-sizing: border-box; }
+  #lichtBar { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 246px); background: rgba(17,20,27,.92); border: 1px solid #3f4856;
+              border-radius: 10px; padding: 6px 8px; box-shadow: 0 4px 16px rgba(0,0,0,.55); z-index: 4; font-size: 12px; backdrop-filter: blur(6px); }
+  #lichtBar[hidden] { display: none; }
+  #lichtBar .z { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  #lichtBar .zw { display: inline-flex; gap: 4px; align-items: center; }
+  #lichtBar button { background: #232833; color: var(--fg); border: 1px solid #475569; border-radius: 999px; height: 26px; padding: 0 9px; font: 500 11.5px system-ui, -apple-system, sans-serif; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+  #lichtBar button svg { width: 14px; height: 14px; margin-right: 0; vertical-align: 0; }
+  #lichtBar .zw button.an { background: #facc15; color: #111; border-color: #facc15; font-weight: 600; }
+  #lichtBar button.opt.an { background: #3f4856; border-color: #cbd5e1; color: #fff; }
+  #lichtBar .sep { width: 1px; height: 16px; background: #3f4856; margin: 0 2px; }
+  #lichtBar .sub { margin-top: 5px; font-size: 10.5px; color: var(--grau); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; line-height: 1.35; }
+  #lichtBar .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 3px; }
+  #lichtBar .ring { display: inline-block; width: 7px; height: 7px; border-radius: 50%; border: 1.5px dashed #64748b; margin-right: 3px; vertical-align: -1px; box-sizing: border-box; }
+  #lichtCard { position: absolute; left: 8px; bottom: 86px; width: 325px; max-width: calc(100% - 16px); background: rgba(17,20,27,.96); border: 1px solid #52525b;
+               border-radius: 10px; padding: 9px 11px; box-shadow: 0 6px 22px rgba(0,0,0,.65); z-index: 6; font-size: 12px; line-height: 1.48; backdrop-filter: blur(8px); max-height: 55vh; overflow-y: auto; }
+  #lichtCard[hidden] { display: none; }
+  #lichtCard .hd { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  #lichtCard .hd .n { font-weight: 700; font-size: 13.5px; flex: 1 1 auto; min-width: 0; }
+  #lichtCard .hd button { background: #27272a; color: var(--fg); border: 1px solid #52525b; border-radius: 6px; width: 26px; height: 24px; font-size: 13px; cursor: pointer; padding: 0; line-height: 1; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  #lichtCard .hd button svg { width: 14px; height: 14px; margin: 0; }
+  #lichtCard .row { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid rgba(255,255,255,.07); padding: 3px 0; }
+  #lichtCard .row .k { color: var(--grau); flex: 0 0 auto; }
+  #lichtCard .row .v { font-weight: 600; text-align: right; }
+  #lichtCard .badge, #tip .badge { display: inline-block; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 999px; margin-left: 5px; vertical-align: 1px; }
+  #lichtCard .b-an, #tip .b-an { background: rgba(250,204,21,.22); color: #fde047; border: 1px solid #f59e0b; }
+  #lichtCard .b-l-aus, #tip .b-l-aus { background: rgba(148,163,184,.16); color: #cbd5e1; border: 1px solid #64748b; }
+  #lichtCard .b-unb, #tip .b-unb { background: rgba(100,116,139,.14); color: #94a3b8; border: 1px dashed #64748b; }
+  #lichtCard .rlist { margin-top: 4px; border-top: 1px solid rgba(255,255,255,.08); }
+  #lichtCard .ritem { display: flex; align-items: center; gap: 6px; padding: 5px 4px; border-bottom: 1px solid rgba(255,255,255,.06); cursor: pointer; border-radius: 5px; }
+  #lichtCard .ritem:hover { background: rgba(255,255,255,.06); }
+  #lichtCard .ritem .rd { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+  #lichtCard .ritem .rn { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #lichtCard .ritem .rv { font-variant-numeric: tabular-nums; color: var(--grau); font-size: 11px; white-space: nowrap; }
+  @media (max-width: 560px) {
+    #lichtBar { left: 6px; right: 6px; bottom: 42px; max-width: none; padding: 5px 6px; }
+    #lichtBar .z { flex-wrap: nowrap; gap: 3px; overflow-x: auto; scrollbar-width: none; }
+    #lichtBar .z::-webkit-scrollbar { display: none; }
+    #lichtBar .zw { gap: 3px; }
+    #lichtBar button { height: 28px; padding: 0 7px; font-size: 11px; flex: 0 0 auto; }
+    #lichtBar .ltxt { display: none; }
+    #lichtBar .sep { margin: 0 1px; }
+    #lichtBar .sub { display: none; }
+    #lichtCard { left: 6px; right: 6px; width: auto; bottom: 88px; padding: 8px 10px; font-size: 11.5px; max-height: 46vh; }
+    body.licht #kopf { right: 8px; font-size: 12px; }
+    body.licht #kopf b { font-size: 14px; }
+    body.licht #kopf3 { display: block; max-width: 56%; }
+    body.licht #legende { top: 76px; right: 8px; font-size: 9.5px; }
+    body.licht.licht-card #legende { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -143,7 +201,24 @@
     <span>· Kreis antippen = Details</span>
   </div>
 </div>
-<div id="knoepfe"><button id="zfbh" style="display:none" title="FBH-Röntgenansicht (Fußbodenheizung im Haus)"></button><button id="zsonne" title="Sonnenstand einstellen (Datum + Uhrzeit)"></button><button id="zin" title="näher"></button><button id="zout" title="weiter"></button><button id="zmerk" title="Diese Ansicht als Startansicht merken"></button><button id="zreset" title="Zur Startansicht (Doppelklick: Standard)"></button></div>
+<div id="lichtCard" hidden></div>
+<div id="lichtBar" hidden>
+  <div class="z">
+    <span class="zw" id="lichtEtagen"><button data-e="alle" class="an">Alle</button><button data-e="DG">DG</button><button data-e="OG">OG</button><button data-e="EG">EG</button><button data-e="KG">KG</button><button data-e="AUSSEN">Außen</button></span>
+    <span class="sep"></span>
+    <button id="lichtFaecher" class="opt" title="Geschosse vertikal auffächern"></button>
+    <button id="lichtNurAn" class="opt" title="Nur eingeschaltete Lampen hervorheben"></button>
+    <button id="lichtSchilder" class="opt an" title="Raum-Schilder ein-/ausblenden"></button>
+    <button id="lichtZu" style="margin-left:auto" title="Licht-Röntgen beenden"></button>
+  </div>
+  <div class="sub">
+    <span><i class="dot" style="background:#fde047;box-shadow:0 0 5px #f59e0b"></i>an</span>
+    <span><i class="dot" style="background:#7b8798"></i>aus</span>
+    <span><i class="ring"></i>ohne Messung</span>
+    <span>· Lampe oder Raum-Schild antippen = Details</span>
+  </div>
+</div>
+<div id="knoepfe"><button id="zlicht" style="display:none" title="Licht-Röntgenansicht (alle Lampen im Haus)"></button><button id="zfbh" style="display:none" title="FBH-Röntgenansicht (Fußbodenheizung im Haus)"></button><button id="zsonne" title="Sonnenstand einstellen (Datum + Uhrzeit)"></button><button id="zin" title="näher"></button><button id="zout" title="weiter"></button><button id="zmerk" title="Diese Ansicht als Startansicht merken"></button><button id="zreset" title="Zur Startansicht (Doppelklick: Standard)"></button></div>
 <div id="tip"></div>
 <script type="module">
 import * as THREE from './lib/three.module.min.js';
@@ -163,12 +238,19 @@ const ICON = {
   tuer: '<path d="M4 21h16M6 21V3h8v18M14 5l5 2v14M11 12v1"/>',
   wind: '<path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h8"/>',
   faecher: '<path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/>', tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>',
-  schatten: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 7h6.5M12 11h9M12 15h8M12 19h4.5"/>' };
+  schatten: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 7h6.5M12 11h9M12 15h8M12 19h4.5"/>',
+  licht: '<path d="M9 18h6M10 21h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
+  lichtAn: '<path d="M9 18h6M10 21h4M12 5a5 5 0 0 0-3 9v2h6v-2a5 5 0 0 0-3-9zM12 1v1.5M4.2 4.2l1.1 1.1M19.8 4.2l-1.1 1.1M2 11h1.5M20.5 11H22"/>',
+  sicherung: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>' };
 const ic = (n, c = 'currentColor', g = 16) => `<svg class="ik" width="${g}" height="${g}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[n] || ''}</svg>`;
-for (const [id, n] of [['zfbh', 'fbh'], ['zsonne', 'sonne'], ['zin', 'plus'], ['zout', 'minus'], ['zmerk', 'pin'], ['zreset', 'zurueck'],
-  ['simZurueck', 'links'], ['simVor', 'rechts'], ['simZu', 'zu'], ['simKlein', 'ein'], ['simPlay', 'play'], ['fbhZu', 'zu']]) { const b = document.getElementById(id); if (b) b.innerHTML = ic(n); }
+for (const [id, n] of [['zlicht', 'licht'], ['zfbh', 'fbh'], ['zsonne', 'sonne'], ['zin', 'plus'], ['zout', 'minus'], ['zmerk', 'pin'], ['zreset', 'zurueck'],
+  ['simZurueck', 'links'], ['simVor', 'rechts'], ['simZu', 'zu'], ['simKlein', 'ein'], ['simPlay', 'play'], ['fbhZu', 'zu'], ['lichtZu', 'zu']]) { const b = document.getElementById(id); if (b) b.innerHTML = ic(n); }
 { const f = document.getElementById('fbhFaecher'), sc = document.getElementById('fbhSchilder');
-  if (f) f.innerHTML = ic('faecher') + '<span class="ltxt"> Fächer</span>'; if (sc) sc.innerHTML = ic('tag') + '<span class="ltxt"> Schilder</span>'; }
+  if (f) f.innerHTML = ic('faecher') + '<span class="ltxt"> Fächer</span>'; if (sc) sc.innerHTML = ic('tag') + '<span class="ltxt"> Schilder</span>';
+  const lf = document.getElementById('lichtFaecher'), ln = document.getElementById('lichtNurAn'), ls = document.getElementById('lichtSchilder');
+  if (lf) lf.innerHTML = ic('faecher') + '<span class="ltxt"> Fächer</span>';
+  if (ln) ln.innerHTML = ic('lichtAn') + '<span class="ltxt"> Nur an</span>';
+  if (ls) ls.innerHTML = ic('tag') + '<span class="ltxt"> Schilder</span>'; }
 const kopfTitel = (n, c, txt) => { document.querySelector('#kopf b').innerHTML = ic(n, c, 18) + txt; };
 
 // ---------- Maße (Bauplan) – Hauskoordinaten: x entlang First (0 = Wand zu Nr. 45 / NO, 6 = Südwest-Giebel),
@@ -561,7 +643,7 @@ function lichterTueren(st, Q) {
   const alle = Q.get('licht') === 'alle', inv = (st && st['sensor.lichter_inventar'] && st['sensor.lichter_inventar'].attributes && st['sensor.lichter_inventar'].attributes.liste) || [];
   const qL = Q.get('licht') && !alle ? Q.get('licht').split(',') : [];   // Test: ?licht=Dachspitz,Couch 1
   const an = (praefix) => alle || qL.some((q) => praefix.startsWith(q)) || inv.some((l) => l && typeof l.n === 'string' && l.n.startsWith(praefix) && l.an === true);
-  const imHA = (quelle === 'ha' || alle || qL.length > 0) && !(typeof FBH !== 'undefined' && FBH.an);   // im FBH-Röntgen keine Lichter (Nutzer 02.12.2026: stören)
+  const imHA = (quelle === 'ha' || quelle === 'snap' || alle || qL.length > 0) && !(typeof FBH !== 'undefined' && FBH.an) && !(typeof LICHT !== 'undefined' && LICHT.an);   // im FBH-/Licht-Röntgen keine Außen-Lichter
   let neu = '';
   for (const [raum, mats] of Object.entries(RAUM)) { const ein = imHA && (RAUM_LICHT[raum] || []).some(an);
     const halb = !ein && imHA && (RAUM_MIT[raum] || []).some((r) => (RAUM_LICHT[r] || []).some(an)); neu += ein ? '1' : halb ? 'h' : '0';
@@ -703,6 +785,7 @@ const GIST = 'https://gist.githubusercontent.com/RoyalTarget/f9832b91288808b13a2
 const GIST_V = GIST.replace('data.json', 'verlauf.json');
 let quelle = 'ha';
 const FBH = { an: false, etage: 'alle', faecher: false, modus: 'w', schilder: true, wahl: null, hover: null, zielY: null, daten: null, webFh: null };
+const LICHT = { an: false, etage: 'alle', faecher: false, nurAn: false, schilder: true, wahl: null, wahlTyp: null, hover: null, zielY: null, daten: null };
 const SNAP = { geladen: false, states: null, zeit: null };
 async function ladeSnap() {
   if (SNAP.geladen) return SNAP.states;
@@ -744,21 +827,25 @@ async function aktualisieren() {
   const Q = new URLSearchParams(location.search);
   const wpW = w('sensor.wp_leistung_elektrisch_gesamt'), dkW = w('sensor.klima_leistung_geschatzt');
   const abt = st && st['sensor.wolf_operating_mode_heater'] && st['sensor.wolf_operating_mode_heater'].state === 'Abtaubetrieb';
-  fahneWP.visible = !FBH.an && (Q.has('an') ? Q.get('an').includes('wp') : (wpW ?? 0) > 150); fahneWP.userData.farbe(abt ? 0xf59e0b : 0x60a5fa);
-  fahneDK.visible = !FBH.an && (Q.has('an') ? Q.get('an').includes('dk') : (dkW ?? 0) > 50);
+  const roentgenAktiv = FBH.an || LICHT.an;
+  fahneWP.visible = !roentgenAktiv && (Q.has('an') ? Q.get('an').includes('wp') : (wpW ?? 0) > 150); fahneWP.userData.farbe(abt ? 0xf59e0b : 0x60a5fa);
+  fahneDK.visible = !roentgenAktiv && (Q.has('an') ? Q.get('an').includes('dk') : (dkW ?? 0) > 50);
   // Daikin innen: läuft = geschätzte Leistung > 50 W; Modus aus climate.* (nur HA), sonst neutral
   const modus = (e) => { const x = st && st[e]; return x ? x.state : null; };
   const dk = [['WiGa', 'sensor.klima_wintergarten_leistung_geschatzt', 'climate.wintergarten_room_temperature'], ['Dachspitz', 'sensor.klima_dachspitz_leistung_geschatzt', 'climate.dachspitz_room_temperature'],
     ['Emil', 'sensor.klima_emil_leistung_geschatzt', 'climate.emil_room_temperature']].map(([n0, p, c]) => { const m = Q.get('dk_' + n0.toLowerCase()) || modus(c), n = quelle === 'web' && n0 === 'Emil' ? 'Kinderzimmer' : n0;
       const an = Q.has('dk_' + n.toLowerCase()) || (w(p) ?? 0) > 50; return { n, an, m, f: m === 'cool' ? 0x3b82f6 : m === 'heat' ? 0xef4444 : m === 'fan_only' ? 0x9ca3af : 0xe5e7eb,
         txt: m === 'cool' ? 'kühlt' : m === 'heat' ? 'heizt' : m === 'dry' ? 'trocknet' : m === 'fan_only' ? 'lüftet' : 'läuft' }; });
-  luftWG.visible = !FBH.an && dk[0].an; luftWG.userData.farbe(dk[0].f);
-  for (const [sp, d] of [[plDach, dk[1]], [plEmil, dk[2]]]) { sp.visible = !FBH.an && d.an; if (d.an) sp.userData.malen(`Daikin ${d.n} ${d.txt}`, '#' + new THREE.Color(d.f).getHexString()); }
+  luftWG.visible = !roentgenAktiv && dk[0].an; luftWG.userData.farbe(dk[0].f);
+  for (const [sp, d] of [[plDach, dk[1]], [plEmil, dk[2]]]) { sp.visible = !roentgenAktiv && d.an; if (d.an) sp.userData.malen(`Daikin ${d.n} ${d.txt}`, '#' + new THREE.Color(d.f).getHexString()); }
   const wx = st && st['weather.forecast_home'], wq = Q.get('wind');
   const wAus = wq ? +wq.split(',')[0] : ((quelle === 'ha' || quelle === 'snap') && wx ? Number(wx.attributes?.wind_bearing) : null), wKmh = wq ? +wq.split(',')[1] : ((quelle === 'ha' || quelle === 'snap') && wx ? Number(wx.attributes?.wind_speed) : null);
-  windSetzen(!FBH.an && Number.isFinite(wAus) ? wAus : null, !FBH.an && Number.isFinite(wKmh) ? wKmh : null);
+  windSetzen(!roentgenAktiv && Number.isFinite(wAus) ? wAus : null, !roentgenAktiv && Number.isFinite(wKmh) ? wKmh : null);
   const lt = lichterTueren(st, Q);
+  document.getElementById('zfbh').style.display = quelle === 'web' ? 'none' : '';   // FBH-Röntgen nur im HA-Dashboard (Claude 02.12.2026)
+  document.getElementById('zlicht').style.display = quelle === 'web' ? 'none' : ''; // Licht-Röntgen nur im HA-Dashboard, nie auf der Website
   if (FBH.an) { await fbhAktualisieren(); return; }
+  if (LICHT.an) { lichtAktualisieren(); return; }
   const s = sonneSetzen(); let fText = '';
   for (const [seite, ent] of Object.entries(FENSTER)) { const f = FLUEGEL[seite], x = ent && st && st[ent];
     const pos = x ? Math.max(0, Math.min(Number(x.attributes?.current_position ?? (x.state === 'open' ? 100 : 0)) || 0, 100)) : 0;
@@ -773,7 +860,6 @@ async function aktualisieren() {
   if (windPfeil.visible) { const g = ((Math.round(wAus / 10) * 10 % 360) + 360) % 360 || 360, kt = Math.round(wKmh / 1.852);
     fText += `${fText ? ' · ' : ''}${ic('wind', '#cbd5e1', 14)}Wind ${kt < 1 ? 'still' : String(g).padStart(3, '0') + '° / ' + kt + ' kt'} (${zahl(wKmh)} km/h aus ${himmel(((wAus % 360) + 360) % 360)})`; }
   if (SIM.an) { simAnwenden(); return; }
-  document.getElementById('zfbh').style.display = quelle === 'web' ? 'none' : '';   // FBH-Röntgen nur im HA-Dashboard (Claude 02.12.2026)
   document.getElementById('kopf3').innerHTML = fText;   // Fenster eigene Zeile (06.10.2026: kollidierte am iPhone mit der Legende)
   anfordern();   // neue Farben/Schilder/Sonnenstand zeichnen
 }
@@ -785,9 +871,11 @@ let hover = null;
 function treffer(ev) { const r = cv.getBoundingClientRect(); maus.set((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1);
   ray.setFromCamera(maus, cam);
   if (FBH.an) return fbhTreffer(ray);
+  if (LICHT.an) return lichtTreffer(ray);
   const t = ray.intersectObjects(module, false)[0]; return t ? (t.object.userData.geplant ? 'geplant:' + t.object.userData.key : t.object.userData.key) : null; }
 function zeigeTip(key, ev) {
   if (FBH.an) { fbhHover(key, ev); return; }
+  if (LICHT.an) { lichtHover(key, ev); return; }
   for (const m of module) m.scale.setScalar(key && (m.userData.geplant ? 'geplant:' : '') + m.userData.key === key ? 1.03 : 1);
   if (!key) { tip.style.display = 'none'; return; }
   if (key.startsWith('geplant:')) { const f = F[key.slice(8)];
@@ -795,7 +883,7 @@ function zeigeTip(key, ev) {
   } else {
   const f = F[key], s = stand[key] || {}, anteil = s.p != null ? s.p / f.n : null;
   tip.innerHTML = `<div class="n">${f.name}</div><div class="g">${f.sub} · ${f.n} Module</div>`
-    + `jetzt <b>${zahl(s.p)} W</b> <span class="g">(≈ ${zahl(anteil)} W je Modul, ${zahl(anteil / PMOD * 100)} %)</span><br>`
+    + `jetzt <b>${zahl(s.p)} W</b> <span class="g">(${zahl(anteil)} W je Modul, ${zahl(anteil / PMOD * 100)} %)</span><br>`
     + `heute <b>${zahl(s.h, 2)} kWh</b>${s.mx != null ? `<br>Spitze heute ${zahl(s.mx)} W` : ''}`;
   }
   if (SIM.an && !key.startsWith('geplant:')) tip.innerHTML = simTip(key);
@@ -808,7 +896,7 @@ cv.addEventListener('pointerleave', () => { zeigeTip(null); });
 let down = null;
 cv.addEventListener('pointerdown', (ev) => { down = [ev.clientX, ev.clientY]; });
 cv.addEventListener('pointerup', (ev) => { if (down && Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) < 6) {
-  if (FBH.an) fbhKlick(treffer(ev)); else if (ev.pointerType !== 'mouse') zeigeTip(treffer(ev), ev); } down = null; });
+  if (FBH.an) fbhKlick(treffer(ev)); else if (LICHT.an) lichtKlick(treffer(ev)); else if (ev.pointerType !== 'mouse') zeigeTip(treffer(ev), ev); } down = null; });
 document.getElementById('zin').onclick = () => { cam.position.lerp(controls.target, 0.2); controls.update(); };
 document.getElementById('zout').onclick = () => { cam.position.sub(controls.target).multiplyScalar(1.25).add(controls.target); controls.update(); };
 document.getElementById('zreset').onclick = () => reset();
@@ -996,6 +1084,7 @@ function simTagSetzen(d) { d = new Date(d); d.setHours(0, 0, 0, 0); SIM.tag = d;
   simAnwenden(); }
 function simStart() {
   if (FBH.an) fbhEnde();
+  if (LICHT.an) lichtEnde();
   const jetzt = new Date(); SIM.an = true; SIM.min = Math.floor((jetzt.getHours() * 60 + jetzt.getMinutes()) / 5) * 5;
   document.getElementById('sim').hidden = false; document.body.classList.add('sim'); document.getElementById('zsonne').classList.add('an');
   document.getElementById('simMin').value = SIM.min; sonnenBall.visible = true;
@@ -1541,9 +1630,9 @@ async function fbhDatenRechnen() {
   return { kreisInfo, raumInfo, vlLive, rlLive, qLive, taLive, pumpeAus, sumW3, nOffen, nZu, nGesch };
 }
 
-// X-Ray Transparenz der Haushülle (sauberes Speichern/Wiederherstellen)
+// X-Ray Transparenz der Haushülle (sauberes Speichern/Wiederherstellen, gemeinsam für FBH- und Licht-Röntgen)
 const fbhMatOrig = new Map(), fbhMeshOrig = new Map();
-function fbhRoentgen(an) {
+function huelleRoentgen(an) {
   if (an) {
     for (const root of hausObjekte) {
       root.traverse((o) => {
@@ -1566,13 +1655,12 @@ function fbhRoentgen(an) {
     windPfeil.visible = false;
     scene.background = new THREE.Color(0x0d131d); document.body.style.background = '#0d131d';
     boden.material.color.set(0x111924);
-    fbhRoot.visible = true;
   } else {
     for (const [m, orig] of fbhMatOrig.entries()) { Object.assign(m, orig); m.needsUpdate = true; }
     for (const [o, orig] of fbhMeshOrig.entries()) Object.assign(o, orig);
-    fbhRoot.visible = false;
   }
 }
+function fbhRoentgen(an) { huelleRoentgen(an); fbhRoot.visible = an; }
 
 function fbhLegendeMalen() {
   const leg = document.getElementById('legende');
@@ -1715,6 +1803,7 @@ async function fbhAktualisieren() {
 
 async function fbhStart(opts = {}) {
   if (SIM.an) simEnde();
+  if (LICHT.an) lichtEnde();
   FBH.blick = { pos: cam.position.clone(), ziel: controls.target.clone() };
   FBH.an = true;
   if (opts.etage) FBH.etage = opts.etage;
@@ -1940,15 +2029,796 @@ document.getElementById('fbhFaecher').onclick = () => { FBH.faecher = !FBH.faech
 document.getElementById('fbhModus').onclick = () => { FBH.modus = FBH.modus === 'w' ? 'rl' : 'w'; fbhLegendeMalen(); fbhEtageAnwenden(); fbhAlleMalen(); };
 document.getElementById('fbhSchilder').onclick = () => { FBH.schilder = !FBH.schilder; fbhEtageAnwenden(); };
 
+// ---------- Licht-Röntgenansicht (Entwurf 02.12.2026) ----------
+// Alle Lampen aus sensor.lichter_inventar (52 Einträge) an ihrem echten Ort im Haus/Garten/Garage.
+// Zustand: an = warm leuchtend (Halo ~ Leistung), aus = grau, ohne Messung (a === 'x') = blasser.
+// Daten: sensor.lichter_inventar (liste), sensor.licht_brenndauer_heute (l: {Name: [min, Wh]}),
+//        sensor.licht_leistung / sensor.licht_energie_heute / sensor.licht_nicht_smart,
+//        sensor.sicherungen (kreise, kreis_phase), input_number.strompreis_bezug, Schalt-Entitäten (last_changed).
+// Nur im HA-Dashboard (oder Test ?snap=1), nie auf der Website (quelle === 'web').
+const lichtRoot = new THREE.Group(); lichtRoot.visible = false; inner.add(lichtRoot);
+const lichtArch = new THREE.Group(); lichtRoot.add(lichtArch);
+const lichtGuides = new THREE.Group(); lichtGuides.visible = false; lichtArch.add(lichtGuides);
+const lichtEtagen = { KG: new THREE.Group(), EG: new THREE.Group(), OG: new THREE.Group(), DG: new THREE.Group(), AUSSEN: new THREE.Group() };
+for (const g of Object.values(lichtEtagen)) lichtRoot.add(g);
+const LICHT_FAEC = { KG: -1.1, EG: 0, OG: 1.45, DG: 2.85, AUSSEN: 0 };
+const lichtEtageBadges = {};
+
+// Sicherungs-Beschreibungen aus Elektro/Hauptverteilung.md (Fallback falls sensor.sicherungen fehlt)
+const LICHT_KREISE_FB = {
+  '2F1': '1.OG Licht & Steckdose', '2F2': '1.OG Bad', '2F3': 'DG Büro (LZ + Dachspitz)', '2F4': 'DG Bad',
+  '2F5': 'DG Kinderzimmer (GZ)', '2F8': 'UG Licht & Steckdose', '4F3': 'Küche & Wohnzi. Steckdosen',
+  '4F5': 'Küche Licht', '4F6': 'Wohnzimmer', '4F7': 'Flur/WC/Treppe', '4F8': 'B10 UG Waschraum',
+};
+// Schalt-Entität für gemessene Lampen (a === 'm') für „seit wann an“ (last_changed)
+const LICHT_SCHALTER = {
+  'Esstisch': 'switch.wintergarten_esstisch',
+  'Lampe rechts': 'switch.smart_switch_24022119139102510d0248e1e9ed49d8_outlet',
+  'Rohr': 'switch.smart_switch_23022386743823510d0248e1e9bb82b9_outlet',
+  'Gin': 'switch.wohnzimmer_gin_outlet',
+  'Seillicht (Dimmer)': 'light.seillicht',
+  'Unterschrank A (Funk)': 'switch.kueche_unterschrank_a',
+  'Unterschrank B': 'switch.kueche_unterschrank_b',
+  'Flur & Treppe (LED-Birne + 1× Neon 120)': 'switch.keller_flur_licht',
+  'Technik/Waschraum (2× LED 120 + 2× Neon 140)': 'switch.waschraum_licht',
+  'Wandlicht Lesezimmer': 'binary_sensor.lesezimmer_wandlicht_licht',
+  'Leselampe': 'binary_sensor.lesezimmer_leselampe_licht',
+  'Lichterkette Zaun': 'switch.smart_switch_24022102748967510d0248e1e9ed49aa_outlet',
+};
+const LICHT_TIMER = {
+  'Unterschrank A (Funk)': 'sensor.kueche_licht_bis',
+  'Unterschrank B': 'sensor.kueche_licht_bis',
+  'Flur & Treppe (LED-Birne + 1× Neon 120)': 'sensor.keller_flur_licht_bis',
+  'Technik/Waschraum (2× LED 120 + 2× Neon 140)': 'sensor.waschraum_licht_bis',
+};
+
+// 22 Räume/Bereiche mit Schild-Position
+const LICHT_RAEUME = {
+  // DG
+  dachspitz:  { name: 'Dachspitz',         g: 'DG',     pos: [2.75, 4.75, 9.68] },
+  bad_dg:     { name: 'Bad DG',            g: 'DG',     pos: [4.95, 6.45, 7.15] },
+  lz:         { name: 'Lesezimmer',        g: 'DG',     pos: [1.95, 8.05, 7.35] },
+  gz:         { name: 'Gästezimmer',       g: 'DG',     pos: [3.05, 2.25, 7.20] },
+  treppe_dg:  { name: 'Treppe OG–DG',      g: 'DG',     pos: [0.95, 5.65, 6.65], kompakt: true },
+  // OG
+  bad_og:     { name: 'Bad OG',            g: 'OG',     pos: [1.85, 8.75, 4.45] },
+  yoga:       { name: 'Yoga',              g: 'OG',     pos: [4.55, 7.15, 4.55] },
+  emil:       { name: 'Kinderzimmer',      g: 'OG',     pos: [2.95, 2.25, 4.65] },
+  flur_og:    { name: 'Flur OG',           g: 'OG',     pos: [2.45, 5.55, 4.45], kompakt: true },
+  // EG
+  wiga:       { name: 'Wintergarten',      g: 'EG',     pos: [3.05, -2.55, 2.55] },
+  wz:         { name: 'Wohnzimmer',        g: 'EG',     pos: [3.05, 2.25, 2.05] },
+  kueche:     { name: 'Küche',             g: 'EG',     pos: [4.65, 7.15, 2.10] },
+  flur_eg:    { name: 'Flur EG',           g: 'EG',     pos: [2.55, 10.15, 2.00] },
+  wc:         { name: 'WC EG',             g: 'EG',     pos: [0.75, 8.55, 2.00], kompakt: true },
+  treppe_eg:  { name: 'Treppe EG–OG',      g: 'EG',     pos: [1.05, 5.85, 2.05], kompakt: true },
+  // KG
+  keller_flur:{ name: 'Keller Flur',       g: 'KG',     pos: [2.55, 5.65, -1.25] },
+  waschraum:  { name: 'Technik/Waschraum', g: 'KG',     pos: [4.55, 8.25, -1.25] },
+  werkstatt:  { name: 'Werkstatt',         g: 'KG',     pos: [1.82, 2.25, -1.25] },
+  musik:      { name: 'Musikzimmer',       g: 'KG',     pos: [4.85, 2.22, -1.25] },
+  // Außen
+  garten:     { name: 'Garten',            g: 'AUSSEN', pos: [5.40, -7.80, 2.55] },
+  vorgarten:  { name: 'Vorgarten',         g: 'AUSSEN', pos: [4.55, 13.70, 3.25] },
+  garage:     { name: 'Garage',            g: 'AUSSEN', pos: [7.85, 5.15, 1.95] },
+};
+
+// Exakte 3D-Zuordnung aller 52 Lampen aus sensor.lichter_inventar
+const LICHT_DEF = [
+  // --- EG: Wintergarten (10) ---
+  { n: 'Esstisch', kurz: 'Esstisch (3 Pendel)', rm: 'wiga', form: 'pendel', pts: [[4.5, -1.0, 1.65], [4.5, -2.0, 1.65], [4.5, -3.0, 1.65]], decke: 2.72 },
+  { n: 'Bücher oben', kurz: 'Bücher oben', rm: 'wiga', form: 'leiste', a: [0.36, -0.4, 2.15], b: [0.36, -2.0, 2.15] },
+  { n: 'Bücher unten', kurz: 'Bücher unten', rm: 'wiga', form: 'leiste', a: [0.52, -0.3, 0.38], b: [0.52, -3.3, 0.38] },
+  { n: 'Tintin', kurz: 'Tintin', rm: 'wiga', form: 'leiste', a: [0.36, -0.6, 1.38], b: [0.36, -1.9, 1.38] },
+  { n: 'Tintin Leiste', kurz: 'Tintin Leiste', rm: 'wiga', form: 'leiste', a: [0.36, -0.6, 1.00], b: [0.36, -1.9, 1.00] },
+  { n: 'Lampe links', kurz: 'Lampe links (Wand Nr. 45)', rm: 'wiga', form: 'punkt', pos: [0.35, -3.70, 1.00] },
+  { n: 'Lampe rechts', kurz: 'Lampe rechts (SW-Ecke)', rm: 'wiga', form: 'punkt', pos: [5.45, -3.75, 0.95] },
+  { n: 'Rohr', kurz: 'Rohr', rm: 'wiga', form: 'punkt', pos: [0.32, -2.18, 1.68] },
+  { n: 'Deckenlicht (Dimmer)', kurz: 'Deckenlicht WiGa', rm: 'wiga', form: 'punkt', pos: [2.85, -2.05, 2.66] },
+  { n: 'Übergang', kurz: 'Übergang WZ/WiGa', rm: 'wiga', form: 'punkt', pos: [2.85, -0.22, 2.38] },
+  // --- EG: Wohnzimmer (5) ---
+  { n: 'Gin', kurz: 'Gin (SW-Wand oben)', rm: 'wz', form: 'leiste', a: [5.62, 1.35, 1.78], b: [5.62, 3.15, 1.78] },
+  { n: 'Regal', kurz: 'Regal (SW-Wand unten)', rm: 'wz', form: 'leiste', a: [5.62, 1.35, 1.12], b: [5.62, 3.15, 1.12] },
+  { n: 'Couch 1', kurz: 'Couch 1 (iMac)', rm: 'wz', form: 'punkt', pos: [0.68, 2.90, 1.25] },
+  { n: 'Couch 2', kurz: 'Couch 2 (Ecke Nr. 45)', rm: 'wz', form: 'punkt', pos: [0.68, 0.90, 1.25] },
+  { n: 'Seillicht (Dimmer)', kurz: 'Seillicht (Decke)', rm: 'wz', form: 'seil', pfad: [[1.35, 2.25, 2.46], [4.75, 2.25, 2.46], [4.75, 4.15, 2.46]] },
+  // --- EG: Küche (4) ---
+  { n: 'Unterschrank A (Funk)', kurz: 'Unterschrank A (Herdseite)', rm: 'kueche', form: 'leiste', a: [5.52, 5.55, 1.48], b: [5.52, 8.35, 1.48] },
+  { n: 'Unterschrank B', kurz: 'Unterschrank B (Spülseite)', rm: 'kueche', form: 'leiste', a: [3.32, 5.75, 1.48], b: [3.32, 8.55, 1.48] },
+  { n: 'Decke Birne Garten', kurz: 'Decke Garten', rm: 'kueche', form: 'punkt', pos: [4.45, 6.05, 2.48] },
+  { n: 'Decke Birne Kühlschrank', kurz: 'Decke Kühlschrank', rm: 'kueche', form: 'punkt', pos: [4.45, 8.05, 2.48] },
+  // --- EG: Flur, WC, Treppe (3) ---
+  { n: 'Flur EG (Eve)', kurz: 'Deckenlicht Flur EG', rm: 'flur_eg', form: 'punkt', pos: [2.52, 8.45, 2.48] },
+  { n: 'WC EG (Melder)', kurz: 'Deckenlicht WC EG', rm: 'wc', form: 'punkt', pos: [0.76, 8.35, 2.46] },
+  // Nutzer 02.12.2026: auf den Treppen je zwei indirekte Lampen in den beiden Ecken (Knicke an der Wand zu Nr. 45)
+  { n: 'Treppenhaus EG–OG (Melder)', kurz: 'Treppe EG–OG (2 indirekt in den Ecken)', rm: 'treppe_eg', form: 'teile', teile: [{ form: 'punkt', pos: [0.2, 7.2, 1.0] }, { form: 'punkt', pos: [0.2, 4.55, 2.0] }] },
+  // --- OG (6) ---
+  { n: 'Bad OG eine Lampe (Melder)', kurz: 'Bad OG Lampe 1', rm: 'bad_og', form: 'punkt', pos: [2.35, 8.05, 5.14] },
+  { n: 'Bad OG zweite Lampe (beide an, je 30 W)', kurz: 'Bad OG Lampe 2', rm: 'bad_og', form: 'punkt', pos: [1.68, 8.75, 4.96] },
+  { n: 'Flur OG (< 10 W, kein Sprung)', kurz: 'Deckenlicht Flur OG', rm: 'flur_og', form: 'punkt', pos: [2.48, 5.75, 5.15] },
+  { n: 'Yoga (< 10 W, kein Sprung)', kurz: 'Deckenlicht Yoga', rm: 'yoga', form: 'punkt', pos: [4.45, 7.10, 5.15] },
+  { n: 'Emil oben', kurz: 'Kinderzimmer oben', rm: 'emil', form: 'punkt', pos: [4.25, 2.35, 5.15] },
+  { n: 'Emil unten', kurz: 'Kinderzimmer unten', rm: 'emil', form: 'punkt', pos: [1.65, 2.25, 5.15] },
+  // --- DG (11) ---
+  // Nutzer 02.12.2026: Dachspitz = Leiste oben an der Fassade (SW-Giebel, Annahme) + kleine Leiste an der Wand zu Nr. 45 bei der Treppe runter + 2 Spots im LZ
+  { n: 'Dachspitz (Melder)', kurz: 'Dachspitz (Leisten + 2 Spots LZ)', rm: 'dachspitz', form: 'teile', teile: [{ form: 'leiste', a: [B - 0.12, T / 2 - 1.0, 8.9], b: [B - 0.12, T / 2 + 1.0, 8.9] }, { form: 'leiste', a: [0.1, 5.0, 7.3], b: [0.1, 5.6, 7.3] }, { form: 'punkt', pos: [1.5, 7.9, 7.6] }, { form: 'punkt', pos: [2.8, 7.9, 7.6] }] },
+  { n: 'Flur DG = Treppe OG–DG (Melder)', kurz: 'Treppe OG–DG (2 indirekt in den Ecken)', rm: 'treppe_dg', form: 'teile', teile: [{ form: 'punkt', pos: [0.2, 7.2, 3.75] }, { form: 'punkt', pos: [0.2, 4.55, 4.75] }] },
+  { n: 'Licht oben (Melder, Schalter oben)', kurz: 'Bad DG Decke', rm: 'bad_dg', form: 'punkt', pos: [4.72, 6.15, 7.62] },
+  { n: 'Licht unten (Melder nachts, Schalter unten)', kurz: 'Bad DG unten', rm: 'bad_dg', form: 'punkt', pos: [4.72, 7.65, 6.95] },
+  { n: 'GZ oben', kurz: 'GZ oben', rm: 'gz', form: 'punkt', pos: [3.85, 2.45, 7.60] },
+  { n: 'GZ unten (Deckenbirne)', kurz: 'GZ unten', rm: 'gz', form: 'punkt', pos: [1.75, 2.65, 7.52] },
+  { n: 'Wandlicht Lesezimmer', kurz: 'Wandlicht LZ (Fläche, Wand zum Bad DG)', rm: 'lz', form: 'flaeche', a: [3.86, 7.6, 6.75], b: [3.86, 8.2, 6.75] },
+  { n: 'Leselampe', kurz: 'Leselampe LZ', rm: 'lz', form: 'punkt', pos: [2.98, 7.95, 6.68] },
+  { n: 'LZ links', kurz: 'LZ Decke links', rm: 'lz', form: 'punkt', pos: [1.55, 7.05, 7.60] },
+  { n: 'LZ rechts (Deckenbirne, Annahme)', kurz: 'LZ Decke rechts', rm: 'lz', form: 'punkt', pos: [3.05, 6.60, 7.60] },
+  { n: 'Tischlampen (3–4, selten)', kurz: 'Tischlampen DG', rm: 'lz', form: 'punkt', pos: [2.22, 8.32, 6.32] },
+  // --- KG (4) ---
+  { n: 'Flur & Treppe (LED-Birne + 1× Neon 120)', kurz: 'Keller Flur & Treppe', rm: 'keller_flur', form: 'neon', a: [2.65, 5.15, -0.52], b: [2.65, 6.55, -0.52] },
+  { n: 'Technik/Waschraum (2× LED 120 + 2× Neon 140)', kurz: 'Technik/Waschraum', rm: 'waschraum', form: 'neon', a: [4.55, 6.55, -0.52], b: [4.55, 8.65, -0.52], a2: [1.15, 8.35, -0.52], b2: [2.65, 8.35, -0.52] },
+  { n: 'Werkstatt (2× Neon 140 + 1× Neon 120)', kurz: 'Werkstatt (Neon)', rm: 'werkstatt', form: 'neon', a: [1.05, 2.25, -0.52], b: [2.65, 2.25, -0.52] },
+  { n: 'Musikzimmer (2× Neon 140)', kurz: 'Musikzimmer (Neon)', rm: 'musik', form: 'neon', a: [4.15, 2.22, -0.52], b: [5.55, 2.22, -0.52] },
+  // --- Außen: Garten, Vorgarten, Garage (9) ---
+  { n: 'Lounge', kurz: 'Lounge (Lichterkette)', rm: 'garten', form: 'kette', pfad: ring(1.7, -5.7, 1.0, 10), z: 1.80, nP: 12 },
+  { n: 'Gartenlampe', kurz: 'Gartenlampe', rm: 'garten', form: 'punkt', pos: [5.40, -10.60, 1.05] },
+  { n: 'Birke', kurz: 'Birke (Lichterkette)', rm: 'garten', form: 'kette', pfad: ring(7.7, -10.6, 0.8, 10), z: 2.50, nP: 10 },
+  { n: 'Lichterkette Zaun', kurz: 'Lichterkette Zaun', rm: 'garten', form: 'kette', pfad: [[9.6, -0.3], [9.6, -7.3]], z: 1.25, nP: 14 },
+  { n: 'Gartenstrahler (früher Bewegungsmelder)', kurz: 'Gartenstrahler', rm: 'garten', form: 'punkt', pos: [7.55, 1.22, 2.32] },
+  { n: 'Tisch', kurz: 'Biergarten Tisch', rm: 'vorgarten', form: 'kette', pfad: [[B - 0.05, T + 0.05], [4.6, 14.6], [WF[1] + 0.05, T + WFT + 0.05], [B - 0.05, T + 0.05]], z: 2.35, nP: 14 },
+  { n: 'Baum', kurz: 'Vorgarten Baum', rm: 'vorgarten', form: 'kette', pfad: ring(4.6, 14.6, 0.7, 10), z: 2.20, nP: 10 },
+  { n: 'Vorgarten Garage (Bewegungsmelder)', kurz: 'Vorgarten Garage', rm: 'vorgarten', form: 'punkt', pos: [6.32, 7.45, 2.18] },
+  { n: 'Garage Neon (2× 140)', kurz: 'Garage Neon', rm: 'garage', form: 'neon', a: [7.54, 2.85, 2.36], b: [7.54, 5.85, 2.36] },
+];
+const LICHT_DEF_BY_N = Object.fromEntries(LICHT_DEF.map((d) => [d.n, d]));
+
+// Architektur-Drahtgitter + Geschossdecken für Licht-Röntgen (inkl. Garage, Dachspitz, Keller)
+{
+  const matLin = new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.30 });
+  const matLinDach = new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.24 });
+  const matRaum = new THREE.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.42 });
+  const seg = (a, b, mat = matLin, grp = lichtArch) => { grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([P(...a), P(...b)]), mat)); };
+  const boxLin = (x0, x1, y0, y1, z0, z1, mat = matLin, grp = lichtArch) => {
+    for (const z of [z0, z1]) { seg([x0, y0, z], [x1, y0, z], mat, grp); seg([x1, y0, z], [x1, y1, z], mat, grp); seg([x1, y1, z], [x0, y1, z], mat, grp); seg([x0, y1, z], [x0, y0, z], mat, grp); }
+    for (const [x, y] of [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) seg([x, y, z0], [x, y, z1], mat, grp);
+  };
+  boxLin(0, B, 0, T, 0, TR);
+  for (const x of [0, B]) { seg([x, 0, TR], [x, T / 2, FI], matLinDach); seg([x, T, TR], [x, T / 2, FI], matLinDach); }
+  seg([0, T / 2, FI], [B, T / 2, FI], matLinDach);
+  // WiGa + Windfang + Garage Umriss
+  seg([WG.x0, 0, 0], [WG.x0, WG.y, 0]); seg([WG.x0, WG.y, 0], [WG.x1, WG.y, 0]); seg([WG.x1, WG.y, 0], [WG.x1, 0, 0]);
+  seg([WG.x0, WG.y, 0], [WG.x0, WG.y, WG.zv]); seg([WG.x1, WG.y, 0], [WG.x1, WG.y, WG.zv]);
+  seg([WG.x0, WG.y, WG.zv], [WG.x1, WG.y, WG.zv]); seg([WG.x0, WG.y, WG.zv], [WG.x0, 0, WG.zh]); seg([WG.x1, WG.y, WG.zv], [WG.x1, 0, WG.zh]);
+  boxLin(WF[0], WF[1], T, T + WFT, 0, WFH, matLinDach);
+  boxLin(B, B + 3.12, GAR[0], GAR[1], 0, GH, matLinDach, lichtEtagen.AUSSEN);
+  // Geschossdecken je Etage
+  const decke = (et, pts, z, trenner = [], badgeX = B + 0.95, badgeY = 0.1) => {
+    const sh = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
+    const g = new THREE.ShapeGeometry(sh), pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) { const v = P(pos.getX(i), pos.getY(i), z); pos.setXYZ(i, v.x, v.y, v.z); }
+    g.computeVertexNormals();
+    lichtEtagen[et].add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x162030, transparent: true, opacity: 0.36, depthWrite: false, side: THREE.DoubleSide })));
+    lichtEtagen[et].add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([...pts, pts[0]].map(([x, y]) => P(x, y, z + 0.006))), new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.50 })));
+    for (const [a, b] of trenner) seg([a[0], a[1], z + 0.01], [b[0], b[1], z + 0.01], matRaum, lichtEtagen[et]);
+    if (et !== 'AUSSEN') {
+      const tr = [[0.28, 4.95], [1.78, 4.95], [1.78, 7.25], [0.28, 7.25], [0.28, 4.95]].map(([x, y]) => P(x, y, z + 0.012));
+      lichtEtagen[et].add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(tr), new THREE.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.45 })));
+    }
+    const c = document.createElement('canvas'); c.width = 148; c.height = 48; const ctx = c.getContext('2d');
+    ctx.fillStyle = 'rgba(15,23,42,0.86)'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(4, 4, 140, 40, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 23px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(et === 'AUSSEN' ? 'Außen' : et, 74, 25);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false }));
+    sp.scale.set(1.25, 0.41, 1); sp.position.copy(P(badgeX, badgeY, z + 0.22)); sp.renderOrder = 14;
+    lichtEtagen[et].add(sp); lichtEtageBadges[et] = sp;
+  };
+  decke('KG', [[0, 0], [B, 0], [B, T], [0, T]], KZ, [[[0, 4.45], [B, 4.45]], [[3.68, 0], [3.68, 7.28]], [[0, 7.28], [3.68, 7.28]]]);
+  decke('EG', [[0, -4.0], [B, -4.0], [B, T], [WF[1], T], [WF[1], T + WFT], [WF[0], T + WFT], [WF[0], T], [0, T]], 0.01,
+    [[[0, 0], [B, 0]], [[0, 4.90], [B, 4.90]], [[3.08, 4.90], [3.08, T]], [[1.35, 7.35], [1.35, T]], [[0, 7.35], [1.35, 7.35]]]);
+  decke('OG', [[0, 0], [B, 0], [B, T], [0, T]], 2.75,
+    [[[0, 4.45], [B, 4.45]], [[3.12, 4.45], [3.12, T]], [[1.20, 7.30], [3.12, 7.30]]]);
+  decke('DG', [[0.25, 0.55], [B - 0.25, 0.55], [B - 0.25, T - 0.55], [0.25, T - 0.55]], 5.425,
+    [[[0.25, 4.50], [B - 0.25, 4.50]], [[3.90, 4.50], [3.90, T - 0.55]]]);
+  // Dachspitz-Zwischenebene dezent andeuten
+  { const pts = [[1.0, 3.75], [4.5, 3.75], [4.5, 5.75], [1.0, 5.75]];
+    lichtEtagen.DG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([...pts, pts[0]].map(([x, y]) => P(x, y, 7.98))), new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.35 }))); }
+  // Außen: Garage Boden + Zaun-Referenzlinie
+  decke('AUSSEN', [[B, GAR[0]], [B + 3.12, GAR[0]], [B + 3.12, GAR[1]], [B, GAR[1]]], 0.01, [], B + 3.85, GAR[0] + 0.4);
+  seg([9.6, -7.6, 0.03], [9.6, 1.4, 0.03], matRaum, lichtEtagen.AUSSEN);
+  // Vertikale Führungslinien für Fächer
+  const matG = new THREE.LineDashedMaterial({ color: 0xfbbf24, dashSize: 0.28, gapSize: 0.22, transparent: true, opacity: 0.38 });
+  for (const [x, y] of [[0, 0], [B, 0], [B, T], [0, T]]) {
+    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([P(x, y, KZ + LICHT_FAEC.KG), P(x, y, 5.425 + LICHT_FAEC.DG)]), matG);
+    l.computeLineDistances(); lichtGuides.add(l);
+  }
+}
+
+// Texturen für Auswahl-Ring und blasse „ohne Messung“-Markierung
+const LICHT_RING_TEX = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d');
+  g.strokeStyle = '#38bdf8'; g.lineWidth = 5; g.beginPath(); g.arc(48, 48, 36, 0, Math.PI * 2); g.stroke();
+  g.strokeStyle = '#ffffff'; g.lineWidth = 2.5; g.beginPath(); g.arc(48, 48, 41, 0, Math.PI * 2); g.stroke();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+const LICHT_UNB_TEX = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  g.strokeStyle = 'rgba(148,163,184,0.65)'; g.lineWidth = 3; g.setLineDash([7, 5]);
+  g.beginPath(); g.arc(32, 32, 24, 0, Math.PI * 2); g.stroke();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+const lichtSelRing = new THREE.Sprite(new THREE.SpriteMaterial({ map: LICHT_RING_TEX, transparent: true, depthTest: false }));
+lichtSelRing.scale.set(0.85, 0.85, 1); lichtSelRing.renderOrder = 19; lichtSelRing.visible = false; lichtRoot.add(lichtSelRing);
+
+// 3D-Lampen-Objekte + unsichtbare Treffer-Hüllen (Touch-freundlich!)
+const lichtObjByN = {}, lichtHits = [];
+const matHit = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+const matSockel = new THREE.MeshBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.75 });
+const matKabel = new THREE.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.65 });
+
+function licht3dBauen(def) {
+  const rm = LICHT_RAEUME[def.rm] || LICHT_RAEUME.wz, grp = new THREE.Group();
+  lichtEtagen[rm.g].add(grp);
+  const kernMat = new THREE.MeshBasicMaterial({ color: 0x7b8798, transparent: true, opacity: 0.88 });
+  const halos = [], kerne = [], unbRinge = [], dekors = [];
+  let center = new THREE.Vector3();
+  const addHalo = (pt, baseGr = 0.95) => {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLUT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    s.position.copy(pt); s.scale.set(baseGr, baseGr, 1); s.visible = false; s.renderOrder = 12; s.userData.baseGr = baseGr;
+    grp.add(s); halos.push(s); return s;
+  };
+  const addUnb = (pt, gr = 0.44) => {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: LICHT_UNB_TEX, transparent: true, depthWrite: false, opacity: 0.7 }));
+    s.position.copy(pt); s.scale.set(gr, gr, 1); s.visible = false; s.renderOrder = 11; grp.add(s); unbRinge.push(s);
+  };
+  const addHitSphere = (pt, r = 0.36) => {
+    const h = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 6), matHit);
+    h.position.copy(pt); h.userData = { lichtN: def.n, g: rm.g }; grp.add(h); lichtHits.push(h);
+  };
+  const addBar = (pA, pB, radius = 0.055, isNeon = false) => {
+    const va = P(...pA), vb = P(...pB), mid = va.clone().add(vb).multiplyScalar(0.5), len = va.distanceTo(vb);
+    const m = new THREE.Mesh(isNeon ? new THREE.CylinderGeometry(radius, radius, len, 10) : new THREE.BoxGeometry(radius * 1.4, radius * 1.4, len), kernMat);
+    m.position.copy(mid);
+    if (isNeon) m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), vb.clone().sub(va).normalize());
+    else m.lookAt(vb);
+    m.renderOrder = 9; grp.add(m); kerne.push(m);
+    for (const t of [0.22, 0.5, 0.78]) addHalo(va.clone().lerp(vb, t), isNeon ? 1.15 : 0.72);
+    addUnb(mid, 0.48);
+    // Hit-Box entlang der Leiste
+    const hb = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, Math.max(len + 0.3, 0.5)), matHit);
+    hb.position.copy(mid); hb.lookAt(vb); hb.userData = { lichtN: def.n, g: rm.g }; grp.add(hb); lichtHits.push(hb);
+    return mid;
+  };
+
+  if (def.form === 'punkt') {
+    const pt = P(...def.pos); center.copy(pt);
+    const sp = new THREE.Mesh(new THREE.SphereGeometry(0.145, 14, 10), kernMat); sp.position.copy(pt); sp.renderOrder = 9; grp.add(sp); kerne.push(sp);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 0.07, 10), matSockel); cap.position.copy(pt).add(new THREE.Vector3(0, 0.12, 0)); grp.add(cap); dekors.push(cap);
+    addHalo(pt, 1.05); addUnb(pt, 0.46); addHitSphere(pt, 0.38);
+  } else if (def.form === 'pendel') {
+    const pts = def.pts.map((q) => P(...q));
+    pts.forEach((pt) => { center.add(pt); }); center.divideScalar(pts.length);
+    for (const pt of pts) {
+      const sp = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 8), kernMat); sp.position.copy(pt); sp.renderOrder = 9; grp.add(sp); kerne.push(sp);
+      const top = new THREE.Vector3(pt.x, def.decke, pt.z);
+      const cord = new THREE.Line(new THREE.BufferGeometry().setFromPoints([pt, top]), matKabel); grp.add(cord); dekors.push(cord);
+      addHalo(pt, 0.92); addHitSphere(pt, 0.36);
+    }
+    addUnb(center, 0.46);
+  } else if (def.form === 'leiste') {
+    center.copy(addBar(def.a, def.b, 0.048, false));
+  } else if (def.form === 'flaeche') {   // Wandleuchte als Fläche
+    center.copy(addBar(def.a, def.b, 0.14, false));
+  } else if (def.form === 'teile') {   // mehrteilige Lampe (schaltet zusammen)
+    const ms = [];
+    for (const t of def.teile) {
+      if (t.form === 'leiste') ms.push(addBar(t.a, t.b, 0.048, false));
+      else { const pt = P(...t.pos); const sp = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), kernMat); sp.position.copy(pt); sp.renderOrder = 9; grp.add(sp); kerne.push(sp);
+        addHalo(pt, 0.9); addHitSphere(pt, 0.36); ms.push(pt); }
+    }
+    ms.forEach((m) => center.add(m)); center.divideScalar(ms.length); addUnb(center, 0.46);
+  } else if (def.form === 'neon') {
+    center.copy(addBar(def.a, def.b, 0.055, true));
+    if (def.a2 && def.b2) { const m2 = addBar(def.a2, def.b2, 0.055, true); center.lerp(m2, 0.35); }
+  } else if (def.form === 'seil') {
+    const pts = def.pfad.map((q) => P(...q));
+    const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), matKabel); grp.add(ln); dekors.push(ln);
+    const spots = [];
+    for (let i = 0; i < pts.length - 1; i++) for (const t of [0.15, 0.5, 0.85]) spots.push(pts[i].clone().lerp(pts[i + 1], t));
+    spots.forEach((pt) => { center.add(pt); }); center.divideScalar(spots.length);
+    for (const pt of spots) {
+      const sp = new THREE.Mesh(new THREE.SphereGeometry(0.10, 10, 8), kernMat); sp.position.copy(pt); sp.renderOrder = 9; grp.add(sp); kerne.push(sp);
+      addHalo(pt, 0.78); addHitSphere(pt, 0.34);
+    }
+    addUnb(center, 0.46);
+  } else if (def.form === 'kette') {
+    const pfad = def.pfad, nP = def.nP || 12, pts = [];
+    for (let i = 0; i < nP; i++) {
+      const t = i / Math.max(nP - 1, 1), k = Math.min(Math.floor(t * (pfad.length - 1)), pfad.length - 2), u = t * (pfad.length - 1) - k;
+      const x = pfad[k][0] + (pfad[k + 1][0] - pfad[k][0]) * u, y = pfad[k][1] + (pfad[k + 1][1] - pfad[k][1]) * u;
+      pts.push(P(x, y, def.z + 0.08 * Math.sin(i * 1.7)));
+    }
+    const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), matKabel); grp.add(ln); dekors.push(ln);
+    pts.forEach((pt) => { center.add(pt); }); center.divideScalar(pts.length);
+    for (let i = 0; i < pts.length; i++) {
+      const pt = pts[i], sp = new THREE.Mesh(new THREE.SphereGeometry(0.085, 8, 6), kernMat);
+      sp.position.copy(pt); sp.renderOrder = 9; grp.add(sp); kerne.push(sp);
+      addHalo(pt, 0.50);
+      if (i % 2 === 0) addHitSphere(pt, 0.42);
+    }
+    addUnb(center, 0.5);
+  }
+  const obj = { def, rm: def.rm, g: rm.g, grp, kernMat, halos, kerne, unbRinge, dekors, center };
+  lichtObjByN[def.n] = obj;
+  return obj;
+}
+for (const def of LICHT_DEF) licht3dBauen(def);
+
+// Raum-Schilder (Canvas-Sprites)
+const lichtRaumSprites = {};
+for (const [rKey, r] of Object.entries(LICHT_RAEUME)) {
+  const c = document.createElement('canvas'); c.width = 410; c.height = 108;
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+  sp.scale.set(2.55, 2.55 * 108 / 410, 1); sp.position.copy(P(...r.pos)); sp.renderOrder = 16;
+  sp.userData = { lichtRaum: rKey, g: r.g, c, tex };
+  lichtEtagen[r.g].add(sp); lichtRaumSprites[rKey] = sp;
+}
+
+const fmtDauerMin = (min) => { min = Math.round(min || 0); return min < 60 ? `${min} min` : `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')} h`; };
+const fmtWh = (v) => v >= 1000 ? `${zahl(v / 1000, 2)} kWh` : `${Math.round(v)} Wh`;
+const fmtUhr = (d) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+
+function lichtDatenRechnen() {
+  const st = haZustaende() || {};
+  const inv = st['sensor.lichter_inventar']?.attributes?.liste || [];
+  const bdMap = st['sensor.licht_brenndauer_heute']?.attributes?.l || {};
+  const kreiseMap = { ...LICHT_KREISE_FB, ...(st['sensor.sicherungen']?.attributes?.kreise || {}) };
+  const refMs = (quelle === 'snap' && SNAP.zeit) ? new Date(SNAP.zeit).getTime() : Date.now();
+  const ctKwh = parseFloat(st['input_number.strompreis_bezug']?.state);
+
+  const lampen = [], byN = {};
+  const raeume = {};
+  for (const [rKey, r] of Object.entries(LICHT_RAEUME)) {
+    raeume[rKey] = { key: rKey, ...r, lampen: [], nAn: 0, nAus: 0, nUnb: 0, nGes: 0, wJetzt: 0, maxMin: 0, sumWh: 0 };
+  }
+
+  let nAn = 0, nAus = 0, nUnb = 0, gemW = 0, smartW = 0, melderW = 0, sumBdWh = 0;
+  for (const x of inv) {
+    if (!x || !x.n) continue;
+    let def = LICHT_DEF_BY_N[x.n];
+    if (!def) {
+      // Fallback für künftige neue Inventar-Lampen
+      const rk = Object.keys(LICHT_RAEUME).find((k) => LICHT_RAEUME[k].name.toLowerCase() === String(x.r || '').toLowerCase()) || 'wz';
+      const base = LICHT_RAEUME[rk].pos;
+      def = { n: x.n, kurz: x.n, rm: rk, form: 'punkt', pos: [base[0] + 0.3, base[1], Math.max(0.5, base[2] - 0.5)] };
+      LICHT_DEF_BY_N[x.n] = def; licht3dBauen(def);
+    }
+    const rm = LICHT_RAEUME[def.rm];
+    const bd = bdMap[x.n] || null;
+    const minHeute = bd ? Number(bd[0]) || 0 : 0, whHeute = bd ? Number(bd[1]) || 0 : 0;
+    sumBdWh += whHeute;
+    const istUnb = x.a === 'x' || x.an === null || x.an === undefined;
+    const istAn = !istUnb && x.an === true;
+    // Exakte Live-Watt bei gemessenen Lampen, sonst Lernwert/Typwert
+    let wLive = 0;
+    if (istAn) {
+      if (x.a === 'm' && x.q && st[x.q] && !isNaN(parseFloat(st[x.q].state))) wLive = Math.max(0, parseFloat(st[x.q].state));
+      else wLive = (x.w != null && x.w > 0) ? Number(x.w) : Number(x.jw || 0);
+    }
+    const stateEnt = x.e || LICHT_SCHALTER[x.n] || null;
+    const entObj = stateEnt ? st[stateEnt] : null;
+    let seitDate = null, seitMin = null;
+    if (istAn && entObj && entObj.last_changed) {
+      const t = new Date(entObj.last_changed);
+      if (!isNaN(t.getTime())) { seitDate = t; seitMin = Math.max(0, Math.round((refMs - t.getTime()) / 60000)); }
+    }
+    const timerEnt = LICHT_TIMER[x.n] || null;
+    const timerTxt = timerEnt && st[timerEnt]?.state && st[timerEnt].state !== 'Aus' ? st[timerEnt].state : null;
+    const k = x.k || '';
+    const kDesc = k ? (kreiseMap[k] || '') : '';
+    const artTxt = x.a === 'm' ? 'gemessen' : x.a === 's' ? 'smart (Lernwert)' : x.a === 'b' ? (x.n.includes('Eve') ? 'Schalter (Eve)' : 'Melder (BLU)') : 'nicht smart (ohne Messung)';
+
+    const item = {
+      n: x.n, kurz: def.kurz, rm: def.rm, raumName: rm.name, g: rm.g,
+      a: x.a, artTxt, an: istAn, unb: istUnb, wTyp: Number(x.w || 0), jw: x.jw, wLive,
+      k, kDesc, p: x.p || '', minHeute, whHeute, seitDate, seitMin, timerTxt, stateEnt, qEnt: x.q || null,
+    };
+    lampen.push(item); byN[x.n] = item;
+    if (istUnb) nUnb++; else if (istAn) nAn++; else nAus++;
+    if (istAn) { if (x.a === 'm') gemW += wLive; else if (x.a === 's') smartW += wLive; else if (x.a === 'b') melderW += wLive; }
+
+    const r = raeume[def.rm];
+    r.lampen.push(item); r.nGes++;
+    if (istUnb) r.nUnb++; else if (istAn) r.nAn++; else r.nAus++;
+    if (istAn) r.wJetzt += wLive;
+    if (minHeute > r.maxMin) r.maxMin = minHeute;
+    r.sumWh += whHeute;
+  }
+
+  const gesamtW = parseFloat(st['sensor.licht_leistung']?.state);
+  const gemessenSensorW = parseFloat(st['sensor.licht_leistung']?.attributes?.gemessen);
+  const nichtSmartW = parseFloat(st['sensor.licht_nicht_smart']?.state);
+  const heuteKwh = parseFloat(st['sensor.licht_energie_heute']?.state);
+  const restAktiv = !isNaN(nichtSmartW) && nichtSmartW > melderW;
+  return {
+    lampen, byN, raeume, nAn, nAus, nUnb, nGes: lampen.length,
+    gemW: !isNaN(gemessenSensorW) ? gemessenSensorW : Math.round(gemW),
+    smartW: Math.round(smartW), melderW: Math.round(melderW),
+    nichtSmartW: !isNaN(nichtSmartW) ? Math.round(nichtSmartW) : 0, restAktiv,
+    gesamtW: !isNaN(gesamtW) ? Math.round(gesamtW) : Math.round(gemW + smartW + melderW),
+    heuteKwh: !isNaN(heuteKwh) ? heuteKwh : sumBdWh / 1000,
+    sumBdWh, ctKwh: !isNaN(ctKwh) ? ctKwh : null,
+  };
+}
+
+function licht3dMalen() {
+  const d = LICHT.daten; if (!d) return;
+  const istAlle = LICHT.etage === 'alle';
+  for (const item of d.lampen) {
+    const obj = lichtObjByN[item.n]; if (!obj) continue;
+    const etAktiv = istAlle || obj.g === LICHT.etage;
+    const gefiltert = LICHT.nurAn && !item.an;
+    const lampeSel = (LICHT.wahlTyp === 'lampe' && LICHT.wahl === item.n) || LICHT.hover === 'L:' + item.n;
+    const raumSel = (LICHT.wahlTyp === 'raum' && LICHT.wahl === item.rm);
+    const selektiert = lampeSel || raumSel;
+
+    obj.grp.visible = etAktiv && !gefiltert;
+    if (!obj.grp.visible) continue;
+
+    if (item.an) {
+      obj.kernMat.color.set(lampeSel ? 0xffffff : 0xfef08a);
+      obj.kernMat.opacity = 1.0;
+      const wFak = item.wLive < 2 ? 0.58 : (0.76 + Math.min(item.wLive, 85) * 0.011);
+      for (const h of obj.halos) {
+        h.visible = true;
+        const sc = h.userData.baseGr * wFak * (lampeSel ? 1.28 : raumSel ? 1.12 : 1);
+        h.scale.set(sc, sc, 1);
+        h.material.opacity = lampeSel ? 1.0 : item.wLive < 2 ? 0.72 : 0.88;
+      }
+      for (const u of obj.unbRinge) u.visible = false;
+    } else if (item.unb) {
+      // Ohne Messung: blasser + gestrichelter Ring
+      obj.kernMat.color.set(lampeSel ? 0x93c5fd : 0x64748b);
+      obj.kernMat.opacity = lampeSel ? 0.65 : raumSel ? 0.46 : 0.34;
+      for (const h of obj.halos) h.visible = false;
+      for (const u of obj.unbRinge) { u.visible = true; u.material.opacity = lampeSel ? 0.95 : raumSel ? 0.75 : 0.52; }
+    } else {
+      // Aus (messbar / smart / Melder): klar grau (auch bei Raum-Auswahl nicht als „an“ verwechselbar)
+      obj.kernMat.color.set(lampeSel ? 0xcbd5e1 : raumSel ? 0x94a3b8 : 0x7b8798);
+      obj.kernMat.opacity = lampeSel ? 0.96 : 0.86;
+      for (const h of obj.halos) h.visible = false;
+      for (const u of obj.unbRinge) u.visible = false;
+    }
+    obj.kernMat.needsUpdate = true;
+  }
+  lichtSelRingSetzen();
+  for (const r of Object.values(d.raeume)) lichtRaumSchildMalen(r);
+  anfordern();
+}
+
+function lichtSelRingSetzen() {
+  const n = (LICHT.wahlTyp === 'lampe' && LICHT.wahl) || (LICHT.hover && LICHT.hover.startsWith('L:') ? LICHT.hover.slice(2) : null);
+  const obj = n ? lichtObjByN[n] : null;
+  if (!obj || !obj.grp.visible) { lichtSelRing.visible = false; return; }
+  lichtSelRing.visible = true;
+  lichtSelRing.position.copy(obj.center);
+  lichtSelRing.position.y += lichtEtagen[obj.g].position.y;
+}
+
+function lichtRaumSchildMalen(r) {
+  const sp = lichtRaumSprites[r.key]; if (!sp) return;
+  const { c, tex } = sp.userData, g = c.getContext('2d'), W = c.width, H = c.height;
+  g.clearRect(0, 0, W, H);
+  const nurUnb = r.nUnb === r.nGes;
+  const hatAn = r.nAn > 0;
+  const sel = (LICHT.wahlTyp === 'raum' && LICHT.wahl === r.key) || LICHT.hover === 'R:' + r.key;
+
+  // Hintergrund-Pille
+  g.fillStyle = nurUnb ? 'rgba(13,19,29,0.74)' : 'rgba(13,19,29,0.92)';
+  g.strokeStyle = sel ? '#38bdf8' : hatAn ? '#f59e0b' : nurUnb ? 'rgba(100,116,139,0.45)' : 'rgba(148,163,184,0.52)';
+  g.lineWidth = sel ? 4 : hatAn ? 3.5 : 2.5;
+  if (nurUnb && !sel) g.setLineDash([10, 6]);
+  g.beginPath(); g.roundRect(4, 4, W - 8, H - 8, 18); g.fill(); g.stroke(); g.setLineDash([]);
+
+  // Zeile 1: Statuspunkt + Raumname + rechts Pill „an/gesamt“
+  g.beginPath(); g.arc(28, 35, 9, 0, Math.PI * 2);
+  if (hatAn) { g.fillStyle = '#fde047'; g.shadowColor = '#f59e0b'; g.shadowBlur = 10; g.fill(); g.shadowBlur = 0; }
+  else if (nurUnb) { g.strokeStyle = '#64748b'; g.lineWidth = 3; g.setLineDash([4, 3]); g.stroke(); g.setLineDash([]); }
+  else { g.fillStyle = '#64748b'; g.fill(); }
+
+  g.fillStyle = nurUnb ? '#94a3b8' : '#f8fafc'; g.font = 'bold 27px system-ui'; g.textAlign = 'left'; g.textBaseline = 'middle';
+  g.fillText(nm(r.name), 47, 36);
+
+  const cntTxt = nurUnb ? `–/${r.nGes}` : `${r.nAn}/${r.nGes}`;
+  g.font = 'bold 21px system-ui'; const bw = Math.max(54, g.measureText(cntTxt).width + 20);
+  g.fillStyle = hatAn ? 'rgba(250,204,21,0.22)' : 'rgba(100,116,139,0.22)';
+  g.strokeStyle = hatAn ? '#f59e0b' : '#64748b'; g.lineWidth = 2;
+  g.beginPath(); g.roundRect(W - bw - 14, 18, bw, 34, 11); g.fill(); g.stroke();
+  g.fillStyle = hatAn ? '#fde047' : '#cbd5e1'; g.textAlign = 'center'; g.fillText(cntTxt, W - bw / 2 - 14, 36);
+
+  // Zeile 2: links Leistung jetzt (W) · rechts Brenndauer / Energie heute
+  g.textAlign = 'left'; g.font = '600 22px system-ui';
+  const wTxt = nurUnb ? 'ohne Messung' : `${zahl(Math.round(r.wJetzt))} W`;
+  g.fillStyle = hatAn ? '#fde047' : '#94a3b8';
+  g.fillText(wTxt, 20, 77);
+
+  if (!nurUnb) {
+    const bdTxt = r.maxMin > 0 ? `${fmtDauerMin(r.maxMin)} · ${fmtWh(r.sumWh)}` : 'heute 0 min';
+    g.textAlign = 'right'; g.font = '500 21px system-ui';
+    g.fillStyle = r.sumWh > 0 ? '#fdba74' : '#64748b';
+    g.fillText(bdTxt, W - 18, 77);
+  }
+  tex.needsUpdate = true;
+}
+
+function lichtLegendeMalen() {
+  const leg = document.getElementById('legende');
+  if (!LICHT.an) { leg.innerHTML = 'Leistung je Modul<div class="bar"></div>0 · · · 425 W'; return; }
+  leg.innerHTML = 'Licht-Status<div class="lleg">'
+    + '<span class="ll"><i class="ldot an"></i>an (warm, Größe ~ W)</span>'
+    + '<span class="ll"><i class="ldot aus"></i>aus (messbar / Melder)</span>'
+    + '<span class="ll"><i class="ldot unb"></i>ohne Messung (blass)</span>'
+    + '</div>';
+}
+
+function lichtEtageAnwenden() {
+  const istAlle = LICHT.etage === 'alle';
+  lichtGuides.visible = LICHT.faecher;
+  for (const [et, grp] of Object.entries(lichtEtagen)) {
+    grp.visible = istAlle || et === LICHT.etage;
+    if (lichtEtageBadges[et]) lichtEtageBadges[et].visible = istAlle || et === LICHT.etage;
+  }
+  const schmal = window.innerWidth < 520;
+  for (const [rKey, r] of Object.entries(LICHT_RAEUME)) {
+    const sp = lichtRaumSprites[rKey], ri = LICHT.daten?.raeume?.[rKey];
+    const aktiv = istAlle || r.g === LICHT.etage;
+    let zeig = LICHT.schilder && aktiv;
+    if (zeig && LICHT.nurAn && ri && ri.nAn === 0) zeig = false;
+    // In Gesamtansicht ohne Fächer: rein ungemessene oder kompakte leere Nebenräume ausblenden, damit Schilder sich nicht stapeln
+    if (zeig && istAlle && !LICHT.faecher && ri) {
+      if (ri.nAn === 0 && ri.maxMin === 0) zeig = false;
+      else if (r.kompakt && ri.nAn === 0) zeig = false;
+    }
+    sp.visible = zeig;
+    const sc = (istAlle && !LICHT.faecher) ? (schmal ? 1.95 : 2.15) : (schmal ? 2.25 : 2.55);
+    sp.scale.set(sc, sc * 108 / 410, 1);
+  }
+  // Boden im KG-Modus durchsichtig machen, damit man klar in den Keller sieht
+  const kgSicht = istAlle || LICHT.etage === 'KG';
+  boden.material.transparent = LICHT.an;
+  boden.material.opacity = LICHT.an ? (LICHT.etage === 'KG' ? 0.14 : kgSicht ? 0.30 : 0.85) : 1;
+  boden.material.depthWrite = !LICHT.an; boden.material.needsUpdate = true;
+
+  LICHT.zielY = LICHT.etage === 'KG' ? -1.2 : LICHT.etage === 'EG' ? 1.3 : LICHT.etage === 'OG' ? (4.0 + (LICHT.faecher ? LICHT_FAEC.OG : 0))
+    : LICHT.etage === 'DG' ? (6.8 + (LICHT.faecher ? LICHT_FAEC.DG : 0)) : LICHT.etage === 'AUSSEN' ? 1.4 : (LICHT.faecher ? 4.8 : 3.8);
+
+  document.querySelectorAll('#lichtEtagen button').forEach((b) => b.classList.toggle('an', b.dataset.e === LICHT.etage));
+  document.getElementById('lichtFaecher').classList.toggle('an', LICHT.faecher);
+  document.getElementById('lichtNurAn').classList.toggle('an', LICHT.nurAn);
+  document.getElementById('lichtSchilder').classList.toggle('an', LICHT.schilder);
+  licht3dMalen();
+  lichtKopfMalen();
+  anfordern();
+}
+
+function lichtKopfMalen() {
+  const d = LICHT.daten; if (!d) return;
+  document.querySelector('#kopf b').innerHTML = ic('licht', '#fbbf24', 18) + `Licht-Röntgen · ${zahl(d.gesamtW)} W · ${d.nAn} an`;
+  const kosten = d.ctKwh != null ? ` (${zahl(d.heuteKwh * d.ctKwh / 100, 2)} €)` : '';
+  const teile = [`${zahl(d.gemW)} W gemessen`, `${zahl(d.smartW)} W smart`];
+  if (d.restAktiv && d.nichtSmartW > 0) teile.push(`${zahl(d.nichtSmartW)} W nicht smart`);
+  else if (d.melderW > 0) teile.push(`${zahl(d.melderW)} W Melder/Schalter`);
+  document.getElementById('kopf2').textContent = `heute ${zahl(d.heuteKwh, 2)} kWh${kosten} · ${teile.join(' · ')}`;
+
+  const snapTxt = quelle === 'snap' && SNAP.zeit ? ` · Schnappschuss ${SNAP.zeit.slice(8, 10)}.${SNAP.zeit.slice(5, 7)}. ${SNAP.zeit.slice(11, 16)}` : '';
+  let etTxt = '';
+  if (LICHT.etage !== 'alle') {
+    const el = d.lampen.filter((l) => l.g === LICHT.etage);
+    const eAn = el.filter((l) => l.an).length, eW = Math.round(el.reduce((a, l) => a + (l.an ? l.wLive : 0), 0));
+    etTxt = ` · ${LICHT.etage === 'AUSSEN' ? 'Außen' : LICHT.etage}: ${eAn} an, ${zahl(eW)} W`;
+  }
+  document.getElementById('kopf3').textContent = `${d.nAn} an · ${d.nAus} aus · ${d.nUnb} ohne Messung${etTxt}${snapTxt}`;
+}
+
+function lichtSichtbareLampen() {
+  const d = LICHT.daten; if (!d) return [];
+  return d.lampen.filter((l) => (LICHT.etage === 'alle' || l.g === LICHT.etage) && (!LICHT.nurAn || l.an)).map((l) => l.n);
+}
+
+function lichtLampeHtml(n, alsKarte = false) {
+  const d = LICHT.daten, l = d?.byN?.[n]; if (!l) return '';
+  const badge = l.an ? '<span class="badge b-an">AN</span>' : l.unb ? '<span class="badge b-unb">OHNE MESSUNG</span>' : '<span class="badge b-l-aus">AUS</span>';
+  const leistungTxt = l.an
+    ? `<b style="color:#fde047">${zahl(l.wLive, l.wLive > 0 && l.wLive < 10 ? 1 : 0)} W</b> <span class="g">(${l.a === 'm' ? 'gemessen' : l.a === 's' ? 'Lernwert' : 'Melder/Schalter'})</span>`
+    : l.unb
+      ? `<span class="g">unbekannt (~${zahl(l.wTyp, l.wTyp % 1 ? 1 : 0)} W geschätzt)</span>`
+      : `0 W <span class="g">(typisch ~${zahl(l.wTyp, l.wTyp % 1 ? 1 : 0)} W)</span>`;
+  const seitTxt = l.an
+    ? (l.seitDate ? `<b style="color:#fde047">seit ${fmtUhr(l.seitDate)}</b> <span class="g">(${fmtDauerMin(l.seitMin)})</span>` : 'an (Zeit unbekannt)') + (l.timerTxt ? `<br><span class="g">Timer: ${l.timerTxt}</span>` : '')
+    : l.unb ? '<span class="g">kein Sensor</span>' : '<span class="g">derzeit aus</span>';
+  const heuteTxt = l.unb ? '<span class="g">nicht erfasst</span>'
+    : l.minHeute > 0 ? `<b style="color:#fdba74">${fmtDauerMin(l.minHeute)} · ${fmtWh(l.whHeute)}</b>${d.ctKwh != null ? ` <span class="g">(${zahl(l.whHeute * d.ctKwh / 1000, 1)} ct)</span>` : ''}`
+    : '<span class="g">0 min · 0 Wh</span>';
+  const sichTxt = l.k
+    ? `<b>${l.k}</b>${l.kDesc ? ' · ' + l.kDesc : ''}${l.p ? ` <span class="g">(${l.p})</span>` : ''}`
+    : `<span class="g">nicht zugeordnet${l.p ? ' (' + l.p + ')' : ''}</span>`;
+  const etName = l.g === 'AUSSEN' ? 'Außen' : l.g;
+  if (!alsKarte) {
+    return `<div class="n">${nm(l.kurz)}${badge}</div>`
+      + `<div class="g">${etName} · ${nm(l.raumName)} · ${l.artTxt}</div>`
+      + `Leistung: ${leistungTxt}<br>`
+      + `Seit wann an: ${seitTxt}<br>`
+      + `Heute: ${heuteTxt}<br>`
+      + `Sicherung: ${sichTxt}`;
+  }
+  const liste = lichtSichtbareLampen(), pos = liste.indexOf(n);
+  return `<div class="hd"><span class="n">${nm(l.kurz)}${badge}</span>`
+    + `<button id="lichtPrev" title="Vorherige Lampe">${ic('links')}</button><button id="lichtNext" title="Nächste Lampe">${ic('rechts')}</button>`
+    + `<button id="lichtCardZu" title="Schließen">${ic('zu')}</button></div>`
+    + `<div style="color:var(--grau);font-size:11px;margin-bottom:4px">${etName} · ${nm(l.raumName)} · ${l.artTxt}${pos >= 0 ? ` · ${pos + 1}/${liste.length}` : ''}</div>`
+    + `<div class="row"><span class="k">Leistung</span><span class="v">${leistungTxt}</span></div>`
+    + `<div class="row"><span class="k">Seit wann an</span><span class="v">${seitTxt}</span></div>`
+    + `<div class="row"><span class="k">Heute (Brenndauer)</span><span class="v">${heuteTxt}</span></div>`
+    + `<div class="row"><span class="k">${ic('sicherung', '#94a3b8', 13)}Sicherung</span><span class="v">${sichTxt}</span></div>`
+    + (l.n !== l.kurz ? `<div class="row"><span class="k">Inventar-Name</span><span class="v" style="font-weight:400;color:var(--grau)">${nm(l.n)}</span></div>` : '');
+}
+
+function lichtRaumHtml(rKey, alsKarte = false) {
+  const d = LICHT.daten, r = d?.raeume?.[rKey]; if (!r) return '';
+  const nurUnb = r.nUnb === r.nGes;
+  const badge = r.nAn > 0 ? `<span class="badge b-an">${r.nAn}/${r.nGes} an</span>`
+    : nurUnb ? `<span class="badge b-unb">–/${r.nGes} ohne Messung</span>`
+    : `<span class="badge b-l-aus">0/${r.nGes} an</span>`;
+  const etName = r.g === 'AUSSEN' ? 'Außen' : r.g;
+  if (!alsKarte) {
+    return `<div class="n">${nm(r.name)}${badge}</div>`
+      + `<div class="g">${etName} · ${r.nGes} Lampen${r.nUnb ? ` (${r.nUnb} ohne Messung)` : ''}</div>`
+      + `Leistung jetzt: <b style="color:${r.wJetzt > 0 ? '#fde047' : '#94a3b8'}">${nurUnb ? 'ohne Messung' : zahl(Math.round(r.wJetzt)) + ' W'}</b><br>`
+      + `Heute: <b style="color:#fdba74">${nurUnb ? 'nicht erfasst' : (r.maxMin > 0 ? fmtDauerMin(r.maxMin) + ' · ' + fmtWh(r.sumWh) : '0 min')}</b>`
+      + `<div class="g" style="margin-top:3px">Antippen für Lampenliste</div>`;
+  }
+  const sortL = [...r.lampen].sort((a, b) => (b.an - a.an) || (a.unb - b.unb) || (b.wLive - a.wLive) || (b.whHeute - a.whHeute));
+  const rows = sortL.map((l) => {
+    const dot = l.an ? 'background:#fde047;box-shadow:0 0 6px #f59e0b' : l.unb ? 'border:1.5px dashed #64748b;box-sizing:border-box' : 'background:#64748b';
+    const val = l.an ? `<b style="color:#fde047">${zahl(l.wLive, l.wLive > 0 && l.wLive < 10 ? 1 : 0)} W</b>` : l.unb ? `~${zahl(l.wTyp)} W?` : 'aus';
+    const sub = l.minHeute > 0 ? ` · ${fmtDauerMin(l.minHeute)}` : '';
+    return `<div class="ritem" data-ln="${l.n.replace(/"/g, '&quot;')}"><i class="rd" style="${dot}"></i><span class="rn">${nm(l.kurz)}</span><span class="rv">${val}${sub}${l.k ? ' · ' + l.k : ''}</span></div>`;
+  }).join('');
+  return `<div class="hd"><span class="n">${nm(r.name)}${badge}</span><button id="lichtCardZu" title="Schließen">${ic('zu')}</button></div>`
+    + `<div style="color:var(--grau);font-size:11px;margin-bottom:4px">${etName} · jetzt ${nurUnb ? 'ohne Messung' : zahl(Math.round(r.wJetzt)) + ' W'} · heute ${nurUnb ? 'nicht erfasst' : (r.maxMin > 0 ? fmtDauerMin(r.maxMin) + ' · ' + fmtWh(r.sumWh) : '0 min')}</div>`
+    + `<div class="rlist">${rows}</div>`;
+}
+
+function lichtKarteZeigen(typ, key) {
+  LICHT.wahlTyp = typ; LICHT.wahl = key;
+  const card = document.getElementById('lichtCard');
+  if (!typ || !key) { card.hidden = true; document.body.classList.remove('licht-card'); licht3dMalen(); return; }
+  if (typ === 'lampe') {
+    if (!LICHT.daten?.byN?.[key]) { card.hidden = true; document.body.classList.remove('licht-card'); return; }
+    card.innerHTML = lichtLampeHtml(key, true); card.hidden = false; document.body.classList.add('licht-card');
+    const liste = lichtSichtbareLampen(), idx = liste.indexOf(key);
+    document.getElementById('lichtCardZu').onclick = () => lichtKarteZeigen(null, null);
+    document.getElementById('lichtPrev').onclick = () => { if (liste.length) lichtKarteZeigen('lampe', liste[(idx - 1 + liste.length) % liste.length]); };
+    document.getElementById('lichtNext').onclick = () => { if (liste.length) lichtKarteZeigen('lampe', liste[(idx + 1) % liste.length]); };
+  } else if (typ === 'raum') {
+    if (!LICHT.daten?.raeume?.[key]) { card.hidden = true; document.body.classList.remove('licht-card'); return; }
+    card.innerHTML = lichtRaumHtml(key, true); card.hidden = false; document.body.classList.add('licht-card');
+    document.getElementById('lichtCardZu').onclick = () => lichtKarteZeigen(null, null);
+    card.querySelectorAll('.ritem').forEach((el) => { el.onclick = () => lichtKarteZeigen('lampe', el.dataset.ln); });
+  }
+  licht3dMalen();
+}
+
+function lichtTreffer(rc) {
+  const ziele = lichtHits.filter((h) => {
+    const obj = lichtObjByN[h.userData.lichtN];
+    return obj && obj.grp.visible && lichtEtagen[obj.g].visible;
+  });
+  const t = rc.intersectObjects(ziele, false)[0];
+  if (t) return 'L:' + t.object.userData.lichtN;
+  if (LICHT.schilder) {
+    const sps = Object.values(lichtRaumSprites).filter((s) => s.visible && lichtEtagen[s.userData.g].visible);
+    const ts = rc.intersectObjects(sps, false)[0];
+    if (ts) return 'R:' + ts.object.userData.lichtRaum;
+  }
+  return null;
+}
+function lichtHover(key, ev) {
+  if (LICHT.hover !== key) { LICHT.hover = key; licht3dMalen(); }
+  if (!key || !ev) { tip.style.display = 'none'; return; }
+  tip.innerHTML = key.startsWith('L:') ? lichtLampeHtml(key.slice(2), false) : lichtRaumHtml(key.slice(2), false);
+  tip.style.display = 'block';
+  const r = cv.getBoundingClientRect();
+  let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 12;
+  if (x + tip.offsetWidth > r.width - 6) x = ev.clientX - r.left - tip.offsetWidth - 14;
+  if (y + tip.offsetHeight > r.height - 6) y = r.height - tip.offsetHeight - 6;
+  tip.style.left = Math.max(x, 4) + 'px'; tip.style.top = Math.max(y, 4) + 'px';
+}
+function lichtKlick(key) {
+  tip.style.display = 'none';
+  if (!key) { lichtKarteZeigen(null, null); return; }
+  const typ = key.startsWith('L:') ? 'lampe' : 'raum', id = key.slice(2);
+  if (LICHT.wahlTyp === typ && LICHT.wahl === id) lichtKarteZeigen(null, null);
+  else lichtKarteZeigen(typ, id);
+}
+
+function lichtAktualisieren() {
+  LICHT.daten = lichtDatenRechnen();
+  lichtLegendeMalen();
+  lichtEtageAnwenden();
+  if (LICHT.wahlTyp && LICHT.wahl) lichtKarteZeigen(LICHT.wahlTyp, LICHT.wahl);
+  anfordern();
+}
+
+function lichtStart(opts = {}) {
+  if (quelle === 'web') return;   // strikt nur im HA-Dashboard (nie Website)
+  if (SIM.an) simEnde();
+  if (FBH.an) fbhEnde();
+  LICHT.blick = { pos: cam.position.clone(), ziel: controls.target.clone() };
+  LICHT.an = true;
+  if (opts.etage) LICHT.etage = opts.etage;
+  if (opts.faecher != null) LICHT.faecher = !!opts.faecher;
+  if (opts.nurAn != null) LICHT.nurAn = !!opts.nurAn;
+  if (opts.schilder != null) LICHT.schilder = !!opts.schilder;
+  document.body.classList.add('licht');
+  document.getElementById('zlicht').classList.add('an');
+  document.getElementById('lichtBar').hidden = false;
+  tip.style.display = 'none';
+  huelleRoentgen(true); lichtRoot.visible = true;
+  lichterTueren(haZustaende(), new URLSearchParams(location.search));   // Außen-Lichter aus
+  lichtAktualisieren();
+  if (opts.lampe) lichtKarteZeigen('lampe', opts.lampe);
+  else if (opts.raum) lichtKarteZeigen('raum', opts.raum);
+  if (cv.clientWidth < 520) { cam.position.sub(controls.target).multiplyScalar(1.25).add(controls.target); controls.update(); }   // iPhone: ganzer Grundriss inkl. WiGa im Bild
+}
+function lichtEnde() {
+  LICHT.an = false; LICHT.wahl = null; LICHT.wahlTyp = null; LICHT.hover = null; LICHT.zielY = null;
+  document.body.classList.remove('licht', 'licht-card');
+  document.getElementById('zlicht').classList.remove('an');
+  document.getElementById('lichtBar').hidden = true;
+  document.getElementById('lichtCard').hidden = true;
+  tip.style.display = 'none';
+  lichtSelRing.visible = false;
+  lichtRoot.visible = false;
+  boden.material.transparent = false; boden.material.opacity = 1; boden.material.depthWrite = true; boden.material.needsUpdate = true;
+  huelleRoentgen(false); lichtLegendeMalen();
+  if (LICHT.blick) { cam.position.copy(LICHT.blick.pos); controls.target.copy(LICHT.blick.ziel); controls.update(); LICHT.blick = null; }
+  aktualisieren();
+}
+
+document.getElementById('zlicht').onclick = () => LICHT.an ? lichtEnde() : lichtStart();
+document.getElementById('lichtZu').onclick = lichtEnde;
+document.querySelectorAll('#lichtEtagen button').forEach((b) => {
+  b.onclick = () => {
+    const vorher = LICHT.etage;
+    LICHT.etage = b.dataset.e;
+    if (LICHT.wahlTyp === 'lampe' && LICHT.etage !== 'alle' && LICHT.daten?.byN?.[LICHT.wahl]?.g !== LICHT.etage) lichtKarteZeigen(null, null);
+    if (LICHT.wahlTyp === 'raum' && LICHT.etage !== 'alle' && LICHT_RAEUME[LICHT.wahl]?.g !== LICHT.etage) lichtKarteZeigen(null, null);
+    if (LICHT.etage === 'AUSSEN' && vorher !== 'AUSSEN') {
+      const d = cam.position.distanceTo(controls.target);
+      if (d < 34) { cam.position.sub(controls.target).setLength(34).add(controls.target); controls.update(); }
+    }
+    lichtEtageAnwenden();
+  };
+});
+document.getElementById('lichtFaecher').onclick = () => {
+  LICHT.faecher = !LICHT.faecher;
+  if (LICHT.faecher && cam.position.distanceTo(controls.target) < 28) {
+    cam.position.sub(controls.target).setLength(28).add(controls.target); controls.update();
+  }
+  lichtEtageAnwenden();
+};
+document.getElementById('lichtNurAn').onclick = () => { LICHT.nurAn = !LICHT.nurAn; lichtEtageAnwenden(); };
+document.getElementById('lichtSchilder').onclick = () => { LICHT.schilder = !LICHT.schilder; lichtEtageAnwenden(); };
+
 // ---------- Größe + Schleife ----------
 function groesse() { const w = cv.clientWidth, h = cv.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h;
-  cam.fov = w / h < 1.1 ? 50 : 38; cam.updateProjectionMatrix(); if (FBH.an) fbhEtageAnwenden(); try { anfordern(); } catch (e) {} }
+  cam.fov = w / h < 1.1 ? 50 : 38; cam.updateProjectionMatrix(); if (FBH.an) fbhEtageAnwenden(); if (LICHT.an) lichtEtageAnwenden(); try { anfordern(); } catch (e) {} }
 new ResizeObserver(groesse).observe(cv); groesse(); reset();
 // Schilder ausblenden, wenn das Haus zwischen Kamera und Schild liegt (Sichtstrahl gegen Hausflächen, ohne Module/Glas)
 const verdecker = () => inner.children.filter((o) => o.isMesh && !module.includes(o) && o.material !== matGlas && o.material !== matGlasDach && !o.material.transparent);
 const sr = new THREE.Raycaster(), wp = new THREE.Vector3();
 function sichtbarkeit() {
-  if (FBH.an) { for (const s of [...Object.values(schilder).map((o) => o.s), ...ETIKETTEN]) s.visible = false; return; }
+  if (FBH.an || LICHT.an) { for (const s of [...Object.values(schilder).map((o) => o.s), ...ETIKETTEN]) s.visible = false; return; }
   const vd = verdecker();
   for (const s of [...Object.values(schilder).map((o) => o.s), ...ETIKETTEN]) { s.getWorldPosition(wp); const d = wp.distanceTo(cam.position);
     sr.set(cam.position, wp.clone().sub(cam.position).normalize()); sr.far = d - 0.4; s.visible = sr.intersectObjects(vd, false).length === 0; } }
@@ -1970,22 +2840,38 @@ function schleife() { const bew = controls.update(); let fl = false;
       if (Math.abs(dy) > 0.01) { controls.target.y += dy * 0.14; controls.update(); fl = bedarf = true; } else { controls.target.y = FBH.zielY; FBH.zielY = null; }
     }
   }
+  if (LICHT.an) {
+    let lBew = false;
+    for (const g of ['KG', 'EG', 'OG', 'DG']) {
+      const soll = LICHT.faecher ? LICHT_FAEC[g] : 0, e = soll - lichtEtagen[g].position.y;
+      if (Math.abs(e) > 0.004) { lichtEtagen[g].position.y += e * 0.16; fl = bedarf = lBew = true; } else if (Math.abs(e) > 0) { lichtEtagen[g].position.y = soll; lBew = true; }
+    }
+    if (lBew) lichtSelRingSetzen();
+    if (LICHT.zielY != null) {
+      const dy = LICHT.zielY - controls.target.y;
+      if (Math.abs(dy) > 0.01) { controls.target.y += dy * 0.14; controls.update(); fl = bedarf = true; } else { controls.target.y = LICHT.zielY; LICHT.zielY = null; }
+    }
+  }
   if (bew || bedarf) { if (!bew || fr++ % 6 === 0) sichtbarkeit(); renderer.render(scene, cam); bedarf = false; }
   if (bew || zieht || fl) requestAnimationFrame(schleife); else laeuft = false; }
 controls.addEventListener('change', anfordern);
-controls.addEventListener('start', () => { zieht = true; FBH.zielY = null; anfordern(); });
+controls.addEventListener('start', () => { zieht = true; FBH.zielY = null; LICHT.zielY = null; anfordern(); });
 controls.addEventListener('end', () => { zieht = false; anfordern(); });
 anfordern();
 aktualisieren().then(() => {
   const Q = new URLSearchParams(location.search);
   if (Q.get('fbh') === '1' && quelle !== 'web') {
     const eParam = Q.get('etage');
-    const etage = ['alle', 'DG', 'OG', 'EG'].includes(eParam) ? eParam : 'alle';
+    const etage = ['alle', 'DG', 'OG', 'EG', 'KG'].includes(eParam) ? eParam : 'alle';
     fbhStart({ etage, faecher: Q.get('faecher') === '1', modus: Q.get('modus') === 'rl' ? 'rl' : 'w', schilder: Q.get('schilder') !== '0', kreis: Q.get('kreis') || null });
+  } else if ((Q.get('lr') === '1' || Q.get('licht_roentgen') === '1') && quelle !== 'web') {
+    const eParam = Q.get('etage');
+    const etage = ['alle', 'DG', 'OG', 'EG', 'KG', 'AUSSEN'].includes(eParam) ? eParam : 'alle';
+    lichtStart({ etage, faecher: Q.get('faecher') === '1', nurAn: Q.get('nuran') === '1', schilder: Q.get('schilder') !== '0', lampe: Q.get('lampe') || null, raum: Q.get('raum') || null });
   }
 });
 setInterval(aktualisieren, 5000);
-window.__pv3d = { SIM, SIMW, simStart, simTagRechnen, FBH, fbhStart, fbhEnde, fbhKarteZeigen, fbhEtageAnwenden, FBH_KREISE, DREH, windPfeil, inner, haus, P, schilder, cam, THREE, controls, FLUEGEL };   // für Tests
+window.__pv3d = { SIM, SIMW, simStart, simTagRechnen, FBH, fbhStart, fbhEnde, fbhKarteZeigen, fbhEtageAnwenden, FBH_KREISE, LICHT, lichtStart, lichtEnde, lichtKarteZeigen, lichtEtageAnwenden, LICHT_DEF, LICHT_RAEUME, DREH, windPfeil, inner, haus, P, schilder, cam, THREE, controls, FLUEGEL };   // für Tests
 </script>
 </body>
 </html>
