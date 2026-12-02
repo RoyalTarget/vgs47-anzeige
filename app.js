@@ -1965,7 +1965,9 @@ function zeigeSchall(s, v) {
 function zeigeWerHilft(v) {
   const box = $("wh_box"); if (!box) return;
   const wh = (v && v.wh) || {}, L = [...(wh.t || [])]; if (wh.h && wh.h.d) L.unshift(wh.h);
-  const n = L.filter((x) => x && x.d).sort((a, b) => a.d < b.d ? -1 : 1).slice(-31);
+  // 02.12.2026 Einheitliche Zeitwahl: 7 Tage · 14 Tage · alles (Standard alles, je Gerät gemerkt) – gleich wie vgs_werhilft.js
+  let wa = 0; try { const w = localStorage.getItem("vgsWerHilft"); wa = w == null ? 0 : +w; } catch (e) { /* ohne Speicher */ }
+  const n = L.filter((x) => x && x.d).sort((a, b) => a.d < b.d ? -1 : 1).slice(-31).slice(-(wa || 31));
   if (!n.length) { box.innerHTML = '<p style="color:var(--leise)">Noch keine Daten.</p>'; return; }
   const W = Math.round(Math.max(300, Math.min(1400, box.clientWidth || 600))), H = 230, Lr = 34, R = 34, T = 20, B = 24, bw = (W - Lr - R) / n.length;
   const mx = Math.max(120, ...n.map((x) => (x.gr || 0) + (x.da || 0) + (x.dh || 0) + (x.hs || 0)));
@@ -2007,10 +2009,13 @@ function zeigeWerHilft(v) {
   sv += `<polyline points="${p.join(" ")}" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 3" style="pointer-events:none"/>`;
   sv += n.map((x, i) => x.ta == null ? "" : `<circle cx="${(Lr + i * bw + bw / 2).toFixed(1)}" cy="${Yt(x.ta).toFixed(1)}" r="2.6" fill="${x.ta < 0 ? "#60a5fa" : "#cbd5e1"}" style="pointer-events:none"/>`).join("");
   const sum = (k) => n.reduce((a, x) => a + (x[k] || 0), 0);
-  const html = `<div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;display:block;font:11px sans-serif;fill:var(--leise)">${sv}</svg></div>`
+  const wt = (d) => ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][new Date(d + "T12:00").getDay()], d0 = n[0].d, d1 = n[n.length - 1].d;
+  const zw = `<div class="zw">${[[7, "7 Tage"], [14, "14 Tage"], [0, "alles"]].map(([k, t]) => `<button data-w="${k}" aria-pressed="${k === wa}">${t}</button>`).join("")}<span class="zt">${wt(d0)} ${tg(d0)} – ${d1 === heuteD ? "heute" : wt(d1) + " " + tg(d1)}</span></div>`;
+  const html = zw + `<div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;display:block;font:11px sans-serif;fill:var(--leise)">${sv}</svg></div>`
     + `<p style="color:var(--leise);font-size:12.5px;margin-top:2px"><span style="color:#ef4444">■</span> Heizstab · <span style="color:#3b82f6">■</span> WP am Anschlag allein · <svg width="10" height="10" style="vertical-align:-1px"><rect width="10" height="10" fill="url(#whr)"/></svg> WP am Anschlag + Daikin · <span style="color:#eab308">■</span> Daikin, WP unter Limit (hell = von Hand) · <span style="color:#cbd5e1">┅</span> außen Tiefstwert (rechte Achse, °C) · Säule = Stunden am Limit oder mit Hilfe, jede Minute einmal</p>`
     + `<p style="color:var(--leise);font-size:12.5px">${n.length} Tage: WP am Anschlag allein ${hm(sum("gr"))} · WP am Anschlag + Daikin ${hm(sum("ub"))} · Daikin, WP unter Limit ${hm(sum("da") + sum("dh") - sum("ub"))} · Heizstab ${hm(sum("hs"))}. Läuft die WP an ihrer Leistungsgrenze, springt die Daikin im Wintergarten ein. Der WP-Heizstab ist erst unter −2 °C außen freigegeben.</p>`;
-  if (box.__h !== html) { box.__h = html; box.innerHTML = html; }
+  if (box.__h !== html) { box.__h = html; box.innerHTML = html;
+    box.querySelectorAll(".zw button").forEach((bt) => bt.addEventListener("click", () => { try { localStorage.setItem("vgsWerHilft", bt.dataset.w); } catch (e) { /* ohne Speicher */ } zeigeWerHilft(v); })); }
   box.dataset.pruef = pf.length ? pf.join("; ") : "ok"; if (pf.length) console.warn("werhilft Prüfung:", pf);
 }
 
