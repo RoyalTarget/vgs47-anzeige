@@ -20,6 +20,31 @@
          padding: 8px 10px; line-height: 1.5; box-shadow: 0 4px 14px rgba(0,0,0,.5); max-width: 240px; z-index: 5; }
   #tip .n { font-weight: 700; font-size: 14px; } #tip .g { color: var(--grau); }
   @media (max-width: 520px) { #hinweis { max-width: 55%; } }
+  /* Sonnen-Regler (Entwurf 02.12.2026) */
+  #sim { position: absolute; left: 8px; right: 8px; bottom: 44px; max-width: 560px; background: rgba(24,24,27,.9); border: 1px solid #52525b; border-radius: 10px;
+         padding: 8px 10px 6px; box-shadow: 0 4px 14px rgba(0,0,0,.5); z-index: 4; font-size: 12px; }
+  #sim[hidden] { display: none; }
+  #sim .z { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  #sim button { background: #27272a; color: var(--fg); border: 1px solid #52525b; border-radius: 6px; height: 26px; padding: 0 8px; font-size: 12px; cursor: pointer; }
+  #sim button.an { background: #facc15; color: #000; border-color: #facc15; }
+  #sim #simTag { font-weight: 700; min-width: 74px; }
+  #sim #simZu { margin-left: auto; }
+  #sim input[type=range] { flex: 1 1 auto; min-width: 120px; -webkit-appearance: none; appearance: none; height: 8px; margin: 9px 2px; border-radius: 4px;
+    background: var(--bahn, #3f3f46); outline: none; }
+  #sim input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #facc15; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.6); }
+  #sim input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #facc15; border: 2px solid #fff; }
+  #sim #simZeit { font: 700 15px system-ui; min-width: 44px; text-align: right; }
+  #simKurve { display: block; width: 100%; height: 70px; margin: 6px 0 2px; touch-action: none; cursor: ew-resize; }
+  #simInfo { color: var(--grau); line-height: 1.4; margin-top: 2px; }
+  body.sim #hinweis { display: none; }
+  #knoepfe button.an { background: #facc15; color: #000; border-color: #facc15; }
+  @media (max-width: 520px) {
+    #sim { bottom: 40px; padding: 6px 8px 4px; font-size: 11px; }
+    #sim .z { gap: 4px; } #sim button { height: 24px; padding: 0 6px; font-size: 11px; }
+    #sim #simTag { min-width: 0; } #sim #simZu { margin-left: 0; }
+    #simKurve { height: 46px; margin: 4px 0 0; } #sim .erkl { display: none; }
+    body.sim #legende { display: none; }
+  }
   #legende { position: absolute; right: 10px; top: 8px; font-size: 11px; color: var(--grau); text-align: right; pointer-events: none; text-shadow: 0 1px 2px #000; }
   #legende .bar { width: 120px; height: 8px; border-radius: 4px; margin: 3px 0 2px auto; background: linear-gradient(90deg, #1e293b, #b45309, #facc15, #fef9c3); }
 </style>
@@ -29,7 +54,15 @@
 <div id="kopf"><b>☀️ PV jetzt –</b><br><span class="g" id="kopf2"></span><br><span id="kopf3"></span></div>
 <div id="legende">Leistung je Modul<div class="bar"></div>0 · · · 425 W</div>
 <div id="hinweis">Ziehen = drehen · Modul antippen/zeigen = Werte</div>
-<div id="knoepfe"><button id="zin" title="näher">+</button><button id="zout" title="weiter">−</button><button id="zmerk" title="Diese Ansicht als Startansicht merken">📌</button><button id="zreset" title="Zur Startansicht (Doppelklick: Standard)">⟲</button></div>
+<div id="sim" hidden>
+  <div class="z z1"><button id="simZurueck" title="1 Woche zurück">‹</button><span id="simTag"></span><button id="simVor" title="1 Woche vor">›</button>
+    <button data-d="3-21">21.3.</button><button data-d="6-21">21.6.</button><button data-d="heute">heute</button><button data-d="12-21">21.12.</button>
+    <button id="simZu" title="zurück zu jetzt">✕</button></div>
+  <canvas id="simKurve"></canvas>
+  <div class="z"><button id="simKlein" title="Leiste ausblenden (☀ holt sie zurück)">▾</button><button id="simPlay" title="Tag abspielen">▶</button><input type="range" id="simMin" min="0" max="1435" step="5"><span id="simZeit"></span></div>
+  <div id="simInfo"></div>
+</div>
+<div id="knoepfe"><button id="zsonne" title="Sonnenstand einstellen (Datum + Uhrzeit)">☀</button><button id="zin" title="näher">+</button><button id="zout" title="weiter">−</button><button id="zmerk" title="Diese Ansicht als Startansicht merken">📌</button><button id="zreset" title="Zur Startansicht (Doppelklick: Standard)">⟲</button></div>
 <div id="tip"></div>
 <script type="module">
 import * as THREE from './lib/three.module.min.js';
@@ -75,7 +108,8 @@ const reset = (standard = false) => { const g = standard ? null : gemerkt();
 
 const himmelLicht = new THREE.HemisphereLight(0xdbe7ff, 0x303030, 0.55); scene.add(himmelLicht);
 const sonne = new THREE.DirectionalLight(0xfff4dd, 1.6); sonne.castShadow = true;
-sonne.shadow.mapSize.set(2048, 2048); Object.assign(sonne.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 80 });
+sonne.shadow.mapSize.set(2048, 2048); Object.assign(sonne.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 95 });   // ±22 (02.12.2026): Nachbarhaus-Schatten nicht abschneiden
+sonne.shadow.bias = -0.0004; sonne.shadow.normalBias = 0.02;
 scene.add(sonne); scene.add(sonne.target);
 
 // Boden + Nordpfeil
@@ -205,7 +239,7 @@ kiste(B, B + 3.12, GAR[0], GAR[1], GH, GH + 0.08, new THREE.MeshStandardMaterial
 // Stahlkamin an der Gartenecke des Giebels (neben der Garage)
 // 23.11.2026 (Bauplan SW-Ansicht + Foto von der Straße): steht direkt hinter dem Garagenende zum Garten (≈ 1,15 m vor der Gartenwand), Oberkante ≈ +8,7 (vorher 0,15 / +11,2)
 { const k = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 8.7, 20), new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.7, roughness: 0.3 }));
-  k.position.copy(P(B + 0.25, 1.15, 4.35)); k.castShadow = true; inner.add(k); }   // Kamin an der Gartenecke des Giebels (Nutzer)
+  k.position.copy(P(B + 0.25, 1.15, 4.35)); k.castShadow = true; k.userData.schattenName = 'Kamin'; inner.add(k); }   // Kamin an der Gartenecke des Giebels (Nutzer)
 // Windfang Straßenseite (Dach 7°, +2,85) und Wintergarten Gartenseite (Glas)
 const WF = [1.2, 3.9], WFT = 1.9;
 const HT = { x0: 2.05, x1: 3.05, z1: 2.15, y: T + WFT }, HN = 1.4, WFH = 2.62, GB = [2.22, 2.54];   // Haustür vorn, Nischentiefe, Windfang-Höhe, Glasband unten/oben
@@ -319,7 +353,7 @@ function windSetzen(aus, kmh) {
   windPfeil.visible = true;
 }
 // Nachbarhaus SW (Nutzer 23.11.): Fassade 6,50 m vor unserem Giebel, gleich hoch und breit (Lage parallel angenommen), halbdurchsichtig
-{ const matN = new THREE.MeshStandardMaterial({ color: 0x9ca3af, roughness: 0.9, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide });
+{ const matN = new THREE.MeshStandardMaterial({ color: 0x9ca3af, roughness: 0.9, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide }); matN.userData.verdeckt = true;
   const X0 = B + 6.5, X1 = X0 + B;
   kiste(X0, X1, 0, T, 0, TR, matN);
   for (const x of [X0, X1]) poly([[x, 0, TR], [x, T, TR], [x, T / 2, FI]], matN);
@@ -460,7 +494,7 @@ function modul(key, mitte, u, v, bu, bv, aussen = [0, 0, 1], geplant = false) { 
   if (N.dot(P(...aussen)) < 0) { U.negate(); N = new THREE.Vector3().crossVectors(U, V).normalize(); }
   const m = new THREE.Mesh(new THREE.BoxGeometry(bu, bv, MD), [matBlech, matBlech, matBlech, matBlech, mat, matBlech]);
   m.setRotationFromMatrix(new THREE.Matrix4().makeBasis(U, V, N)); m.position.copy(P(...mitte)).addScaledVector(N, 0.06);
-  m.castShadow = !geplant; m.userData.key = key; m.userData.geplant = geplant;
+  m.castShadow = !geplant; m.receiveShadow = !geplant; m.userData.key = key; m.userData.geplant = geplant;
   if (geplant) { mat.transparent = true; mat.opacity = 0.4; mat.color.set(0x94a3b8); m.material = [mat, mat, mat, mat, mat, mat]; }
   inner.add(m); module.push(m); return m;
 }
@@ -514,11 +548,13 @@ function schildMalen(key, txt, farbe) {
   const { c, t } = schilder[key], g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
   g.fillStyle = 'rgba(17,20,24,0.85)'; g.strokeStyle = farbe; g.lineWidth = 3;
   g.beginPath(); g.roundRect(4, 4, c.width - 8, c.height - 8, 16); g.fill(); g.stroke();
-  g.fillStyle = '#f3f4f6'; g.font = 'bold 34px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, c.width / 2, c.height / 2 + 1); t.needsUpdate = true;
+  g.fillStyle = '#f3f4f6'; g.font = `bold ${txt.length > 13 ? 24 : txt.length > 9 ? 29 : 34}px system-ui`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, c.width / 2, c.height / 2 + 1); t.needsUpdate = true;
 }
 
 // ---------- Sonnenstand (NOAA-Näherung, München) → Licht ----------
 const EL_TEST = parseFloat(new URLSearchParams(location.search).get('el'));
+const SIM = { an: false, tag: null, min: 720, spielt: null };   // Sonnen-Regler: tag = Date (0:00 lokal), min = Minuten ab 0:00
+const simDatum = (min = SIM.min) => { const d = new Date(SIM.tag); d.setHours(0, min, 0, 0); return d; };
 function sonnenstand(d = new Date(), lat = 48.115, lon = 11.525) {
   const rad = Math.PI / 180, jd = d.getTime() / 864e5 + 2440587.5, n = jd - 2451545.0;
   const L = (280.46 + 0.9856474 * n) % 360, g = (357.528 + 0.9856003 * n) % 360;
@@ -527,10 +563,10 @@ function sonnenstand(d = new Date(), lat = 48.115, lon = 11.525) {
   const gmst = (18.697374558 + 24.06570982441908 * n) % 24, lst = (gmst * 15 + lon) * rad, ha = lst - ra;
   const el = Math.asin(Math.sin(lat * rad) * Math.sin(dec) + Math.cos(lat * rad) * Math.cos(dec) * Math.cos(ha));
   const az = Math.atan2(-Math.sin(ha), Math.tan(dec) * Math.cos(lat * rad) - Math.sin(lat * rad) * Math.cos(ha));
-  return { el: isNaN(EL_TEST) ? el / rad : EL_TEST, az: ((az / rad) + 360) % 360 };
+  return { el: isNaN(EL_TEST) || SIM.an ? el / rad : EL_TEST, az: ((az / rad) + 360) % 360 };
 }
 function sonneSetzen() {
-  const s = sonnenstand(), el = Math.max(s.el, -5) * Math.PI / 180, az = s.az * Math.PI / 180, r = 40;
+  const s = sonnenstand(SIM.an ? simDatum() : new Date()), el = Math.max(s.el, -5) * Math.PI / 180, az = s.az * Math.PI / 180, r = 40;
   sonne.position.set(r * Math.cos(el) * Math.sin(az), r * Math.sin(Math.max(el, 0.03)), -r * Math.cos(el) * Math.cos(az));
   sonne.intensity = (s.el > 0 ? 0.6 + 1.2 * Math.min(s.el / 30, 1) : 0.15) * HELL.licht;
   tagesfarben(s.el);
@@ -616,6 +652,7 @@ async function aktualisieren() {
   if (lt.tueren.length) fText += `${fText ? ' · ' : ''}🚪 offen: ${lt.tueren.join(', ')}`;
   if (windPfeil.visible) { const g = ((Math.round(wAus / 10) * 10 % 360) + 360) % 360 || 360, kt = Math.round(wKmh / 1.852);
     fText += `${fText ? ' · ' : ''}💨 Wind ${kt < 1 ? 'still' : String(g).padStart(3, '0') + '° / ' + kt + ' kt'} (${zahl(wKmh)} km/h aus ${himmel(((wAus % 360) + 360) % 360)})`; }
+  if (SIM.an) { simAnwenden(); return; }
   document.getElementById('kopf3').textContent = fText;   // Fenster eigene Zeile (06.10.2026: kollidierte am iPhone mit der Legende)
   anfordern();   // neue Farben/Schilder/Sonnenstand zeichnen
 }
@@ -637,6 +674,7 @@ function zeigeTip(key, ev) {
     + `jetzt <b>${zahl(s.p)} W</b> <span class="g">(≈ ${zahl(anteil)} W je Modul, ${zahl(anteil / PMOD * 100)} %)</span><br>`
     + `heute <b>${zahl(s.h, 2)} kWh</b>${s.mx != null ? `<br>Spitze heute ${zahl(s.mx)} W` : ''}`;
   }
+  if (SIM.an && !key.startsWith('geplant:')) tip.innerHTML = simTip(key);
   tip.style.display = 'block'; const r = cv.getBoundingClientRect();
   let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 12; if (x + tip.offsetWidth > r.width - 6) x = ev.clientX - r.left - tip.offsetWidth - 14;
   if (y + tip.offsetHeight > r.height - 6) y = r.height - tip.offsetHeight - 6; tip.style.left = Math.max(x, 4) + 'px'; tip.style.top = Math.max(y, 4) + 'px';
@@ -652,6 +690,210 @@ document.getElementById('zreset').onclick = () => reset();
 document.getElementById('zreset').ondblclick = () => { try { localStorage.removeItem('pv3d_blick'); } catch (e) {} reset(true); };
 document.getElementById('zmerk').onclick = () => { try { localStorage.setItem('pv3d_blick', JSON.stringify({ pos: cam.position.toArray(), ziel: controls.target.toArray() })); } catch (e) {}
   const b = document.getElementById('zmerk'); b.textContent = '✓'; setTimeout(() => { b.textContent = '📌'; }, 1200); };
+
+// ---------- Sonnen-Regler (Entwurf 02.12.2026, Nutzer: „kannst ja mal bauen“) ----------
+// ☀ öffnet Datum + Uhrzeit. Die Sonne steht dann dort, Schatten fallen echt (Kamin, Gauben, Dachüberstand, Nachbarhaus SW).
+// Module zeigen statt der Messung die gerechnete Leistung bei klarem Himmel:
+//   Direkt (Meinel-Näherung, Luftmasse nach Kasten-Young) × cos(Einfallswinkel) × besonnter Anteil (5 Sichtstrahlen je Modul zur Sonne)
+//   + diffus 10 % der Direktstrahlung × Himmelsanteil der Modulneigung. Bäume sind nicht im Modell (verschatten die PV kaum, Nutzer).
+// Tageskurve: Summe aller Flächen, gefüllt = mit Schatten, Linie oben = ohne Schatten → die Lücke ist der Schattenverlust.
+const simRay = new THREE.Raycaster(), simV = new THREE.Vector3();
+let simHindernisse = null;
+function hindernisse() {   // alles Feste, was Schatten wirft (ohne Module, Glas, Schilder, Fahnen); Nachbarhaus trotz Transparenz
+  const l = []; inner.updateMatrixWorld(true);
+  inner.traverse((o) => { if (!o.isMesh || module.includes(o)) return;
+    for (let p = o; p; p = p.parent) if (!p.visible) return;
+    const ms = Array.isArray(o.material) ? o.material : [o.material];
+    if (ms.every((m) => !m.visible || (m.transparent && !m.userData.verdeckt))) return;
+    l.push(o); });
+  return l;
+}
+const echteModule = () => module.filter((m) => !m.userData.geplant);
+function modulPunkte(m) {   // Mitte + 4 Punkte nahe den Ecken, Normale (Welt)
+  const g = m.geometry.parameters, a = g.width * 0.36, b = g.height * 0.36, z = g.depth / 2 + 0.03;
+  const N = new THREE.Vector3(0, 0, 1).transformDirection(m.matrixWorld);
+  return { N, pts: [[0, 0], [a, b], [-a, b], [a, -b], [-a, -b]].map(([x, y]) => m.localToWorld(new THREE.Vector3(x, y, z))) };
+}
+let MP = null;   // Modulpunkte-Cache (Haus steht)
+function sonneRichtung(d) {   // Weltrichtung zur Sonne, wie sonneSetzen()
+  const s = sonnenstand(d), el = s.el * Math.PI / 180, az = s.az * Math.PI / 180;
+  return { s, v: new THREE.Vector3(Math.cos(el) * Math.sin(az), Math.sin(el), -Math.cos(el) * Math.cos(az)) };
+}
+function klarDirekt(elGrad) {   // W/m² senkrecht zur Sonne bei klarem Himmel
+  if (elGrad <= 0) return 0;
+  const am = 1 / (Math.sin(elGrad * Math.PI / 180) + 0.50572 * Math.pow(elGrad + 6.07995, -1.6364));
+  return 1353 * Math.pow(0.7, Math.pow(am, 0.678));
+}
+// Schattenverursacher (Gemini-Idee 02.12.2026): benannte Teile, sonst nach Lage des Treffpunkts in Hauskoordinaten
+const simL = new THREE.Vector3();
+function ursache(h) {
+  const o = h.object, ms = Array.isArray(o.material) ? o.material : [o.material];
+  if (o.userData.schattenName) return o.userData.schattenName;
+  if (ms.some((m) => m.userData.verdeckt)) return 'Nachbar';
+  simL.copy(h.point); inner.worldToLocal(simL); const x = simL.x, z = simL.y, y = simL.z;   // P(x,y,z) → (x, z, y)
+  if (x > B + 1) return 'Nachbar';
+  if (y < -0.1) return 'WiGa';
+  if (y > T + 0.1) return 'Windfang';
+  if (z > FI - 0.2 || (z > TR + 2.2 && Math.abs(y - T / 2) < 1.3)) return 'Aufbau';
+  if (z > TR - 0.1 && z < GZ + 0.4 && ((y < GTIEF + 0.2 && x > GAUBE_SO[0] - 0.2 && x < GAUBE_SO[1] + 0.2) || (y > T - GTIEF - 0.2 && x > GAUBE_NW[0] - 0.2 && x < GAUBE_NW[1] + 0.2))) return 'Gaube';
+  return z > TR - 0.3 ? 'Dach' : 'Haus';
+}
+// Leistung je Modul bei Sonnenrichtung v: { w, sonnig (0..1), wOhne, ursache }
+function modulLeistung(m, v, elGrad, mitSchatten = true) {
+  if (!MP) { MP = new Map(); inner.updateMatrixWorld(true); for (const x of echteModule()) MP.set(x, modulPunkte(x)); }
+  if (!simHindernisse) simHindernisse = hindernisse();
+  const { N, pts } = MP.get(m), dni = klarDirekt(elGrad), cos = Math.max(0, N.dot(v));
+  const diff = 0.1 * dni * (1 + N.y) / 2;
+  let sonnig = 0, urs = null; const uz = {};
+  if (cos > 0 && dni > 0) { if (!mitSchatten) sonnig = 1; else {
+    for (const p of pts) { simRay.set(p, v); simRay.far = 60; const h = simRay.intersectObjects(simHindernisse, false)[0];
+      if (!h) sonnig++; else { const u = ursache(h); uz[u] = (uz[u] || 0) + 1; } }
+    sonnig /= pts.length; urs = Object.entries(uz).sort((a, b) => b[1] - a[1])[0]?.[0] || null; } }
+  const g = dni * cos, f = PMOD / 1000 * 0.92;   // 8 % Verluste (Wärme, Kabel, Wechselrichter)
+  return { w: (g * sonnig + diff) * f, wOhne: (g + diff) * f, sonnig, cos, urs };
+}
+
+// Tagesrechnung (je Datum einmal): alle 10 min von 0 bis 24 Uhr
+const TAG = {};
+function simTagRechnen(tag) {
+  const key = tag.toDateString(); if (TAG[key]) return TAG[key];
+  const t0 = performance.now(), mods = echteModule(), schritte = [], fl = {};
+  for (const k of Object.keys(F)) fl[k] = { kwh: 0, kwhOhne: 0, std: 0, stdSchatten: 0, urs: {} };
+  for (let min = 0; min <= 1440; min += 10) {
+    const d = new Date(tag); d.setHours(0, min, 0, 0); const { s, v } = sonneRichtung(d);
+    let w = 0, wOhne = 0;
+    if (s.el > 0) for (const m of mods) { const r = modulLeistung(m, v, s.el), k = m.userData.key, n = F[k].n || 1;
+      w += r.w; wOhne += r.wOhne;
+      if (min < 1440) { fl[k].kwh += r.w / 6000; fl[k].kwhOhne += r.wOhne / 6000; if (r.urs) fl[k].urs[r.urs] = (fl[k].urs[r.urs] || 0) + (r.wOhne - r.w);
+        if (r.cos > 0.05) { fl[k].std += 1 / 6 / mods.filter((x) => x.userData.key === k).length; fl[k].stdSchatten += (1 - r.sonnig) / 6 / mods.filter((x) => x.userData.key === k).length; } } }
+    schritte.push({ min, el: s.el, w, wOhne });
+  }
+  const auf = schritte.find((x) => x.el > 0), unter = [...schritte].reverse().find((x) => x.el > 0);
+  return TAG[key] = { schritte, fl, auf: auf?.min, unter: unter?.min, ms: Math.round(performance.now() - t0),
+    kwh: Object.values(fl).reduce((a, b) => a + b.kwh, 0), kwhOhne: Object.values(fl).reduce((a, b) => a + b.kwhOhne, 0) };
+}
+
+// Sonne + Tagesbahn am Himmel
+const sonnenBall = new THREE.Mesh(new THREE.SphereGeometry(0.7, 24, 16), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+sonnenBall.visible = false; scene.add(sonnenBall);
+const bahnMat = new THREE.LineDashedMaterial({ color: 0xfde047, dashSize: 0.6, gapSize: 0.4, transparent: true, opacity: 0.55 });
+let bahn = null;
+function bahnZeichnen(tag) {
+  if (bahn) { scene.remove(bahn); bahn.geometry.dispose(); }
+  const p = []; for (let min = 0; min <= 1440; min += 5) { const d = new Date(tag); d.setHours(0, min, 0, 0); const { s, v } = sonneRichtung(d); if (s.el > -1) p.push(v.multiplyScalar(26)); }
+  bahn = new THREE.Line(new THREE.BufferGeometry().setFromPoints(p), bahnMat); bahn.computeLineDistances(); bahn.visible = SIM.an; scene.add(bahn);
+}
+
+// Werte im Bild setzen (Farben, Schilder, Kopf, Info)
+const SIMW = {};
+const hhmm = (min) => `${String(Math.floor(min / 60) % 24).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
+const WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+const tagText = (d) => `${WT[d.getDay()]} ${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.`;
+function simAnwenden() {
+  const s = sonneSetzen(), { v } = sonneRichtung(simDatum()); let summe = 0, schatten = 0, n = 0;
+  for (const k of Object.keys(F)) SIMW[k] = { w: 0, sonnig: 0, n: 0, schatten: 0, voll: 0, urs: {} };
+  const BLAU = new THREE.Color(0x334a73);
+  for (const m of echteModule()) { const k = m.userData.key, r = modulLeistung(m, v, s.el), z = SIMW[k], sicht = r.cos > 0.05 && s.el > 0;
+    z.w += r.w; z.n++; if (sicht) { z.sonnig += r.sonnig; if (r.sonnig < 1) { z.schatten++; if (r.urs) z.urs[r.urs] = (z.urs[r.urs] || 0) + 1 - r.sonnig; } if (r.sonnig === 0) z.voll++; }
+    summe += r.w; n++; if (sicht && r.sonnig < 1) schatten++;
+    // Gemini-Idee: Schatten = blau (ganz im Schatten voll blau, teilweise anteilig); Leuchten schwächer, damit die Schattenkante sichtbar bleibt
+    const col = farbe(r.w / PMOD), mat = m.material[4];
+    if (sicht && r.sonnig < 1) col.lerp(BLAU, r.sonnig === 0 ? 1 : (1 - r.sonnig) * 0.6);
+    mat.color.copy(col); mat.emissive.copy(col).multiplyScalar(sicht && r.sonnig === 0 ? 0.14 : r.w > 5 ? 0.2 : 0); }
+  for (const [k, z] of Object.entries(SIMW)) { const u = Object.entries(z.urs).sort((a, b) => b[1] - a[1])[0]?.[0];
+    z.ursache = u || null;
+    if (z.schatten && z.voll === z.n) schildMalen(k, `Schatten · ${u || 'Haus'}`, '#60a5fa');
+    else if (z.schatten) schildMalen(k, `${zahl(z.w)} W · ${u || 'Schatten'}`, '#60a5fa');
+    else schildMalen(k, `${zahl(z.w)} W`, '#' + farbe(z.w / z.n / PMOD).getHexString()); }
+  const sonnenPos = sonne.position.clone().normalize().multiplyScalar(26);
+  sonnenBall.position.copy(sonnenPos); sonnenBall.visible = s.el > -1;
+  document.querySelector('#kopf b').textContent = `☀️ ${tagText(SIM.tag)} ${hhmm(SIM.min)} · klarer Himmel ${zahl(summe / 1000, 2)} kW`;
+  document.getElementById('kopf2').textContent = s.el > 0 ? `Sonne ${zahl(s.el)}° hoch, aus ${himmel(s.az)} (${zahl(s.az)}°)` : 'Sonne unter dem Horizont';
+  const ug = {}; for (const z of Object.values(SIMW)) for (const [u, x] of Object.entries(z.urs)) ug[u] = (ug[u] || 0) + x;
+  const ul = Object.entries(ug).sort((a, b) => b[1] - a[1]).map(([u]) => u).slice(0, 3).join(', ');
+  document.getElementById('kopf3').textContent = schatten ? `◐ ${schatten} von ${n} Modulen im Schatten (${ul})` : (s.el > 0 ? 'kein Modul im Schatten' : '');
+  document.getElementById('simZeit').textContent = hhmm(SIM.min);
+  document.getElementById('simTag').textContent = tagText(SIM.tag);
+  kurveMalen(); anfordern();
+}
+function simTip(key) {
+  const f = F[key], z = SIMW[key] || {}, t = simTagRechnen(SIM.tag).fl[key];
+  const verlust = t.kwhOhne > 0 ? (1 - t.kwh / t.kwhOhne) * 100 : 0;
+  return `<div class="n">${f.name}</div><div class="g">${f.sub} · ${f.n} Module · klarer Himmel</div>`
+    + `${hhmm(SIM.min)}: <b>${zahl(z.w)} W</b>${z.schatten ? ` <span class="g">(${z.schatten} Modul${z.schatten > 1 ? 'e' : ''} im Schatten${z.ursache ? ': ' + z.ursache : ''})</span>` : ''}<br>`
+    + `${tagText(SIM.tag)}: <b>${zahl(t.kwh, 1)} kWh</b> · direkte Sonne ${zahl(t.std - t.stdSchatten, 1)} h`
+    + (t.stdSchatten >= 0.05 ? `<br><span class="g">Schatten kostet ${zahl(t.kwhOhne - t.kwh, 2)} kWh (${zahl(verlust)} %), ${zahl(t.stdSchatten, 1)} h`
+      + ` – durch ${Object.entries(t.urs).sort((a, b) => b[1] - a[1]).map(([u]) => u).slice(0, 2).join(', ')}</span>` : '');
+}
+
+// Tageskurve (Fläche mit Schatten, Linie ohne Schatten, Dämmerung als Hintergrund, Strich = gewählte Zeit)
+const kv = document.getElementById('simKurve');
+function kurveMalen() {
+  const t = simTagRechnen(SIM.tag), dpr = Math.min(devicePixelRatio, 2), W = kv.clientWidth, H = kv.clientHeight; if (!W) return;
+  kv.width = W * dpr; kv.height = H * dpr; const g = kv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const oben = 4, unten = H - 13, x = (min) => min / 1440 * W, maxW = Math.max(1000, Math.ceil(Math.max(...t.schritte.map((s) => s.wOhne)) / 1000) * 1000);
+  const y = (w) => unten - w / maxW * (unten - oben);
+  for (const s of t.schritte) { const a = s.el >= 0 ? 0 : s.el <= -6 ? 0.55 : 0.55 * -s.el / 6; if (a) { g.fillStyle = `rgba(2,6,23,${a})`; g.fillRect(x(s.min) - 0.5, oben, W / 144 + 1, unten - oben); } }
+  g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 1; g.fillStyle = '#71717a'; g.font = '9px system-ui'; g.textAlign = 'center';
+  for (let h = 0; h <= 24; h += 3) { g.beginPath(); g.moveTo(x(h * 60), oben); g.lineTo(x(h * 60), unten); g.stroke(); if (h % 6 === 0 && h < 24 && h > 0) g.fillText(h + ' Uhr', x(h * 60), H - 2); }
+  for (let k = 1000; k < maxW; k += 1000) { g.beginPath(); g.moveTo(0, y(k)); g.lineTo(W, y(k)); g.stroke(); }
+  g.textAlign = 'left'; g.fillText(`${maxW / 1000} kW`, 2, oben + 8);
+  g.beginPath(); g.moveTo(0, unten); for (const s of t.schritte) g.lineTo(x(s.min), y(s.w)); g.lineTo(W, unten); g.closePath();
+  const gr = g.createLinearGradient(0, oben, 0, unten); gr.addColorStop(0, 'rgba(250,204,21,.75)'); gr.addColorStop(1, 'rgba(180,83,9,.35)'); g.fillStyle = gr; g.fill();
+  g.beginPath(); t.schritte.forEach((s, i) => i ? g.lineTo(x(s.min), y(s.wOhne)) : g.moveTo(x(s.min), y(s.wOhne))); g.setLineDash([3, 3]); g.strokeStyle = '#fef9c3'; g.stroke(); g.setLineDash([]);
+  if (t.auf != null) { g.fillStyle = '#fde68a'; g.font = '9px system-ui'; g.textAlign = 'right'; g.fillText(`↑ ${hhmm(t.auf)}`, x(t.auf) - 3, oben + 18);
+    g.textAlign = 'left'; g.fillText(`↓ ${hhmm(t.unter)}`, x(t.unter) + 3, oben + 18); }
+  g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x(SIM.min), oben); g.lineTo(x(SIM.min), unten); g.stroke();
+  const verlust = t.kwhOhne - t.kwh;
+  document.getElementById('simInfo').innerHTML = `Tag bei klarem Himmel <b style="color:var(--fg)">${zahl(t.kwh, 1)} kWh</b>`
+    + (verlust >= 0.05 ? ` · Schatten kostet ${zahl(verlust, 1)} kWh (${zahl(verlust / t.kwhOhne * 100)} %)` : ' · kein Schattenverlust')
+    + (t.auf != null ? ` · Sonne ${hhmm(t.auf)}–${hhmm(t.unter)}` : '')
+    + `<span class="erkl"><br>gefüllt = mit Schatten · gestrichelt = ohne Schatten · Modul antippen = Tageswerte</span>`;
+}
+let kvZieht = false;
+const kvZeit = (ev) => { const r = kv.getBoundingClientRect(); SIM.min = Math.max(0, Math.min(1435, Math.round((ev.clientX - r.left) / r.width * 1440 / 5) * 5));
+  document.getElementById('simMin').value = SIM.min; simAnwenden(); };
+kv.addEventListener('pointerdown', (ev) => { kvZieht = true; kv.setPointerCapture(ev.pointerId); simStop(); kvZeit(ev); });
+kv.addEventListener('pointermove', (ev) => { if (kvZieht) kvZeit(ev); });
+kv.addEventListener('pointerup', () => { kvZieht = false; });
+
+// Bedienung
+function reglerBahn() {   // Bahn des Zeitreglers: Nacht dunkel, Dämmerung lila, Sonne orange → gelb, weiße Striche = Auf-/Untergang
+  const t = simTagRechnen(SIM.tag), st = [];
+  for (const x of t.schritte) { const p = (x.min / 1440 * 100).toFixed(2), c = x.el < -6 ? '#1e1b3a' : x.el < 0 ? '#5b3f78' : x.el < 8 ? '#f97316' : '#facc15'; st.push(`${c} ${p}%`); }
+  let g = `linear-gradient(90deg, ${st.join(', ')})`;
+  if (t.auf != null) { const a = t.auf / 14.4, u = t.unter / 14.4; g = `linear-gradient(90deg, transparent ${a - 0.25}%, #fff ${a - 0.25}% ${a + 0.25}%, transparent ${a + 0.25}%, transparent ${u - 0.25}%, #fff ${u - 0.25}% ${u + 0.25}%, transparent ${u + 0.25}%), ` + g; }
+  document.getElementById('simMin').style.setProperty('--bahn', g);
+}
+function simTagSetzen(d) { d = new Date(d); d.setHours(0, 0, 0, 0); SIM.tag = d; bahnZeichnen(d); reglerBahn();
+  for (const b of document.querySelectorAll('#sim [data-d]')) { const [mo, ta] = (b.dataset.d === 'heute' ? [new Date().getMonth() + 1, new Date().getDate()] : b.dataset.d.split('-').map(Number));
+    b.classList.toggle('an', d.getMonth() + 1 === mo && d.getDate() === ta); }
+  simAnwenden(); }
+function simStart() {
+  const jetzt = new Date(); SIM.an = true; SIM.min = Math.floor((jetzt.getHours() * 60 + jetzt.getMinutes()) / 5) * 5;
+  document.getElementById('sim').hidden = false; document.body.classList.add('sim'); document.getElementById('zsonne').classList.add('an');
+  document.getElementById('simMin').value = SIM.min; sonnenBall.visible = true;
+  simTagSetzen(jetzt); if (bahn) bahn.visible = true;
+}
+function simStop() { if (SIM.spielt) { clearInterval(SIM.spielt); SIM.spielt = null; document.getElementById('simPlay').textContent = '▶'; } }
+function simEnde() { simStop(); SIM.an = false; document.getElementById('sim').hidden = true; document.body.classList.remove('sim'); document.getElementById('zsonne').classList.remove('an');
+  sonnenBall.visible = false; if (bahn) bahn.visible = false; tip.style.display = 'none'; aktualisieren(); }
+// ☀: aus → Simulation mit Leiste; Leiste weg (▾) → ☀ holt sie zurück; Leiste offen → ☀ blendet sie aus. Ende nur mit ✕.
+document.getElementById('zsonne').onclick = () => !SIM.an ? simStart() : simLeiste(document.getElementById('sim').hidden);
+document.getElementById('simZu').onclick = simEnde;
+const simLeiste = (zeigen) => { document.getElementById('sim').hidden = !zeigen; if (zeigen) kurveMalen(); };
+document.getElementById('simKlein').onclick = () => simLeiste(false);
+document.getElementById('simMin').oninput = (ev) => { simStop(); SIM.min = +ev.target.value; simAnwenden(); };
+document.getElementById('simVor').onclick = () => { const d = new Date(SIM.tag); d.setDate(d.getDate() + 7); simTagSetzen(d); };
+document.getElementById('simZurueck').onclick = () => { const d = new Date(SIM.tag); d.setDate(d.getDate() - 7); simTagSetzen(d); };
+for (const b of document.querySelectorAll('#sim [data-d]')) b.onclick = () => { const h = new Date();
+  if (b.dataset.d === 'heute') simTagSetzen(h); else { const [mo, ta] = b.dataset.d.split('-').map(Number); simTagSetzen(new Date(h.getFullYear(), mo - 1, ta)); } };
+document.getElementById('simPlay').onclick = () => { if (SIM.spielt) return simStop();
+  const t = simTagRechnen(SIM.tag); if (t.auf != null && (SIM.min < t.auf - 30 || SIM.min >= t.unter)) SIM.min = Math.max(0, Math.floor((t.auf - 30) / 5) * 5);
+  document.getElementById('simPlay').textContent = '⏸';
+  SIM.spielt = setInterval(() => { SIM.min += 5; if (SIM.min > Math.min(1435, (t.unter ?? 1435) + 30)) return simStop();
+    document.getElementById('simMin').value = SIM.min; simAnwenden(); }, 80); };
+new ResizeObserver(() => { if (SIM.an) kurveMalen(); }).observe(kv);
 
 // ---------- Größe + Schleife ----------
 function groesse() { const w = cv.clientWidth, h = cv.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h;
@@ -677,7 +919,7 @@ controls.addEventListener('start', () => { zieht = true; anfordern(); });
 controls.addEventListener('end', () => { zieht = false; anfordern(); });
 anfordern();
 aktualisieren(); setInterval(aktualisieren, 5000);
-window.__pv3d = { DREH, windPfeil, inner, haus, P, schilder, cam, inner, THREE, controls, FLUEGEL };   // für Tests
+window.__pv3d = { SIM, SIMW, simStart, simTagRechnen, DREH, windPfeil, inner, haus, P, schilder, cam, inner, THREE, controls, FLUEGEL };   // für Tests
 </script>
 </body>
 </html>
