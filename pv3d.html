@@ -379,9 +379,11 @@ SW_KLEIN[5.95].material = glas('bad_dg'); SW_KLEIN[3.55].material = glas('gz'); 
 // 02.12.2026 (Nutzer): alle 4 Türen (Module 3–6) gleich gebaut, je eigener Flügel; Sensor bisher nur Modul 6 → neuer Sensor nur in WIGA_TUER eintragen
 const WGM = (WG.x1 - WG.x0) / 8, WIGA_TUER = { wiga_t3: null, wiga_t4: null, wiga_t5: null, wiga: 'binary_sensor.tuer_wiga_offen' };
 { const matFl = new THREE.MeshStandardMaterial({ color: 0xbfdbfe, roughness: 0.1, transparent: true, opacity: 0.4, side: THREE.DoubleSide, depthWrite: false });
-  Object.keys(WIGA_TUER).forEach((name, k) => { const t = drehTuer(name, WG.x0 + (3 + k) * WGM - 0.035, WG.y, 1), b = WGM - 0.07;   // Scharnier SW-Kante wie die Sensor-Tür
-    const f = new THREE.Mesh(new THREE.PlaneGeometry(b, 2.25), matFl); f.position.set(-b / 2, 1.13, 0); t.add(f);
-    for (const [w, h, x, z] of [[0.06, 2.25, -0.03, 1.13], [0.06, 2.25, -b + 0.03, 1.13], [b, 0.07, -b / 2, 0.03], [b, 0.07, -b / 2, 2.22]]) { const r = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.05), matRahmenW); r.position.set(x, z, 0); t.add(r); } }); }
+  // Anschlag (Nutzer 02.12.2026, von außen L→R): T1 Sensor links · T2 rechts · T3 links · T4 rechts = zwei Flügelpaare; Modul 3/5 Scharnier Seite Nr. 45, Modul 4/6 SW-Seite
+  Object.keys(WIGA_TUER).forEach((name, k) => { const sw = k % 2 === 1, s = sw ? 1 : -1, b = WGM - 0.07;
+    const t = drehTuer(name, sw ? WG.x0 + (3 + k) * WGM - 0.035 : WG.x0 + (2 + k) * WGM + 0.035, WG.y, s);   // gespiegelt → Drehsinn gespiegelt, beide nach innen
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(b, 2.25), matFl); f.position.set(-s * b / 2, 1.13, 0); t.add(f);
+    for (const [w, h, x, z] of [[0.06, 2.25, -0.03, 1.13], [0.06, 2.25, -b + 0.03, 1.13], [b, 0.07, -b / 2, 0.03], [b, 0.07, -b / 2, 2.22]]) { const r = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.05), matRahmenW); r.position.set(s * x, z, 0); t.add(r); } }); }
 { const g = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.05), matLaden); g.position.copy(P(B + 0.36 + 1.2, GAR[1] + 0.02, 1.03)); inner.add(g); }   // Garagentor blau
 // Lichtpunkte (Wintergarten innen, Garten): weiches Leuchten als Sprite, nur sichtbar wenn an
 const GLUT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
