@@ -7,6 +7,7 @@
 <!-- Fußbodenheizung: Rücklauf je Kreis als Wärmebild (30.09.2026). Zeilen = Kreise aus sensor.fbh_kreise (packages/fbh.yaml),
      Spalten = 10-min-Abschnitte. Modus „Abweichung“: Kreis-RL minus gemeinsamer RL an der PMG (blau = kälter = zu wenig
      Durchfluss/langes Rohr, rot = wärmer = zu viel Durchfluss), grau = am Mittel ±0,4 K, grün-schwarz schraffiert = Heizkreispumpe aus, gelb-schwarz = Ventil zu (2PM) (seit 03.11.2026). Modus „Temperatur“: 20–35 °C.
+     02.12.2026 Einheitliche Zeitwahl Stufe 3 (Themen/Dashboard.md): Knöpfe 24 h · 48 h · 7 Tage · 14 Tage (24 h erst ab 480 px), ↺ 48 h statt „↦ Jetzt“.
      Daten live aus dem Elternfenster (HA-iframe, gleiche Herkunft): history/history_during_period, 14 Tage.
      Bedienung wie die übrigen Leisten: im Feld ziehen = blättern, Leiste unten: Rahmen ziehen = verschieben, gelbe Griffe =
      zoomen, daneben tippen = springen, Doppelklick/-tippen = Standard (48 h bis jetzt).
@@ -23,7 +24,13 @@
   #kopf .t { color: var(--grau); flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #kopf button { background: #27272a; color: var(--fg); border: 1px solid #52525b; border-radius: 6px; padding: 2px 8px; font: inherit; cursor: pointer; }
   #kopf button.an { background: #3f3f46; border-color: #e5e7eb; }
-  #jetzt[hidden] { display: none; }
+  #jetzt[hidden], #kopf .zw button[hidden] { display: none; }
+  /* Einheitliche Zeitwahl (02.12.2026, Stufe 3): kompakte Pillen wie Küche, aktiv gelb, ↺ 48 h gelb umrandet */
+  #kopf .zw { display: flex; gap: 4px; align-items: center; flex: none; }
+  #kopf .zw button, #kopf #jetzt { font: 500 11px system-ui, -apple-system, sans-serif; line-height: 1.35; padding: 2px 8px; border-radius: 999px; border: 1px solid #3a3a40; background: transparent; color: var(--fg); }
+  #kopf .zw button[aria-pressed=true] { background: #facc15; color: #111; border-color: #facc15; }
+  #kopf #jetzt { color: #facc15; border-color: #facc15; }
+  @media (max-width: 480px) { #kopf .zw button.breit { display: none; } }
   canvas { display: block; }
   #feld { touch-action: pan-y; cursor: grab; }
   #leiste { touch-action: none; cursor: pointer; }
@@ -39,7 +46,8 @@
 </head>
 <body>
 <div id="kopf"><span class="t" id="titel">Rücklauf je Kreis</span> <span id="tinfo" class="ti" title="">ⓘ</span>
-  <button id="jetzt" hidden title="zurück zu jetzt">↦ Jetzt</button>
+  <span class="zw" id="zw"><button data-h="24" class="breit">24 h</button><button data-h="48">48 h</button><button data-h="168">7 Tage</button><button data-h="336">14 Tage</button></span>
+  <button id="jetzt" hidden title="zurück zu 48 h bis jetzt">↺ 48 h</button>
   <button id="m_abw" class="an" hidden title="Rücklauf je Kreis gegen den Gesamt-Rücklauf an der Pumpe (PMG)">Abweichung</button>
   <button id="m_temp" hidden title="Rücklauftemperatur 20–35 °C">Temperatur</button></div>
 <canvas id="feld"></canvas>
@@ -223,8 +231,9 @@ function fenster() { const jetzt = Date.now(), lo = daten ? daten.t0 : jetzt - T
   const b = Math.min(Math.max(win.breite, 3 * 36e5), jetzt - lo); let bis = win.live ? jetzt : Math.min(Math.max(win.bis, lo + b), jetzt);
   return [bis - b, bis, lo, jetzt]; }
 function setze(von, bis) { const jetzt = Date.now(); win = { live: bis >= jetzt - 6e4, breite: bis - von, bis };
-  $('jetzt').hidden = win.live && Math.abs(win.breite - H48) < 6e4; plan(); }
-function standard() { if (raf) { cancelAnimationFrame(raf); raf = null; } win = { live: true, breite: H48, bis: 0 }; $('jetzt').hidden = true; zeichne(); }
+  $('jetzt').hidden = win.live && Math.abs(win.breite - H48) < 6e4; zwKnoepfe(); plan(); }
+function zwKnoepfe() { document.querySelectorAll('#zw button').forEach((b) => b.setAttribute('aria-pressed', String(win.live && Math.abs(win.breite - b.dataset.h * 36e5) < 6e4))); }
+function standard() { if (raf) { cancelAnimationFrame(raf); raf = null; } win = { live: true, breite: H48, bis: 0 }; $('jetzt').hidden = true; zwKnoepfe(); zeichne(); }
 let raf = null; const plan = () => { if (!raf) raf = requestAnimationFrame(() => { raf = null; zeichne(); }); };
 
 // ---------- Zeichnen ----------
@@ -752,6 +761,8 @@ leiste.addEventListener('pointermove', (ev) => { if (!daten) return; const q = l
 leiste.addEventListener('pointerup', () => { gm = null; }); leiste.addEventListener('pointercancel', () => { gm = null; });
 doppel(leiste, standard);
 $('jetzt').addEventListener('click', standard);
+document.querySelectorAll('#zw button').forEach((b) => b.addEventListener('click', () => { const j = Date.now(); setze(j - b.dataset.h * 36e5, j); }));
+zwKnoepfe();
 for (const [id, m] of [['m_abw', 'abw'], ['m_temp', 'temp']]) $(id).addEventListener('click', () => { modus = m;
   try { localStorage.setItem('fbh_modus', m); } catch (e) {} $('m_abw').classList.toggle('an', m === 'abw'); $('m_temp').classList.toggle('an', m === 'temp'); zeichne(); });
 $('m_abw').classList.toggle('an', modus === 'abw'); $('m_temp').classList.toggle('an', modus === 'temp');
