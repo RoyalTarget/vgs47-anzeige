@@ -221,9 +221,10 @@ poly([[WF[0] - 0.1, T, 2.85], [WF[1] + 0.1, T, 2.85], [WF[1] + 0.1, T + WFT + 0.
 const WG = { x0: 0.04, x1: B - 0.04, y: -4.0, zh: 2.85, zv: 2.45 };
 { const matWGDach = new THREE.MeshStandardMaterial({ color: 0xdbeafe, roughness: 0.2, transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide });
   matGlas.depthWrite = false;   // sonst verdeckt das Glas die Lichtpunkte im Wintergarten (Sortierung nach Mesh-Ursprung)
-  const TX = [WG.x0 + 5 * (WG.x1 - WG.x0) / 8 + 0.035, WG.x0 + 6 * (WG.x1 - WG.x0) / 8 - 0.035];   // Sensor-Tür (Modul 6) ohne festes Glas, eigener Flügel
+  const TX = [WG.x0 + 2 * (WG.x1 - WG.x0) / 8, WG.x0 + 6 * (WG.x1 - WG.x0) / 8];   // 02.12.2026 (Nutzer): alle 4 Türen (Module 3–6) als eigene Flügel, kein festes Glas
   for (const m of [poly([[WG.x0, WG.y, 0], [TX[0], WG.y, 0], [TX[0], WG.y, WG.zv], [WG.x0, WG.y, WG.zv]], matGlas, false),
                    poly([[TX[1], WG.y, 0], [WG.x1, WG.y, 0], [WG.x1, WG.y, WG.zv], [TX[1], WG.y, WG.zv]], matGlas, false),
+                   poly([[TX[0], WG.y, 2.26], [TX[1], WG.y, 2.26], [TX[1], WG.y, WG.zv], [TX[0], WG.y, WG.zv]], matGlas, false),   // 02.12.2026: Oberlicht über den Türen (sonst dunkler Spalt bis zum Rähm)
                    poly([[WG.x0, 0, 0], [WG.x0, WG.y, 0], [WG.x0, WG.y, WG.zv], [WG.x0, 0, WG.zh]], matWand, false),   // 23.11.2026 (Innenfotos): Seite zu Nr. 45 = Wand mit Regal, kein Glas
                    poly([[WG.x1, 0, 0], [WG.x1, WG.y, 0], [WG.x1, WG.y, WG.zv], [WG.x1, 0, WG.zh]], matGlas, false),
                    poly([[WG.x0 - 0.05, 0, WG.zh + 0.02], [WG.x1 + 0.05, 0, WG.zh + 0.02], [WG.x1 + 0.05, WG.y - 0.12, WG.zv - 0.01], [WG.x0 - 0.05, WG.y - 0.12, WG.zv - 0.01]], matWGDach, false)]) m.receiveShadow = false;
@@ -240,8 +241,9 @@ const WG = { x0: 0.04, x1: B - 0.04, y: -4.0, zh: 2.85, zv: 2.45 };
   // Dach: Stahlträger je Modul von der Hauswand (unter Emils Fenstern) Richtung SO zur Front, Glasfelder dazwischen (Nutzer 02.12.2026)
   for (let i = 0; i <= 8; i++) { const x = MX(i), tr = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.08, Math.hypot(WG.y, WG.zh - WG.zv) + 0.1), matWeiss);
     tr.position.copy(P(x, WG.y / 2, (WG.zh + WG.zv) / 2 + 0.05)); tr.rotation.x = -Math.atan2(WG.zh - WG.zv, -WG.y); inner.add(tr); }                                                            // Fensterbank SW
-  for (let i = 0; i < 8; i++) if (i !== 5) { const r = i >= 2 && i <= 5 ? 0 : BR + 0.05; kiste(MX(i) + 0.035, MX(i + 1) - 0.035, WG.y - 0.02, WG.y + 0.02, r, r + 0.06, matWeiss); }   // Flügel unten (Tür 6 klappt)
+  for (let i = 0; i < 8; i++) if (i < 2 || i > 5) { const r = BR + 0.05; kiste(MX(i) + 0.035, MX(i + 1) - 0.035, WG.y - 0.02, WG.y + 0.02, r, r + 0.06, matWeiss); }   // Flügel unten (Tür 6 klappt)
   kiste(WG.x0, WG.x1, WG.y - 0.02, WG.y + 0.08, WG.zv - 0.1, WG.zv, matWeiss);                    // Rähm vorne
+  kiste(TX[0], TX[1], WG.y - 0.02, WG.y + 0.02, 2.25, 2.3, matWeiss);                              // Kämpfer über den Türen (bleibt beim Öffnen stehen)
   kiste(2.6, 3.4, -0.25, -0.02, 2.2, 2.5, matWeiss);
   kiste(WG.x0, WG.x0 + 0.32, -2.1, -0.3, 0, 2.35, new THREE.MeshStandardMaterial({ color: 0x8b6b4a, roughness: 0.9 }));   // Bücherregal mit Tintin-Vitrine an der Wand zu Nr. 45
   kiste(WG.x0, WG.x0 + 0.45, -3.3, -0.3, 0, 0.45, matWeiss);   // Bank/Regal unten (Bücher unten)                                               // Daikin-Innengerät WiGa oben an der Hauswand
@@ -374,10 +376,12 @@ wandFenster('gar', 1.0, 5.0, 0.05, 2.15, 'wz');
 waendeBauen();   // erst jetzt: alle Löcher bekannt
 SW_KLEIN[5.95].material = glas('bad_dg'); SW_KLEIN[3.55].material = glas('gz'); SW_TUER[5.95].material = glas('yoga'); SW_TUER[3.55].material = glas('emil');
 // Wintergarten-Tür (Sensor) = SW-äußerste der 4 Türen (Modul 6 von Nr. 45, von innen die rechte), geht nach innen auf; Scharnier SW-Seite (02.12.2026 Nutzer)
-const WGM = (WG.x1 - WG.x0) / 8, wigaTuer = drehTuer('wiga', WG.x0 + 6 * WGM - 0.035, WG.y, 1);
-{ const b = WGM - 0.07, f = new THREE.Mesh(new THREE.PlaneGeometry(b, 2.25), new THREE.MeshStandardMaterial({ color: 0xbfdbfe, roughness: 0.1, transparent: true, opacity: 0.4, side: THREE.DoubleSide }));
-  f.position.set(-b / 2, 1.13, 0); wigaTuer.add(f);
-  for (const [w, h, x, z] of [[0.06, 2.25, -0.03, 1.13], [0.06, 2.25, -b + 0.03, 1.13], [b, 0.07, -b / 2, 0.03], [b, 0.07, -b / 2, 2.22]]) { const r = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.05), matRahmenW); r.position.set(x, z, 0); wigaTuer.add(r); } }
+// 02.12.2026 (Nutzer): alle 4 Türen (Module 3–6) gleich gebaut, je eigener Flügel; Sensor bisher nur Modul 6 → neuer Sensor nur in WIGA_TUER eintragen
+const WGM = (WG.x1 - WG.x0) / 8, WIGA_TUER = { wiga_t3: null, wiga_t4: null, wiga_t5: null, wiga: 'binary_sensor.tuer_wiga_offen' };
+{ const matFl = new THREE.MeshStandardMaterial({ color: 0xbfdbfe, roughness: 0.1, transparent: true, opacity: 0.4, side: THREE.DoubleSide, depthWrite: false });
+  Object.keys(WIGA_TUER).forEach((name, k) => { const t = drehTuer(name, WG.x0 + (3 + k) * WGM - 0.035, WG.y, 1), b = WGM - 0.07;   // Scharnier SW-Kante wie die Sensor-Tür
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(b, 2.25), matFl); f.position.set(-b / 2, 1.13, 0); t.add(f);
+    for (const [w, h, x, z] of [[0.06, 2.25, -0.03, 1.13], [0.06, 2.25, -b + 0.03, 1.13], [b, 0.07, -b / 2, 0.03], [b, 0.07, -b / 2, 2.22]]) { const r = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.05), matRahmenW); r.position.set(x, z, 0); t.add(r); } }); }
 { const g = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.05), matLaden); g.position.copy(P(B + 0.36 + 1.2, GAR[1] + 0.02, 1.03)); inner.add(g); }   // Garagentor blau
 // Lichtpunkte (Wintergarten innen, Garten): weiches Leuchten als Sprite, nur sichtbar wenn an
 const GLUT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -421,8 +425,9 @@ function lichterTueren(st, Q) {
   const dachAn = imHA && an('Dachspitz'); matGlasDach.emissive.set(dachAn ? 0xffb54d : 0x000000); matGlasDach.emissiveIntensity = dachAn ? 0.6 : 0;
   for (const [n, sp] of Object.entries(PUNKTE)) { const ein = imHA && n.split('|').some(an); for (const s of sp) s.visible = ein; neu += ein ? '1' : '0'; }
   const tAlle = Q.get('tuer') === 'alle', tz = (e) => tAlle || (quelle === 'ha' && st && st[e] && st[e].state === 'on');
-  const htOff = tz('binary_sensor.nuki_door_sensor'), kOff = tz('binary_sensor.tuer_kueche_offen'), wOff = tz('binary_sensor.tuer_wiga_offen');
-  DREH.haustuer.soll = htOff ? 1.1 : 0; DREH.kueche.soll = kOff ? 1.0 : 0; DREH.wiga.soll = wOff ? 1.0 : 0;   // nach innen, Bewegung in schleife
+  const htOff = tz('binary_sensor.nuki_door_sensor'), kOff = tz('binary_sensor.tuer_kueche_offen');
+  const wOffen = Object.entries(WIGA_TUER).filter(([n, e]) => tAlle || (e && tz(e))).map(([n]) => n), wOff = wOffen.length > 0;
+  DREH.haustuer.soll = htOff ? 1.1 : 0; DREH.kueche.soll = kOff ? 1.0 : 0; for (const n of Object.keys(WIGA_TUER)) DREH[n].soll = wOffen.includes(n) ? 1.0 : 0;   // nach innen, Bewegung in schleife
   if (Object.values(DREH).some((d) => Math.abs(d.soll - d.ist) > 0.001)) anfordern();
   return { tueren: [htOff && 'Haustür', kOff && 'Küche', wOff && 'Wintergarten'].filter(Boolean) };
 }
