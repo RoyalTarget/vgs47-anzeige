@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Haustechnik</title>
-<link rel="stylesheet" href="style.css?v=202612020848">
+<link rel="stylesheet" href="style.css?v=202612031405">
 </head>
 <body>
 <header>
@@ -49,13 +49,37 @@
   <!-- 13.11.2026 (Nutzer): Reihenfolge wie Reiter Heizung – erst alle Geräte, dann Grafiken WP → LLWP, Zahlen am Ende -->
   <section>
     <h2>Heizung</h2>
-    <div class="karte schema-karte">
+    <!-- 03.12.2026 (Nutzer): Schema 2D/3D wie im Dashboard, nur Desktop (≥ 900 px), Wahl je Gerät in localStorage „vgs_schema_modus“; 3D-iframe erst beim Umschalten -->
+    <div class="karte schema-karte" id="schemaKarte">
+      <div class="s3-wahl" id="s3Wahl"><button data-m="2d">2D</button><button data-m="3d">3D</button></div>
       <div id="schema" class="schema">
         <img src="img/schema_bg.svg?v=56" alt="Anlagenschema" class="bg">
         <div id="overlays"></div>
         <div id="werte"></div>
       </div>
+      <div id="schema3d" class="s3-3d" hidden></div>
     </div>
+    <script>
+    (() => {
+      const KEY = 'vgs_schema_modus', V = '1', karte = document.getElementById('schemaKarte'), d2 = document.getElementById('schema'), d3 = document.getElementById('schema3d'), wahl = document.getElementById('s3Wahl');
+      const desktop = () => matchMedia('(min-width: 900px)').matches;
+      const modus = () => { try { return desktop() && localStorage.getItem(KEY) === '3d' ? '3d' : '2d'; } catch (e) { return '2d'; } };
+      function zeigen() {
+        const m = modus(), h = karte.offsetHeight;
+        if (h) { karte.style.minHeight = h + 'px'; setTimeout(() => { karte.style.minHeight = ''; }, 400); }   // Höhe halten (WebKit-Sprung)
+        wahl.querySelectorAll('button').forEach((b) => b.classList.toggle('an', b.dataset.m === m));
+        wahl.hidden = m === '3d' || !desktop();
+        d2.hidden = m === '3d'; d3.hidden = m !== '3d';
+        if (m === '3d' && !d3.firstChild) d3.innerHTML = '<iframe src="schema3d.html?eingebettet=1&v=' + V + '" title="Heizungsschema 3D"></iframe>';
+        if (m === '2d') d3.innerHTML = '';   // WebGL frei
+      }
+      function setze(m) { try { localStorage.setItem(KEY, m); } catch (e) {} zeigen(); }
+      wahl.addEventListener('click', (e) => { const m = e.target.closest('button')?.dataset.m; if (m) setze(m); });
+      karte.addEventListener('vgs-ansicht', (e) => setze(e.detail));   // 2D-Knopf im 3D-Kopf
+      matchMedia('(min-width: 900px)').addEventListener('change', zeigen);
+      zeigen();
+    })();
+    </script>
   </section>
   <section>
     <h2>Wann schaltet was?</h2>
