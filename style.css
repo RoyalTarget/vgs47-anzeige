@@ -304,3 +304,8 @@ vgs-hv-card { display: block; --primary-text-color: var(--text); --secondary-tex
 /* 02.12.2026 Einheitliche Zeitwahl (gleich wie Dashboard-Karten) */
 .zw{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 6px}.zw button{font:500 12px system-ui,-apple-system,sans-serif;line-height:1.35;padding:4px 10px;border-radius:999px;border:1px solid #3a3a40;background:transparent;color:var(--text,#e5e7eb);cursor:pointer}
 .zw button[aria-pressed=true]{background:#facc15;color:#111;border-color:#facc15}.zw .zt{color:var(--leise,#9ca3af);font-size:12.5px;margin-left:6px}
+
+/* 03.12.2026: Einheitliche Zeitwahl wie Dashboard (vgs_fenster.js ZW_CSS) */
+.vf-zw{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 6px}.vf-zw button{font:500 12px system-ui,-apple-system,sans-serif;line-height:1.35;padding:4px 10px;border-radius:999px;border:1px solid #3a3a40;background:transparent;color:#e5e7eb;cursor:pointer}
+.vf-zw button[aria-pressed=true]{background:#facc15;color:#111;border-color:#facc15}.vf-zw button.pf{padding:4px 9px;color:#9ca3af}.vf-zw button:disabled{opacity:.35;cursor:default}
+.vf-zw button.zb{color:#facc15;border-color:#facc15}.vf-zw .zt{color:#9ca3af;font-size:12.5px;margin-left:6px}
