@@ -30,7 +30,14 @@ h3 { font-size: 14px; font-weight: 500; color: var(--leise); margin: 14px 0 6px;
 footer { color: var(--leise); font-size: 12px; text-align: center; padding: 12px 16px 24px; }
 
 /* Schema: Werte in % über dem Bild, Schrift wächst mit der Kartenbreite */
-.schema-karte { padding: 0; overflow: hidden; }
+.schema-karte { padding: 0; overflow: hidden; position: relative; }
+.s3-wahl { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 5; display: inline-flex; padding: 2px; border-radius: 999px;
+  background: rgba(17,19,24,.88); border: 1px solid #3f4856; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+.s3-wahl[hidden], .schema[hidden], .s3-3d[hidden] { display: none; }
+.s3-wahl button { border: 0; background: none; color: #9ca3af; font: 600 12px system-ui, -apple-system, sans-serif; padding: 3px 12px; border-radius: 999px; cursor: pointer; }
+.s3-wahl button.an { background: #facc15; color: #111827; }
+.s3-3d { height: 820px; background: #0c1118; }
+.s3-3d iframe { display: block; width: 100%; height: 100%; border: 0; }
 .schema { position: relative; container-type: inline-size; }
 .schema img { display: block; width: 100%; height: auto; }
 .schema #overlays img { position: absolute; inset: 0; pointer-events: none; }
