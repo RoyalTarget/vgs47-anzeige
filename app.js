@@ -861,7 +861,8 @@ const TL_K = ["a_dusche", "a_badewanne", "a_abspuelen", "a_warm_kurz", "a_wc", "
   "cmi_wp", "keller_bwwp_shelly_energie", "klima_betrieb_heute", "wp_strom_gratis_heute", "bwwp_strom_gratis_heute",
   "haus", "netz", "einsp", "akku_ent", "akku_lad", "g_waschmaschine", "g_trockner", "g_spulmaschine", "g_kuhlschrank", "g_kuhlschrank_garage",
   "g_entfeuchter", "g_nerdaxe", "g_iceriver", "g_tv_sony",
-  "h_pv", "h_akku", "h_netz", "ak_pv", "ak_netz", "g_kochen", "llwp_sch", "llwp_sch_netz"];   // 06.11.2026: LLWP-Schätzung gesamt/Netz (llwp_herkunft.yaml) für die PV/Netz-Aufteilung   // 14.10.2026: g_kochen = Kochen/Backen (Schätzung)   // 04.10.2026: haus_herkunft.yaml (Haus aus PV/Akku/Netz, Akku aus PV/Netz), ab 24.09.
+  "h_pv", "h_akku", "h_netz", "ak_pv", "ak_netz", "g_kochen", "llwp_sch", "llwp_sch_netz",
+  "w_heiz", "w_ww", "w_hk", "dk_el", "pv_gost", "pv_dost", "pv_soben", "pv_sunten", "pv_dwest", "pv_gwest", "pv_bkw", "t_aussen", "t_vl", "t_vl_soll"];   // 03.12.2026: Wärme/Daikin/PV je Fläche/Temperatur-Tagesmittel für die neuen Kacheln (Website_Kueche.md)   // 06.11.2026: LLWP-Schätzung gesamt/Netz (llwp_herkunft.yaml) für die PV/Netz-Aufteilung   // 14.10.2026: g_kochen = Kochen/Backen (Schätzung)   // 04.10.2026: haus_herkunft.yaml (Haus aus PV/Akku/Netz, Akku aus PV/Netz), ab 24.09.
 function tlSetzen(v) { TL = {}; for (const r of (v && v.tl) || []) { if (!Array.isArray(r)) continue; const x = TL[r[0]] = {}; TL_K.forEach((k, i) => { if (r[i + 1] != null) x[k] = r[i + 1]; }); } }
 const fwBogen = (cx, cy, r0, r1, a0, a1) => { if (a1 - a0 >= 2 * Math.PI - 1e-6) a1 = a0 + 2 * Math.PI - 1e-4;
   const p = (r, a) => [cx + r * Math.sin(a), cy - r * Math.cos(a)], g = a1 - a0 > Math.PI ? 1 : 0;
@@ -2060,14 +2061,17 @@ function zeigeHeizbedarf(hz) {
   el.hass = { states: { "sensor.heizung_bedarf_verlauf": { last_updated: String(hz.t), attributes: { d: hz.d, bn: hz.bn || [] } } } };
 }
 
-let VERLAUF = null, VERLAUF_T = 0;
+let VERLAUF = null, VERLAUF_T = 0, TAGE = null, TAGE_T = 0;
 async function holen() {
   try {
     const r = await fetch(DATEN + "?t=" + Date.now(), { cache: "no-store" });
     const d = await r.json();
     if (!VERLAUF || Date.now() - VERLAUF_T > 12e4) try {   // Verlaufsdaten der Fenster-Grafiken (03.10.2026), HA schickt alle 5 min
       VERLAUF = await (await fetch(DATEN.replace("data.json", "verlauf.json") + "?t=" + Date.now(), { cache: "no-store" })).json(); VERLAUF_T = Date.now(); } catch (e) {}
-    tlSetzen(VERLAUF);
+    // 03.12.2026: Tagestabelle aus eigener Gist-Datei tage.json (kommt mit heizung.json alle 10 min), Rückfall verlauf.json
+    if (!TAGE || Date.now() - TAGE_T > 24e4) try {
+      TAGE = await (await fetch(DATEN.replace("data.json", "tage.json") + "?t=" + Date.now(), { cache: "no-store" })).json(); TAGE_T = Date.now(); } catch (e) {}
+    tlSetzen(TAGE && TAGE.tl ? TAGE : VERLAUF);
     try { KUECHE = await (await fetch(DATEN.replace("data.json", "kueche.json") + "?t=" + Date.now(), { cache: "no-store" })).json(); zeigeKueche(); } catch (e) { console.warn("kueche", e); }
     const s = d.s || {}, a = d.a || {};
     // 18.11.2026: + ns.s aus verlauf.json (Zonen-Schalter WZ/WiGa für RL „zu“)
