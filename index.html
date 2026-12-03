@@ -61,7 +61,7 @@
     </div>
     <script>
     (() => {
-      const KEY = 'vgs_schema_modus', V = '1', karte = document.getElementById('schemaKarte'), d2 = document.getElementById('schema'), d3 = document.getElementById('schema3d'), wahl = document.getElementById('s3Wahl');
+      const KEY = 'vgs_schema_modus', V = '2', karte = document.getElementById('schemaKarte'), d2 = document.getElementById('schema'), d3 = document.getElementById('schema3d'), wahl = document.getElementById('s3Wahl');
       const desktop = () => matchMedia('(min-width: 900px)').matches;
       const modus = () => { try { return desktop() && localStorage.getItem(KEY) === '3d' ? '3d' : '2d'; } catch (e) { return '2d'; } };
       function zeigen() {
