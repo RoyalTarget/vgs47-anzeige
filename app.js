@@ -780,6 +780,23 @@ function zeigeWasserGrafik(d) {
 // Doppeltippen = Standard; Dämmerung + Sonnenband, Mitternacht + Tageskopf (Datum + Wert), Tooltip über kreuz({html}).
 // Konfiguration je SVG in FW[id] = {zurueck, vor, std, stdSchmal, hoehe, links, rechts, daten(), kopf(), leiste(), tip()}.
 const FW = {};
+// 03.12.2026 (Nutzer, Website aufräumen): Einheitliche Zeitwahl wie im Dashboard (vgs_fenster.js ZW_CSS, Pillen oben links) – zusätzlich zu Ziehen + Leiste.
+// o = {knoepfe: [[Text, von, bis]], von, bis, lo, hi, std: [von, bis], stdTxt, setze(von, bis), zuStd()}; ‹ › = 1 Tag, ↺ nur außerhalb des Standards.
+function zeitwahl(el, o) {
+  let z = el.__zw; if (!z || !z.isConnected) { z = document.createElement("div"); z.className = "vf-zw"; el.before(z); el.__zw = z; }
+  const gl = (a, b) => Math.abs(a - b) < 6e4, f = (t) => new Date(t).toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "numeric" });
+  const istStd = gl(o.von, o.std[0]) && gl(o.bis, o.std[1]);
+  z.innerHTML = `<button class="pf" data-s="-1" aria-label="1 Tag zurück"${o.von <= o.lo + 6e4 ? " disabled" : ""}>‹</button>`
+    + o.knoepfe.map(([t, a, b], i) => `<button data-i="${i}" aria-pressed="${gl(o.von, a) && gl(o.bis, b)}">${t}</button>`).join("")
+    + `<button class="pf" data-s="1" aria-label="1 Tag vor"${o.bis >= o.hi - 6e4 ? " disabled" : ""}>›</button>`
+    + (istStd ? "" : `<button class="zb" data-std="1">↺ ${o.stdTxt}</button>`)
+    + `<span class="zt">${f(o.von)} – ${o.heute && gl(o.bis, o.hi) ? "heute" : f(o.bis - 1)}</span>`;
+  z.onclick = (e) => { const b = e.target.closest("button"); if (!b || b.disabled) return; tipWeg();
+    if (b.dataset.std) return o.zuStd();
+    if (b.dataset.i != null) { const k = o.knoepfe[+b.dataset.i]; return o.setze(Math.max(o.lo, k[1]), Math.min(o.hi, k[2])); }
+    const w = o.bis - o.von; let v = tagPlus(o.von, +b.dataset.s); v = Math.max(o.lo, Math.min(o.hi - w, v)); o.setze(v, v + w); };
+}
+
 const fwKey = (t) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const fwNice = (m, n) => { const roh = Math.max(m, 1e-9) / n, p = Math.pow(10, Math.floor(Math.log10(roh))), f = roh / p;
   return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p * n; };
@@ -843,6 +860,10 @@ function fensterZeichnen(id) {
     setze: (a, b) => { c.win = { std: false, von: a, bis: b }; fensterZeichnen(id); },
     std: () => { c.win = { std: true }; fensterZeichnen(id); } });
   fwTorte(id);
+  { const sa = h0 + sd[0] * 864e5, sb = h0 + sd[1] * 864e5, nT = Math.round((sb - sa) / 864e5);
+    zeitwahl(svgEl, { von: x0, bis: x1, lo, hi, std: [sa, sb], stdTxt: nT + " Tage", heute: c.vor === 0,
+      knoepfe: [["48 h", tagPlus(hi, -2), hi], [nT + " Tage", sa, sb], [Math.round((hi - lo) / 864e5) + " Tage", lo, hi]].filter((k, i, A) => A.findIndex((q) => q[0] === k[0]) === i),
+      setze: (a, b) => { c.win = { std: false, von: a, bis: b }; fensterZeichnen(id); }, zuStd: () => { c.win = { std: true }; fensterZeichnen(id); } }); }
   // Ziehen im Feld = verschieben (einmal anmelden)
   if (!svgEl.__fw) { svgEl.__fw = true; svgEl.style.touchAction = "pan-y"; svgEl.style.cursor = "grab"; let dr = null;
     svgEl.addEventListener("pointerdown", (ev) => { dr = { x: ev.clientX, a: FW[id].x0, b: FW[id].x1, moved: false }; });
@@ -1191,13 +1212,14 @@ function zeigeWpFenster(d, v) {
     links: { e: "kW", dec: 1, max: () => 3.5 },   // 18.10.2026 (Nutzer): fest 3,5 kW – sonst skaliert eine WP-Heizstabspitze (~11 kW) aus den 14 Tagen alles klein
     rechts: { e: "kWh", max: () => Math.max(4, ...WPF.kum.map((p) => p[1] || 0)) },
     daten: ({ X, YL, x0, x1 }) => { let g = "";
-      for (const n of ["ll", "wp", "bw"]) { const p = WPF.kw[n].filter(([t, w]) => w > 0.005 && t >= x0 - 18e5 && t <= x1 + 9e5); /* 23.10.2026: Stillstand ohne Nulllinie */ if (!p.length) continue;
+      for (const n of ["wp", "bw", "ll"]) {   // 03.12.2026 Nutzer: Rot/Gelb vor Blau (wie Dashboard-Reihenfolge), Blau blasser
+        const p = WPF.kw[n].filter(([t, w]) => w > 0.005 && t >= x0 - 18e5 && t <= x1 + 9e5); /* 23.10.2026: Stillstand ohne Nulllinie */ if (!p.length) continue;
         let dd = "", offen = false;
         for (let i = 0; i < p.length; i++) { const [t, w] = p[i], nx = i + 1 < p.length ? p[i + 1][0] : t + 9e5, lueck = i > 0 && t - p[i - 1][0] > 9e5 * 1.5;
           if (!offen || lueck) { if (offen) dd += `L${X(p[i - 1][0] + 9e5).toFixed(1)} ${YL(0)}Z`; dd += `M${X(t).toFixed(1)} ${YL(0)}`; offen = true; }
           dd += `L${X(t).toFixed(1)} ${YL(w).toFixed(1)}L${X(Math.min(nx, t + 9e5)).toFixed(1)} ${YL(w).toFixed(1)}`; }
         if (offen) dd += `L${X(p[p.length - 1][0] + 9e5).toFixed(1)} ${YL(0)}Z`;
-        g += `<path d="${dd}" fill="${FARBE[n]}" fill-opacity="0.45" stroke="${FARBE[n]}" stroke-width="1.2"/>`; }
+        g += `<path d="${dd}" fill="${FARBE[n]}" fill-opacity="${n === "wp" ? 0.35 : 0.75}" stroke="${FARBE[n]}" stroke-width="1.2"/>`; }
       return g; },
     oben: ({ X, YR, x0, x1 }) => { let g = "", p = "";
       for (const [t, l] of WPF.kum) { if (l == null) { p += " "; continue; } if (t < x0 - 864e5 || t > x1 + 864e5) continue; p += (p === "" || p.endsWith(" ") ? "M" : "L") + X(t).toFixed(1) + " " + YR(l).toFixed(1); }
@@ -1284,7 +1306,7 @@ const ZL = {
   zeitleiste: [["WP", ["wp"], ["#3b82f6"]], ["BWWP", ["bw", "hz"], ["#f87171", "#dc2626"], ["", " Heizstab"]], ["LLWP", ["ll"], ["#facc15"]]],
   zeitleiste2: [["Waschmaschine", ["wa"], ["#06b6d4"]], ["Trockner", ["tr"], ["#a855f7"]], ["Spülmaschine", ["sp"], ["#22c55e"]], ["Entfeuchter", ["en"], ["#f59e0b"]], ["Kochen/Backen", ["ko"], ["#ef4444"]]],
 };
-const zlEnde = {};            // Fensterende je Leiste (ms), null = live
+const zlEnde = {}, zlBreite = {}, zlBr = (id) => zlBreite[id] || 48 * 36e5;            // Fensterende je Leiste (ms), null = live
 let zlSeg = {};               // Kürzel → [[von, bis, läuft]]
 let zlLauf = [];              // [Kürzel, Start ms, Text] aus den Lauf-Protokollen (03.10.2026)
 const zlInfo = (c, a) => { const c2 = c === 'hz' ? 'bw' : c; const r = zlLauf.find((x) => x[0] === c2 && Math.abs(x[1] - a) <= 6 * 6e4); return r ? '\n' + r[2] : ''; };
@@ -1479,7 +1501,12 @@ function leiste(u, c) {
   doppel(u, () => { if (u.__raf) { cancelAnimationFrame(u.__raf); u.__raf = null; } u.__c.std(); }); }
 
 function zeichneZL(id) {
-  const Q = ZL[id], jetzt = Date.now(), ende = zlEnde[id] ?? jetzt, x0 = ende - 48 * 36e5;
+  const Q = ZL[id], jetzt = Date.now(), ende = zlEnde[id] ?? jetzt, x0 = ende - zlBr(id);
+  // 03.12.2026 Zeitwahl (Fensterbreite zlBreite, Ende zlEnde, Bereich 14 Tage bis jetzt)
+  { const lo = jetzt - 14 * 864e5, neu = (von, bis) => { zlBreite[id] = bis - von; zlEnde[id] = bis >= jetzt - 30 * 6e4 ? null : bis; const bj = $(id + "_jetzt"); if (bj) bj.hidden = zlEnde[id] === null; zeichneZL(id); };
+    zeitwahl($(id), { von: x0, bis: ende, lo, hi: jetzt, std: [jetzt - 48 * 36e5, jetzt], stdTxt: "48 h", heute: true,
+      knoepfe: [["24 h", jetzt - 864e5, jetzt], ["48 h", jetzt - 2 * 864e5, jetzt], ["7 Tage", jetzt - 7 * 864e5, jetzt], ["14 Tage", lo, jetzt]],
+      setze: neu, zuStd: () => neu(jetzt - 48 * 36e5, jetzt) }); }
   const svgEl = $(id), W = Math.max(Math.round(svgEl.getBoundingClientRect().width) || 1000, 300), schmal = W < 600;
   const H = 34, T = 48, hoehe = T + Q.length * (H + 10) + 26;
   svgEl.setAttribute("viewBox", `0 0 ${W} ${hoehe}`);
@@ -1526,11 +1553,11 @@ function zeichneZL(id) {
     if (!u.__zl) { u.__zl = true; let off = null;   // 30.09.2026: im Rahmen ziehen = verschieben, daneben tippen = dorthin springen
       const zeit = (ev) => { const r = u.getBoundingClientRect(), j2 = Date.now(), v0 = j2 - 14 * 864e5; return v0 + ((ev.clientX - r.left) / r.width * UW - 8) / (UW - 16) * (j2 - v0); };
       const setze = (e2) => { const j2 = Date.now(), erst = Math.min(...Object.values(zlSeg).flat().map((s) => s[0]), j2);
-        e2 = Math.min(Math.max(e2, j2 - 13 * 864e5, erst + 48 * 36e5), j2); zlEnde[id] = e2 >= j2 - 30 * 6e4 ? null : e2;
+        e2 = Math.min(Math.max(e2, j2 - 13 * 864e5, erst + zlBr(id)), j2); zlEnde[id] = e2 >= j2 - 30 * 6e4 ? null : e2;
         const b = $(id + "_jetzt"); if (b) b.hidden = zlEnde[id] === null;
         if (!u.__raf) u.__raf = requestAnimationFrame(() => { u.__raf = null; zeichneZL(id); }); };
       u.addEventListener("pointerdown", (ev) => { const tt = zeit(ev), e = zlEnde[id] ?? Date.now();
-        if (tt >= e - 48 * 36e5 && tt <= e) off = e - tt; else { off = 24 * 36e5; setze(tt + off); }
+        if (tt >= e - zlBr(id) && tt <= e) off = e - tt; else { off = 24 * 36e5; setze(tt + off); }
         try { u.setPointerCapture(ev.pointerId); } catch (e) {} });
       u.addEventListener("pointermove", (ev) => { if (off !== null) { const e = zlEnde[id] ?? Date.now(), n = zeit(ev) + off; if (Math.abs(n - e) > 6e4) setze(n); } });
       u.addEventListener("pointerup", () => { off = null; }); u.addEventListener("pointercancel", () => { off = null; });
@@ -1544,7 +1571,7 @@ function zeichneZL(id) {
     svgEl.addEventListener("pointermove", (ev) => { if (!dr) return; const dx = ev.clientX - dr.x; if (Math.abs(dx) > 5) dr.moved = true; if (!dr.moved) return;
       const breite = svgEl.getBoundingClientRect().width - 16, jetzt2 = Date.now();
       const erst = Math.min(...Object.values(zlSeg).flat().map((s) => s[0]), jetzt2);
-      const e2 = Math.min(Math.max(dr.ende - dx / breite * 48 * 36e5, erst + 48 * 36e5, jetzt2 - 14 * 864e5), jetzt2);
+      const e2 = Math.min(Math.max(dr.ende - dx / breite * zlBr(id), erst + zlBr(id), jetzt2 - 14 * 864e5), jetzt2);
       zlEnde[id] = e2 >= jetzt2 - 6e4 ? null : e2; const b = $(id + "_jetzt"); if (b) b.hidden = zlEnde[id] === null;
       if (!svgEl.__raf) svgEl.__raf = requestAnimationFrame(() => { svgEl.__raf = null; zeichneZL(id); }); });
     const aus = () => { dr = null; };
@@ -1652,7 +1679,10 @@ function zeigePrognose(d) {
   // Kurve (30.09.2026: blätterbar −4 … +7 Tage, Standard vorgestern … übermorgen; Ziehen im Feld / Tagesleiste darunter,
   // Doppelklick = Standard). Messwerte durchgezogen, Prognosen ab jetzt kräftig gestrichelt, Vergangenheit blass.
   window.__progD = d;
-  const W = 1000, H = 330, L = 44, R = 956, T = 30, B = 290;   // T 12 → 30 (28.11.2026: Platz für Sonnenbogen)
+  // 03.12.2026: Breite = echte Pixel wie Fenster-Grafiken (am Desktop sonst hochskaliert), schmal weiter 1000
+  const pk = $("progkurve"), W = Math.max(Math.round(pk.getBoundingClientRect().width) || 1000, 1000), H = 330, L = 44, R = W - 44, T = 30, B = 290;   // T 12 → 30 (28.11.2026: Platz für Sonnenbogen)
+  pk.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  if (!window.__progRs) { window.__progRs = true; let w0 = W; addEventListener("resize", () => { const w = Math.round(pk.getBoundingClientRect().width); if (Math.abs(w - w0) > 20 && window.__progD) { w0 = w; zeigePrognose(window.__progD); } }); }
   const t0 = new Date(); t0.setHours(0, 0, 0, 0);
   const LO = tagPlus(t0.getTime(), -4), HI = tagPlus(t0.getTime(), 8), FEN = 5 * 864e5;
   if (!window.__progWin) window.__progWin = { std: true, von: 0, breite: FEN };
@@ -1663,6 +1693,11 @@ function zeigePrognose(d) {
   const BR = window.__progWin.std ? (HOCH.matches ? 2 * 864e5 : FEN) : Math.min(Math.max(window.__progWin.breite || FEN, 12 * 36e5), HI - LO);
   let x0 = window.__progWin.std ? t0.getTime() - (HOCH.matches ? 0 : 2 * 864e5) : window.__progWin.von;
   x0 = Math.min(Math.max(x0, LO), HI - BR); const x1 = x0 + BR; window.__progX = [x0, x1];
+  { const h0d = t0.getTime(), sa = HOCH.matches ? h0d : tagPlus(h0d, -2), sb = sa + (HOCH.matches ? 2 : 5) * 864e5;   // 03.12.2026 Zeitwahl
+    const neu = (von, bis) => { window.__progWin = { std: false, von, breite: bis - von }; zeigePrognose(window.__progD); };
+    zeitwahl($("progkurve"), { von: x0, bis: x1, lo: LO, hi: HI, std: [sa, sb], stdTxt: HOCH.matches ? "heute + morgen" : "5 Tage",
+      knoepfe: [["heute + morgen", h0d, tagPlus(h0d, 2)], ["5 Tage", tagPlus(h0d, -2), tagPlus(h0d, 3)], ["alle 12 Tage", LO, HI]],
+      setze: neu, zuStd: () => { window.__progWin = { std: true, von: 0, breite: FEN }; zeigePrognose(window.__progD); } }); }
   const X = (t) => L + (t - x0) / (x1 - x0) * (R - L);
   const halb = 18e5, jetzt = Date.now(), h0 = Math.floor(jetzt / 36e5) * 36e5;
   const fp = pr.filter((p) => p[0] + halb >= x0 - 36e5 && p[0] + halb <= x1 + 36e5);
@@ -1797,7 +1832,7 @@ function zeigePrognose(d) {
     let dr = null;
     el.addEventListener("pointerdown", (ev) => { const [a, b] = window.__progX; dr = { x: ev.clientX, von: a, br: b - a, moved: false }; });
     el.addEventListener("pointermove", (ev) => { if (!dr) return; const dx = ev.clientX - dr.x; if (Math.abs(dx) > 5) dr.moved = true; if (!dr.moved) return;
-      const r = el.getBoundingClientRect(), pw = r.width * (956 - 44) / 1000;
+      const r = el.getBoundingClientRect(), vb = el.viewBox.baseVal.width || 1000, pw = r.width * (vb - 88) / vb;
       window.__progWin = { std: false, von: dr.von - dx / pw * dr.br, breite: dr.br };
       if (!el.__raf) el.__raf = requestAnimationFrame(() => { el.__raf = null; zeigePrognose(window.__progD); }); });
     const ende = () => { dr = null; };
@@ -1807,9 +1842,23 @@ function zeigePrognose(d) {
 
 // ---------- Temperaturen innen/außen + Vorhersage, vorgestern bis übermorgen ----------
 function zeigeTemperaturen(d) {
-  const pi = (d.pi || []).filter((p) => p.length >= 6), wt = d.wt || [];
-  const L = 44, R = 956, T = 26, B = 260;
-  const t0 = new Date(); t0.setHours(0, 0, 0, 0); const x0 = t0.getTime() - 2 * 864e5, x1 = x0 + 5 * 864e5;
+  let pi = (d.pi || []).filter((p) => p.length >= 6); const wt = d.wt || [];
+  // 03.12.2026 (Nutzer): Zeitwahl bis 30 Tage – ältere Stunden aus TEMP_LANG [[t, außen, innen]] (heizung.json tp), d.pi hat nur 96 h
+  if (TEMP_LANG.length) { const p0 = pi.length ? pi[0][0] : Infinity; pi = TEMP_LANG.filter((q) => q[0] < p0).map((q) => [q[0], null, null, null, q[1], q[2]]).concat(pi); }
+  // 03.12.2026 (Nutzer: „Kachel zu groß im Vergleich“): Breite = echte Pixel wie die Fenster-Grafiken (am Desktop sonst ×1,9 hochskaliert), schmal weiter 1000
+  const el0 = $("tempkurve"), W = Math.max(Math.round(el0.getBoundingClientRect().width) || 1000, 1000);
+  el0.setAttribute("viewBox", `0 0 ${W} 300`);
+  if (!window.__tempRs) { window.__tempRs = true; let w0 = W; addEventListener("resize", () => { const w = Math.round(el0.getBoundingClientRect().width); if (Math.abs(w - w0) > 20 && window.__tempD) { w0 = w; zeigeTemperaturen(window.__tempD); } }); }
+  window.__tempD = d;
+  const L = 44, R = W - 44, T = 26, B = 260;
+  const t0 = new Date(); t0.setHours(0, 0, 0, 0); const h0 = t0.getTime(), HI = tagPlus(h0, 3), LO = Math.min(tagPlus(h0, -2), pi.length ? tagPlus(new Date(pi[0][0]).setHours(0, 0, 0, 0), 1) : h0);
+  const sa = tagPlus(h0, -2), w0 = window.__tempWin || { std: true };
+  let x0 = w0.std ? sa : Math.max(LO, w0.von), x1 = w0.std ? HI : Math.min(HI, w0.bis); if (x1 - x0 < 864e5) x1 = x0 + 864e5;
+  const neu = (von, bis) => { window.__tempWin = { std: false, von, bis }; zeigeTemperaturen(window.__tempD); };
+  zeitwahl(el0, { von: x0, bis: x1, lo: LO, hi: HI, std: [sa, HI], stdTxt: "5 Tage",
+    knoepfe: [["48 h", tagPlus(h0, -1), tagPlus(h0, 1)], ["5 Tage", sa, HI], ["14 Tage", tagPlus(h0, -11), HI], ["30 Tage", tagPlus(h0, -27), HI]].filter((k) => k[1] >= LO - 6e4 || k[0] === "5 Tage"),
+    setze: neu, zuStd: () => { window.__tempWin = { std: true }; zeigeTemperaturen(window.__tempD); } });
+  const nTage = Math.round((x1 - x0) / 864e5);
   const X = (t) => L + (t - x0) / (x1 - x0) * (R - L), halb = 18e5;
   const ip = pi.filter((p) => p[0] + halb >= x0 && p[0] + halb <= x1);
   const jetzt = Date.now();
@@ -1832,10 +1881,11 @@ function zeigeTemperaturen(d) {
       + `<text x="${L - 6}" y="${Y(v) + 4}" fill="#9ca3af" font-size="12" text-anchor="end">${v}</text>`;
   svg += `<text x="${L - 6}" y="${T - 12}" fill="#9ca3af" font-size="11" text-anchor="end">°C</text>`;
   const tage = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
-  for (let i = 0; i <= 5; i++) {
-    const t = x0 + i * 864e5, dt = new Date(t);
-    svg += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${B}" stroke="#4b5563"/>`;
-    if (i < 5) svg += `<text x="${X(t + 432e5)}" y="${B + 22}" fill="#9ca3af" font-size="13" text-anchor="middle">${tage[dt.getDay()]} ${dt.getDate()}.${dt.getMonth() + 1}.</text>`;
+  const jeN = Math.max(1, Math.ceil(nTage * 90 / (R - L)));   // Beschriftung nur jeden n-ten Tag, wenn eng
+  for (let i = 0, t = x0; t <= x1 + 6e4; i++, t = tagPlus(x0, i)) {
+    const dt = new Date(t);
+    svg += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${B}" stroke="#4b5563"${nTage > 10 ? ' stroke-opacity=".5"' : ""}/>`;
+    if (t < x1 && i % jeN === 0) svg += `<text x="${X(t + 432e5)}" y="${B + 22}" fill="#9ca3af" font-size="13" text-anchor="middle">${tage[dt.getDay()]} ${dt.getDate()}.${dt.getMonth() + 1}.</text>`;
   }
   if (ip.length) {
     const au = ip.map((p) => [X(p[0] + halb), Y(p[4])]);
@@ -1843,7 +1893,7 @@ function zeigeTemperaturen(d) {
       + `<path d="${linie(au)}" fill="none" stroke="#3b82f6" stroke-width="2.2"/>`;
   }
   if (fp.length) svg += `<path d="${linie(fp.map((p) => [X(p[0]), Y(p[1])]))}" fill="none" stroke="#93c5fd" stroke-width="2.2" stroke-dasharray="7 5"/>`;
-  if (ip.length) svg += `<path d="${linie(ip.map((p) => [X(p[0] + halb), Y(p[5])]))}" fill="none" stroke="#ef4444" stroke-width="2.5"/>`;
+  if (ip.length) svg += `<path d="${linie(ip.filter((p) => p[5] != null).map((p) => [X(p[0] + halb), Y(p[5])]))}" fill="none" stroke="#ef4444" stroke-width="2.5"/>`;
   if (jetzt > x0 && jetzt < x1) svg += `<line x1="${X(jetzt)}" x2="${X(jetzt)}" y1="${T}" y2="${B}" stroke="#9ca3af" stroke-dasharray="4 4"/>`;
   if (lo < 0) svg += `<line x1="${L}" x2="${R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#d4d4d8" stroke-width="1.5"/>`;
   // aktueller Außenwert (OAT) als Punkt am Ende der Außen-Kurve
@@ -1913,6 +1963,27 @@ function zeigeKueche() {
   el._kT = KUECHE.t;
 }
 
+
+// 03.12.2026 (Nutzer, Website aufräumen): „Wärme erwartet gegen gebraucht“ – gleiche Karte wie Dashboard (lib/vgs_waerme_k.js, nurTage).
+// hass-Ersatz: Tageswerte aus tage.json (w_hk = HK-Wärmezähler, klima_betrieb_heute = Daikin-Strom, t_aussen = Tagesmittel außen), k/COP/Soll aus sensor.waerme_je_k.
+const WK_ID = { "sensor.hk_warmezahler": ["w_hk", "change"], "sensor.klima_betrieb_heute": ["klima_betrieb_heute", "change"], "sensor.cmi_t_aussen": ["t_aussen", "mean"] };
+function zeigeWaermeK(s, a) {
+  const el = $("wk_k"); if (!el || !customElements.get("vgs-waerme-k-card") || !Object.keys(TL).length) return;
+  const wk = HEIZUNG && HEIZUNG.wk && HEIZUNG.wk.k != null ? HEIZUNG.wk : null; if (!wk) return;   // sensor.waerme_je_k aus heizung.json
+  const TD = new Map((HEIZUNG.td || []).map((q) => [q[0], q[1]]));   // Raum-Tagesmittel (cmi_t_raum) – nicht in tage.json
+  const callWS = async (m) => {
+    const r = {}; if (m.period !== "day") return r;
+    const heute = new Date().toLocaleDateString("sv-SE");
+    if (m.statistic_ids && m.statistic_ids.includes("sensor.cmi_t_raum")) r["sensor.cmi_t_raum"] = [...TD.keys()].filter((d) => d < heute).map((d) => ({ start: new Date(d + "T00:00:00").getTime(), mean: TD.get(d) }));
+    for (const id of m.statistic_ids || []) { const q = WK_ID[id]; if (!q) continue;
+      r[id] = Object.keys(TL).sort().filter((d) => d < heute && TL[d][q[0]] != null).map((d) => ({ start: new Date(d + "T00:00:00").getTime(), [q[1]]: TL[d][q[0]] })); }
+    return r;
+  };
+  if (!el._c) el.setConfig({ nurTage: true });
+  if (el._tlN !== Object.keys(TL).length + "|" + TD.size) { el._tlN = Object.keys(TL).length + "|" + TD.size; el._geladen = 0; }
+  el.hass = { states: { "sensor.waerme_je_k": { state: String(wk.k), attributes: wk } }, callWS };
+}
+
 // ---------- Laden ----------
 // 22.10.2026 (Nutzer): „Früher ↔ heute“ wie im Reiter Wärme. Torten = gleiche Karte (lib/vgs_ring.js, Konfiguration = Kopie aus dem Dashboard),
 // Tabelle = in HA fertig gerendertes Markdown (sensor.frueher_heute_vergleich, Attribut md → verlauf.json fv.md) → hier nur Tabelle/Fett/Absätze umsetzen.
@@ -1947,94 +2018,6 @@ function schallTip(g, mz) {
     + `Haustür Nachbarhaus · 3,5 m: ${dz(g + 9.1)} dB(A) ${l("(zählt nicht)")}<br>Schlafzimmer Nachbarhaus · 14 m: &lt; ${dz(g - 2.9)} dB(A)<br>`
     + l(`Geschätzt aus Verdichterleistung + Herstellertabelle${mz > 0 ? ` · ${dz(mz)} eigene Messungen` : ""}. Maßgeblich (TA Lärm): vor dem nächsten Wohn-/Schlafraumfenster.`); }
 
-// WP-Geräusch (23.10.2026, Nutzer: „Fakten pro WP“): jetzt (aus sensor.wp_schall_gegenueber, andere Orte per −20·log(Abstand)),
-// Nächte 22–6 Uhr als Säulen (verlauf.json ws.n = [Datum, max, typisch, Minuten > 35, Laufzeit]). Keine Hausnummern/Namen.
-function zeigeSchall(s, v) {
-  // 16.11.2026 (Nutzer: Rechnung reicht, Messen zu aufwendig – „Website so wie Desktop“): nur noch Zeile + Nacht-Säulen,
-  // Linie „volle Leistung 33“ (Wolf 100 % = 58 dB(A) Schallleistung → 33 dB(A) gegenüber), keine Jetzt-Tabelle/Messstand mehr.
-  const box = $("ws_box"); if (!box) return;
-  const ws = (v && v.ws) || {}, n = (ws.n || []).slice(-30), dz = (x) => zahl(x, 1);
-  const tg = (d) => d.slice(8, 10) + "." + d.slice(5, 7) + ".";
-  let html = `<p style="color:var(--leise);font-size:13px;margin:0 0 6px">Häuser gegenüber, gerechnet aus der Verdichterleistung (Herstellertabelle + Abstand). `
-    + (n.length ? `Lauteste Minute der letzten ${n.length} Nächte <b style="color:var(--text)">${dz(Math.max(...n.map((x) => x[1])))} dB(A)</b> · ` : "")
-    + `auch bei voller Verdichterleistung höchstens <b style="color:var(--text)">33 dB(A)</b> · Grenzwert nachts <b style="color:var(--text)">35 dB(A)</b></p>`;
-  if (n.length) {
-    // 19.11.2026 (Nutzer: „dem Desktop anpassen“): volle Kartenbreite wie „Wer hilft der WP?“ (vorher max. 760 px)
-    const W = Math.round(Math.max(300, Math.min(1400, box.clientWidth || 600))), H = W > 900 ? 220 : 170, L = 28, R = 6, T = 10, B = 24, y0 = 10, y1 = 40, bw = (W - L - R) / n.length;
-    const Y = (x) => T + (y1 - Math.max(y0, Math.min(y1, x))) / (y1 - y0) * (H - T - B);
-    let sv = "";
-    for (const y of [10, 20, 30, 40]) sv += `<line x1="${L}" x2="${W - R}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--rand)"/><text x="${L - 4}" y="${Y(y) + 4}" text-anchor="end">${y}</text>`;
-    n.forEach((x, i) => { const xl = L + i * bw;
-      sv += `<rect x="${(xl + bw * 0.15).toFixed(1)}" y="${Y(x[1]).toFixed(1)}" width="${(bw * 0.7).toFixed(1)}" height="${(Y(y0) - Y(x[1])).toFixed(1)}" fill="#38bdf8" data-tip="${tg(x[0])} 22–6 Uhr<br>lauteste Minute ${dz(x[1])} dB(A)<br>typisch ${dz(x[2])} dB(A) · WP ${zahl(x[4] / 60, 1)} h"/>`;
-      if (i % Math.ceil(n.length / 8) === 0) sv += `<text x="${(xl + bw / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${tg(x[0])}</text>`; });
-    sv += `<polyline points="${n.map((x, i) => `${(L + i * bw + bw / 2).toFixed(1)},${Y(x[2]).toFixed(1)}`).join(" ")}" fill="none" stroke="#1d4ed8" stroke-width="3" style="pointer-events:none"/>`;
-    sv += `<line x1="${L}" x2="${W - R}" y1="${Y(33)}" y2="${Y(33)}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${L + 4}" y="${Y(33) + 13}" fill="#f59e0b">volle Leistung 33</text>`;
-    sv += `<line x1="${L}" x2="${W - R}" y1="${Y(35)}" y2="${Y(35)}" stroke="#ef4444" stroke-width="2"/><text x="${W - R}" y="${Y(35) - 4}" text-anchor="end" fill="#ef4444">Grenzwert nachts 35</text>`;
-    html += `<div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;display:block;font:11px sans-serif;fill:var(--leise)">${sv}</svg></div>`
-      + `<p style="color:var(--leise);font-size:12.5px;margin-top:2px"><span style="color:#38bdf8">■</span> lauteste Minute je Nacht · <span style="color:#1d4ed8">━</span> typisch (Mittel im Lauf) · <span style="color:#f59e0b">┅</span> volle Verdichterleistung · <span style="color:#ef4444">━</span> Grenzwert nachts (reines Wohngebiet, TA Lärm)</p>`;
-  }
-  if (box.__h !== html) { box.__h = html; box.innerHTML = html; }
-}
-
-// 13.11.2026 (Nutzer): „Wer hilft der WP?“ je Tag – Minuten WP am Anschlag (blau), Daikin Regel (gelb) / von Hand (hellgelb),
-// WP-Heizstab im Heizbetrieb (rot), Außen-Tiefstwert als Linie (rechte Achse). Daten verlauf.json wh {h: heute, t: Tage} (waermehilfe.yaml).
-// 14.11.2026 (Nutzer): jede Minute zählt nur einmal (Heizstab > Daikin > WP allein) → Säulenhöhe = echte Stunden; ub = Daikin + WP trotzdem am Anschlag.
-function zeigeWerHilft(v) {
-  const box = $("wh_box"); if (!box) return;
-  const wh = (v && v.wh) || {}, L = [...(wh.t || [])]; if (wh.h && wh.h.d) L.unshift(wh.h);
-  // 02.12.2026 Einheitliche Zeitwahl: 7 Tage · 14 Tage · alles (Standard alles, je Gerät gemerkt) – gleich wie vgs_werhilft.js
-  let wa = 0; try { const w = localStorage.getItem("vgsWerHilft"); wa = w == null ? 0 : +w; } catch (e) { /* ohne Speicher */ }
-  const n = L.filter((x) => x && x.d).sort((a, b) => a.d < b.d ? -1 : 1).slice(-31).slice(-(wa || 31));
-  if (!n.length) { box.innerHTML = '<p style="color:var(--leise)">Noch keine Daten.</p>'; return; }
-  const W = Math.round(Math.max(300, Math.min(1400, box.clientWidth || 600))), H = 230, Lr = 34, R = 34, T = 20, B = 24, bw = (W - Lr - R) / n.length;
-  const mx = Math.max(120, ...n.map((x) => (x.gr || 0) + (x.da || 0) + (x.dh || 0) + (x.hs || 0)));
-  const sch = [60, 120, 180, 240, 360].find((k) => Math.ceil(mx / k) <= 5) || 360, top = Math.ceil(mx / sch) * sch, Y = (m) => T + (1 - m / top) * (H - T - B), Yt = (t) => T + (1 - (t + 8) / 20) * (H - T - B);
-  const tg = (d) => d.slice(8, 10) + "." + d.slice(5, 7) + ".", hm = (m) => m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min` : `${m} min`;
-  let sv = "";
-  for (let y = 0; y <= top; y += sch) sv += `<line x1="${Lr}" x2="${W - R}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--rand)"/><text x="${Lr - 4}" y="${Y(y) + 4}" text-anchor="end">${y ? zahl(y / 60) + " h" : "0"}</text>`;
-    sv += `<text x="${Lr - 4}" y="9" text-anchor="end" style="font-size:10px">Dauer</text><text x="${W - R + 4}" y="9" style="font-size:10px">außen</text>`;   // 13.11.2026 Nutzer: Achsen klarer – Stunden statt Minuten + Achsentitel
-  for (const t of [-8, 0, 12]) sv += `<text x="${W - R + 4}" y="${Yt(t) + 4}">${t}°</text>`;
-  sv += `<line x1="${Lr}" x2="${W - R}" y1="${Yt(0)}" y2="${Yt(0)}" stroke="#60a5fa" stroke-dasharray="3 4" opacity=".6"/>`;
-  // 14.11.2026 (Nutzer): Stapel von unten: WP allein (blau) · WP am Anschlag + Daikin (schraffiert blau/gelb, Hand blau/hellgelb) · Daikin, WP unter Limit (gelb/hellgelb) · Heizstab (rot)
-  // Höhe je Teil = Y(0) − Y(m) (vorher y0 − Y(m) → obere Teile zu kurz, Heizstab negativ). Selbstprüfung → box.dataset.pruef (UI-Check). Gleich wie vgs_werhilft.js.
-  const heuteD = new Date().toISOString().slice(0, 10), pf = [], bisher = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
-  sv += `<defs><pattern id="whr" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#eab308"/><rect width="3" height="6" fill="#3b82f6"/></pattern>`
-    + `<pattern id="whh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fde68a"/><rect width="3" height="6" fill="#3b82f6"/></pattern></defs>`;
-  n.forEach((x, i) => { const xl = Lr + i * bw; let y0 = Y(0);
-    const ub = x.ub || 0, uh = x.uh || 0, teile = [
-      [x.hs || 0, "#ef4444", "Heizstab (WP am Anschlag)"],
-      [x.gr || 0, "#3b82f6", "WP am Anschlag allein"],
-      [ub - uh, "url(#whr)", "WP am Anschlag + Daikin (Regel)"],
-      [uh, "url(#whh)", "WP am Anschlag + Daikin (von Hand)"],
-      [(x.da || 0) - (ub - uh), "#eab308", "Daikin (Regel), WP unter Limit"],
-      [(x.dh || 0) - uh, "#fde68a", "Daikin (von Hand), WP unter Limit"]];   // 14.11.2026 (Nutzer): Heizstab unten – rot+blau+schraffiert = WP am Anschlag, schraffiert+gelb = Daikin
-
-    const ges = teile.reduce((a, t) => a + t[0], 0); let summe = 0;
-    const sw = (c) => c.startsWith("url") ? `<svg width="10" height="10" style="vertical-align:-1px"><rect width="10" height="10" fill="${c}"/></svg>` : `<span style="color:${c}">■</span>`;
-    const tip = escH(`<b>${tg(x.d)}</b>${x.ta != null ? ` · außen tiefst ${zahl(x.ta, 1)} °C` : ""}`
-      + `<br><b>am Limit oder mit Hilfe: ${hm(ges)}</b> von ${x.d === heuteD ? "bisher " + hm(bisher()) : "24 h"}`
-      + [...teile].reverse().filter((t) => t[0] > 0).map((t) => `<br>${sw(t[1])} ${t[2]}: ${hm(t[0])}`).join("")).replace(/"/g, "&quot;");
-    for (const [m, c] of teile) { if (m < 0) pf.push(`${x.d} Teil < 0`); if (m <= 0) continue; const h = Y(0) - Y(m); summe += h;
-      sv += `<rect x="${(xl + bw * 0.12).toFixed(1)}" y="${(y0 - h).toFixed(1)}" width="${(bw * 0.76).toFixed(1)}" height="${h.toFixed(1)}" fill="${c}" data-tip="${tip}"/>`; y0 -= h; }
-    if (Math.abs(summe - (Y(0) - Y(ges))) > 0.5) pf.push(`${x.d} Höhe ≠ Summe`); if (ges > 1440) pf.push(`${x.d} > 24 h`);
-    sv += `<rect x="${xl.toFixed(1)}" y="${T}" width="${bw.toFixed(1)}" height="${H - T - B}" fill="transparent" data-tip="${tip}"/>`;
-    if (i % Math.ceil(n.length / 8) === 0) sv += `<text x="${(xl + bw / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${tg(x.d)}</text>`; });
-  // 13.11.2026 (Nutzer): weißer Strich = Daikin-Regel aktiv seit 04.11.2026 ca. 10:45 (daikin_regel.yaml)
-  const ri = n.findIndex((x) => x.d === '2026-11-04'); if (ri >= 0) { const xr = (Lr + (ri + 10.75 / 24) * bw).toFixed(1);
-    sv += `<line x1="${xr}" x2="${xr}" y1="${T - 2}" y2="${Y(0)}" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 3" style="pointer-events:none"/><text x="${(+xr + 4).toFixed(1)}" y="${T + 8}" style="font-size:10px;fill:#fff;pointer-events:none">Regel ab 04.11.</text>`; }
-  const p = n.map((x, i) => x.ta == null ? null : `${(Lr + i * bw + bw / 2).toFixed(1)},${Yt(x.ta).toFixed(1)}`).filter(Boolean);
-  sv += `<polyline points="${p.join(" ")}" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 3" style="pointer-events:none"/>`;
-  sv += n.map((x, i) => x.ta == null ? "" : `<circle cx="${(Lr + i * bw + bw / 2).toFixed(1)}" cy="${Yt(x.ta).toFixed(1)}" r="2.6" fill="${x.ta < 0 ? "#60a5fa" : "#cbd5e1"}" style="pointer-events:none"/>`).join("");
-  const sum = (k) => n.reduce((a, x) => a + (x[k] || 0), 0);
-  const wt = (d) => ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][new Date(d + "T12:00").getDay()], d0 = n[0].d, d1 = n[n.length - 1].d;
-  const zw = `<div class="zw">${[[7, "7 Tage"], [14, "14 Tage"], [0, "alles"]].map(([k, t]) => `<button data-w="${k}" aria-pressed="${k === wa}">${t}</button>`).join("")}<span class="zt">${wt(d0)} ${tg(d0)} – ${d1 === heuteD ? "heute" : wt(d1) + " " + tg(d1)}</span></div>`;
-  const html = zw + `<div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;display:block;font:11px sans-serif;fill:var(--leise)">${sv}</svg></div>`
-    + `<p style="color:var(--leise);font-size:12.5px;margin-top:2px"><span style="color:#ef4444">■</span> Heizstab · <span style="color:#3b82f6">■</span> WP am Anschlag allein · <svg width="10" height="10" style="vertical-align:-1px"><rect width="10" height="10" fill="url(#whr)"/></svg> WP am Anschlag + Daikin · <span style="color:#eab308">■</span> Daikin, WP unter Limit (hell = von Hand) · <span style="color:#cbd5e1">┅</span> außen Tiefstwert (rechte Achse, °C) · Säule = Stunden am Limit oder mit Hilfe, jede Minute einmal</p>`
-    + `<p style="color:var(--leise);font-size:12.5px">${n.length} Tage: WP am Anschlag allein ${hm(sum("gr"))} · WP am Anschlag + Daikin ${hm(sum("ub"))} · Daikin, WP unter Limit ${hm(sum("da") + sum("dh") - sum("ub"))} · Heizstab ${hm(sum("hs"))}. Läuft die WP an ihrer Leistungsgrenze, springt die Daikin im Wintergarten ein. Der WP-Heizstab ist erst unter −2 °C außen freigegeben.</p>`;
-  if (box.__h !== html) { box.__h = html; box.innerHTML = html;
-    box.querySelectorAll(".zw button").forEach((bt) => bt.addEventListener("click", () => { try { localStorage.setItem("vgsWerHilft", bt.dataset.w); } catch (e) { /* ohne Speicher */ } zeigeWerHilft(v); })); }
-  box.dataset.pruef = pf.length ? pf.join("; ") : "ok"; if (pf.length) console.warn("werhilft Prüfung:", pf);
-}
 
 // 15.11.2026 (Nutzer: „eine Grafik für die BWWP, Leistung mit rein“): dieselbe Karte wie im Dashboard (lib/vgs_bwwp_temp.js v3) –
 // hass aus verlauf.json: bw (SQL sensor.bwwp_temp_verlauf: bt [Block, T2, WW, W BWWP, W Heizstab], bn), ns.g.bwwp (Start-Schwelle), ns.s (UVR-Sollwerte).
@@ -2046,13 +2029,19 @@ function zeigeWaermeKosten(v) {
   el.hass = { states: { "sensor.waerme_kosten": { last_updated: JSON.stringify(v.wk), attributes: v.wk } } };
 }
 
-function zeigeBwwpTemp(v) {
-  const el = $("bwt_karte"); if (!el || !el.setConfig || !v || !v.bw) return;
+function zeigeBwwpTemp(v, hz) {
+  const el = $("bwt_karte"), bw = (hz && hz.bw && (hz.bw.bt || []).length) ? hz.bw : v && v.bw; if (!el || !el.setConfig || !bw) return;
   if (!el.__cfg) { el.setConfig({}); el.__cfg = true; }
-  const ns = v.ns || {}, ss = ns.s || {}, st = { "sensor.bwwp_temp_verlauf": { last_updated: String((v.bw.bt || []).length) + JSON.stringify((v.bw.bt || []).slice(-1)), attributes: v.bw },
+  const ns = (v && v.ns) || {}, ss = ns.s || {}, st = { "sensor.bwwp_temp_verlauf": { last_updated: String((bw.bt || []).length) + JSON.stringify((bw.bt || []).slice(-1)), attributes: bw },
     "sensor.naechster_start": { last_updated: JSON.stringify((ns.g || {}).bwwp || {}), attributes: { geraete: ns.g || {} } } };
   for (const e of ["input_number.uvr_ww_soll", "input_number.uvr_ww_diff_aus", "input_number.uvr_ww_diff_ein", "input_number.bwwp_soll_et"]) st[e] = { state: ss[e], last_updated: String(ss[e]) };
-  el.hass = { states: st };
+  // 03.12.2026 Zeitwahl 24 h/48 h/7 Tage: Karte lädt Langzeitdaten per callWS → Ersatz aus denselben 7 Tagen (bt [Block 10 min, T2, WW, W, W Heizstab], bn [l/h/b, t, an])
+  const STAT = ["sensor.cmi_bwwp_mitte", "sensor.cmi_t_warmwasser", "sensor.keller_bwwp_shelly_leistung", "sensor.bwwp_heizstab_leistung"],
+    SIG = { "binary_sensor.cmi_anforderung_wp_ww_ladung": "l", "binary_sensor.wp_heizstab": "h", "binary_sensor.bwwp_lauft": "b" };
+  const callWS = hz && hz.bw ? async (m) => { const r = {};
+    if (m.type === "recorder/statistics_during_period") { for (const i of m.statistic_ids) { const k = STAT.indexOf(i); r[i] = (bw.bt || []).filter((q) => q[k + 1] != null).map((q) => ({ start: q[0] * 6e5, mean: q[k + 1] })); } return r; }
+    for (const i of m.entity_ids || []) r[i] = (bw.bn || []).filter((q) => q[0] === SIG[i]).map((q) => ({ s: q[2] ? "on" : "off", lu: q[1] })); return r; } : undefined;
+  el.hass = callWS ? { states: st, callWS } : { states: st };
 }
 
 function zeigeFrueher(v, s = {}) {
@@ -2063,21 +2052,14 @@ function zeigeFrueher(v, s = {}) {
   const t = $("frueher_tab"); if (t && fv.md && t.__md !== fv.md) { t.__md = fv.md; t.innerHTML = mdHtml(fv.md); }
   const fw = (v && v.fw) || {};
   const hk = { states: { "sensor.web_texte_warme": { state: "", attributes: { kpi: fw.kpi, punkte: fw.punkte } } } };
-  for (const [id, teil] of [["kz_start", "start"], ["kz_kacheln", "kacheln"], ["kz_faktor", "faktor"], ["kz_punkte", "punkte"]]) { const el = $(id); if (!el || !el.setConfig || !(teil === "punkte" ? fw.punkte : fw.kpi)) continue;
+  for (const [id, teil] of [["kz_start", "start"], ["kz_punkte", "punkte"]]) { const el = $(id); if (!el || !el.setConfig || !(teil === "punkte" ? fw.punkte : fw.kpi)) continue;
     if (!el._c) el.setConfig({ teil });
     el.hass = teil === "start" ? { states: { ...hk.states, ...Object.fromEntries(["sensor.ht_wohnzimmer_temperatur", "sensor.cmi_t_aussen"].filter((e) => s[e] !== undefined && s[e] !== null).map((e) => [e, { state: String(s[e]) }])) } } : hk; }   // 12.11.2026: Startkachel zeigt Raum/außen live (data.json s)
-  for (const [id, md] of [["gas_tab", fw.gas], ["az_tab", fw.az], ["bwwp_tab", fw.bwwp]]) { const el = $(id); if (el && md && el.__md !== md) { el.__md = md; el.innerHTML = mdHtml(md); } } }
+  for (const [id, md] of [["gas_tab", fw.gas]]) { const el = $(id); if (el && md && el.__md !== md) { el.__md = md; el.innerHTML = mdHtml(md); } } }
 
-// 16.11.2026 (Nutzer): „Heizung – Wer braucht, wer liefert? · 48 h“ – gleiche Karte wie im Dashboard (lib/vgs_heizbedarf.js),
-// Daten aus der eigenen Gist-Datei heizung.json (HA alle 10 min, SQL sensor.heizung_bedarf_verlauf: d, bn)
-let HEIZUNG = null, HEIZUNG_T = 0;
-function zeigeHeizbedarf(hz) {
-  const el = $("hb_karte"); if (!el || !el.setConfig || !hz || !hz.d) return;
-  if (!el.__cfg) { el.setConfig({}); el.__cfg = true; }
-  el.hass = { states: { "sensor.heizung_bedarf_verlauf": { last_updated: String(hz.t), attributes: { d: hz.d, bn: hz.bn || [] } } } };
-}
-
-let VERLAUF = null, VERLAUF_T = 0, TAGE = null, TAGE_T = 0;
+// 03.12.2026 (Website aufräumen): heizung.json (HA alle 10 min) = bw BWWP 7 Tage, tp Temperaturen 31 Tage stündlich [Unix-h, außen, Raum],
+// td Raum-Tagesmittel [Datum, °C], wk sensor.waerme_je_k; tage.json fährt im selben PATCH mit
+let VERLAUF = null, VERLAUF_T = 0, TAGE = null, TAGE_T = 0, TEMP_LANG = [], HEIZUNG = null, HEIZUNG_T = 0;
 async function holen() {
   try {
     const r = await fetch(DATEN + "?t=" + Date.now(), { cache: "no-store" });
@@ -2088,6 +2070,9 @@ async function holen() {
     if (!TAGE || Date.now() - TAGE_T > 24e4) try {
       TAGE = await (await fetch(DATEN.replace("data.json", "tage.json") + "?t=" + Date.now(), { cache: "no-store" })).json(); TAGE_T = Date.now(); } catch (e) {}
     tlSetzen(TAGE && TAGE.tl ? TAGE : VERLAUF);
+    if (!HEIZUNG || Date.now() - HEIZUNG_T > 24e4) try {
+      HEIZUNG = await (await fetch(DATEN.replace("data.json", "heizung.json") + "?t=" + Date.now(), { cache: "no-store" })).json(); HEIZUNG_T = Date.now();
+      TEMP_LANG = (HEIZUNG.tp || []).map((q) => [q[0] * 36e5, q[1], q[2]]); } catch (e) {}
     try { KUECHE = await (await fetch(DATEN.replace("data.json", "kueche.json") + "?t=" + Date.now(), { cache: "no-store" })).json(); zeigeKueche(); } catch (e) { console.warn("kueche", e); }
     const s = d.s || {}, a = d.a || {};
     // 18.11.2026: + ns.s aus verlauf.json (Zonen-Schalter WZ/WiGa für RL „zu“)
@@ -2098,12 +2083,8 @@ async function holen() {
     try { zeigeWpFenster(d, VERLAUF); for (const id of Object.keys(ZL)) if ($(id)) zeichneZL(id); } catch (e) { console.warn("wpf", e); }   // Zeitleiste neu: LLWP-kWh brauchen WPF (18.10.2026)
     try { zeigeSchwellen(d, VERLAUF); } catch (e) { console.warn("schwellen", e); }
     try { zeigeFrueher(VERLAUF, s); } catch (e) { console.warn("frueher", e); }
-    try { zeigeSchall(s, VERLAUF); } catch (e) { console.warn("schall", e); }
-    try { zeigeWerHilft(VERLAUF); } catch (e) { console.warn("werhilft", e); }
-    try { zeigeBwwpTemp(VERLAUF); } catch (e) { console.warn("bwwptemp", e); }
-    if (!HEIZUNG || Date.now() - HEIZUNG_T > 24e4) try {
-      HEIZUNG = await (await fetch(DATEN.replace("data.json", "heizung.json") + "?t=" + Date.now(), { cache: "no-store" })).json(); HEIZUNG_T = Date.now(); } catch (e) {}
-    try { zeigeHeizbedarf(HEIZUNG); } catch (e) { console.warn("heizbedarf", e); }
+    try { zeigeBwwpTemp(VERLAUF, HEIZUNG); } catch (e) { console.warn("bwwptemp", e); }
+    try { zeigeWaermeK(s, a); } catch (e) { console.warn("waermek", e); }
     try { zeigeWaermeKosten(VERLAUF); } catch (e) { console.warn("waermekosten", e); }
     try { zeigeZaehler(s); } catch (e) { console.warn("zaehler", e); }
     const t = new Date(d.t), alt = (Date.now() - t) / 60000;
