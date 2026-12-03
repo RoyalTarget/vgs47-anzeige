@@ -827,8 +827,16 @@ function fensterZeichnen(id) {
   if (!u) { u = document.createElementNS("http://www.w3.org/2000/svg", "svg"); u.id = id + "_ueb"; u.setAttribute("class", "zeitleiste zl-ueb"); svgEl.after(u); }
   const tage = []; for (let t = lo; t < hi; t = tagPlus(t, 1)) tage.push(t);
   const st2 = tage.map((t) => c.leiste(t) || []), mx = Math.max(1e-9, ...st2.map((l) => l.reduce((x, e) => x + (e.v > 0 ? e.v : 0), 0)));
+  // c.spuren = [[Kürzel, Farbe, Zeile]] (03.12.2026, Nutzer, wie Dashboard vgs_fenster.js v9): Leiste zeigt die Läufe aus zlSeg statt Tagesbalken
+  const spurInhalt = (UX, UW, UH) => { const NZ = Math.max(...c.spuren.map((r) => r[2])) + 1, zh = Math.min(9, (UH - 4 - (NZ - 1) * 3) / NZ);
+    let g = tage.map((t, i) => { const dt = new Date(t), xm = (UX(t) + UX(tagPlus(t, 1))) / 2;
+      return (i ? `<line x1="${UX(t)}" x2="${UX(t)}" y1="2" y2="${UH + 2}" stroke="#3f3f46" stroke-width="1"/>` : "")
+        + (UW > 700 || dt.getDate() % 2 === 0 ? `<text x="${xm}" y="${UH + 15}" fill="${t === h0 ? "#e5e7eb" : "#9ca3af"}" font-size="10" text-anchor="middle"${t === h0 ? ' font-weight="700"' : ""}>${UW > 900 ? WT[dt.getDay()] + " " : ""}${dt.getDate()}.</text>` : ""); }).join("");
+    for (const [k, farbe, z] of c.spuren) for (const [a, b] of (zlSeg[k] || [])) { if (b < lo || a > hi) continue; const xa = UX(Math.max(a, lo));
+      g += `<rect x="${xa}" y="${4 + z * (zh + 3)}" width="${Math.max(UX(Math.min(b, hi)) - xa, 1)}" height="${zh}" rx="1" fill="${farbe}"/>`; }
+    return g + (jetzt < hi ? `<line x1="${UX(jetzt)}" x2="${UX(jetzt)}" y1="1" y2="${UH + 3}" stroke="#e5e7eb" stroke-width="1.5"/>` : ""); };
   leiste(u, { lo, hi, a: x0, b: x1, minw: 6 * 36e5, UH: 34,
-    inhalt: (UX, UW, UH) => tage.map((t, i) => { const x = UX(t) + 1.5, bw = Math.max(UX(tagPlus(t, 1)) - UX(t) - 3, 1), dt = new Date(t); let sum = 0, g = "";
+    inhalt: c.spuren ? spurInhalt : (UX, UW, UH) => tage.map((t, i) => { const x = UX(t) + 1.5, bw = Math.max(UX(tagPlus(t, 1)) - UX(t) - 3, 1), dt = new Date(t); let sum = 0, g = "";
       for (const e of st2[i]) { if (!(e.v > 0)) continue; const hh = (UH - 4) * e.v / mx; g += `<rect x="${x}" y="${UH + 1 - (sum + hh)}" width="${bw}" height="${Math.max(hh, 0.5)}" fill="${e.farbe}"/>`; sum += hh; }
       if (UW > 700 || dt.getDate() % 2 === 0) g += `<text x="${x + bw / 2}" y="${UH + 15}" fill="${t === h0 ? "#e5e7eb" : "#9ca3af"}" font-size="10" text-anchor="middle"${t === h0 ? ' font-weight="700"' : ""}>${UW > 900 ? WT[dt.getDay()] + " " : ""}${dt.getDate()}.</text>`;
       return g; }).join("") + (jetzt < hi ? `<line x1="${UX(jetzt)}" x2="${UX(jetzt)}" y1="1" y2="${UH + 3}" stroke="#e5e7eb" stroke-width="1.5"/>` : ""),
@@ -1178,6 +1186,7 @@ function zeigeWpFenster(d, v) {
   const f1 = (x) => zahl(Math.round((x || 0) * 10) / 10, 1), pct = (a, b) => b > 0 && a != null ? Math.round(Math.min(a / b, 1) * 100) + " %" : "–";
   const FARBE = { wp: "#3b82f6", bw: "#f87171", ll: "#facc15" };
   FW.wpf = Object.assign(FW.wpf || {}, { zurueck: 13, vor: 0, std: [-4, 1], stdSchmal: [-1, 1], hoehe: 330,
+    spuren: [["wp", "#3b82f6", 0], ["bw", "#f87171", 1], ["hz", "#dc2626", 1], ["ll", "#facc15", 2]],   // 03.12.2026 Nutzer: Leiste = Läufe, „Wärmequellen“ entfällt
     torte: { start: new Date(2026, 8, 22).getTime(), einheit: "kWh", dec: 1, ringnamen: ["woher", "je Gerät"], rechne: wpTorteRechne },
     links: { e: "kW", dec: 1, max: () => 3.5 },   // 18.10.2026 (Nutzer): fest 3,5 kW – sonst skaliert eine WP-Heizstabspitze (~11 kW) aus den 14 Tagen alles klein
     rechts: { e: "kWh", max: () => Math.max(4, ...WPF.kum.map((p) => p[1] || 0)) },
@@ -1222,6 +1231,12 @@ function zeigeWpFenster(d, v) {
       if (lauf) { const info = zlLauf.find((x) => x[0] === "wp" && Math.abs(x[1] - lauf[0]) <= 6 * 6e4);
         h += `<hr style="border:0;border-top:1px solid #52525b;margin:5px 0"><b>WP-Lauf ${new Date(lauf[0]).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}–${lauf[2] ? "läuft" : new Date(lauf[1]).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}</b>`
           + (info ? `<br>${info[2]}` : ""); }
+      // 03.12.2026 (Nutzer, „Wärmequellen“ entfällt): BWWP-/LLWP-Lauf wie im Dashboard
+      const hmz = (x) => new Date(x).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }), dau = (ms) => { const m = Math.round(ms / 6e4); return m >= 60 ? Math.floor(m / 60) + " h " + (m % 60) + " min" : m + " min"; };
+      for (const [k, n, f] of [["bw", "BWWP", "#f87171"], ["ll", "LLWP", "#facc15"]]) { const q = (zlSeg[k] || []).find(([a, b]) => t >= a && t <= b); if (!q) continue;
+        const hs = k === "bw" && (zlSeg.hz || []).some(([a, b]) => b > q[0] && a < q[1]);
+        const txt = k === "ll" ? zlLlwp(q[0], q[1], q[2]) : (zlKurz("bw", q[0]) || (() => { let e = 0; for (const [tt, p] of WPF.kw.bw) { const ov = Math.min(tt + 9e5, q[1]) - Math.max(tt, q[0]); if (ov > 0) e += p * ov / 36e5; } return e > 0.05 ? f1(e) + " kWh" : ""; })());
+        h += `<hr style="border:0;border-top:1px solid #52525b;margin:5px 0"><b><span style="color:${f}">●</span> ${n}-Lauf ${hmz(q[0])}–${q[2] ? "läuft" : hmz(q[1])}</b> · ${dau(q[1] - q[0])}${txt ? "<br>Strom " + txt : ""}${hs ? " · mit Heizstab" : ""}`; }
       return fwBox(h); } });
   fensterZeichnen("wpf");
 }
@@ -1314,6 +1329,7 @@ function zeigeZeitleiste(d) {
     const j = new Date().getFullYear(), t0 = new Date(j, +m[2] - 1, +m[1], +m[3], +m[4]).getTime();
     return [c, t0 > Date.now() + 864e5 ? new Date(j - 1, +m[2] - 1, +m[1], +m[3], +m[4]).getTime() : t0, txt]; }).filter(Boolean);
   for (const id of Object.keys(ZL)) if ($(id)) zeichneZL(id);
+  if (FW.wpf && FW.wpf.x0 != null) fensterZeichnen("wpf");   // Leiste mit Läufen (03.12.2026)
 }
 // Sonnenhöhe in Grad (Näherung ±0,5°) – Ort grob München, bewusst ohne genaue Adresse
 function sonnenhoehe(t) {
