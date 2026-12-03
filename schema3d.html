@@ -1485,13 +1485,20 @@ function zeichneLinien() {
 // ---------- 6) Live-Werte in HUD, 3D-Objekte & 2D-Ansicht schreiben ----------
 let LETZTER_STAND = null;
 
-// Tankfarben wie im 2D-Schema (Nutzer 03.12.: Temperaturfarbe sah nach Hautfarbe aus): Puffer indigo, BWWP violett → blau
-const TANK2D = { puffer: ['#5b60bc', '#474b8c', '#4c5196'], bwwp: ['#5c4a94', '#8a66cc', '#3d5c94'] };
-function maleTankCanvas(canvas, tex, art) {
+// Tankfarben wie im 2D-Schema (overlays.json sp_*): 6 Temperaturstufen < 30 blau · 30–38 indigo · 38–45 violett · 45–50 magenta · 50–55 rosé · ab 55 rot,
+// wie im 2D gedämpft über dunklem Grund (Nutzer 03.12.: „blau kalt, rot warm wie RL/VL“; vorher Temperaturverlauf → sah nach Hautfarbe aus)
+const TANK_STUFEN = [[30, 0x3b82f6], [38, 0x6366f1], [45, 0x8b5cf6], [50, 0xc026d3], [55, 0xe11d48], [Infinity, 0xdc2626]];
+function tankStufeHex(t) {
+  if (t == null) return '#3a3d4a';
+  const st = TANK_STUFEN.find(([g]) => t < g);
+  return '#' + new THREE.Color(0x262833).lerp(new THREE.Color(st[1]), 0.5).getHexString();
+}
+function maleTankCanvas(canvas, tex, oben, mitte, unten = null) {
   const g = canvas.getContext('2d');
   const gr = g.createLinearGradient(0, 0, 0, canvas.height);
-  const f = TANK2D[art];
-  gr.addColorStop(0, f[0]); gr.addColorStop(0.5, f[1]); gr.addColorStop(1, f[2]);
+  gr.addColorStop(0, tankStufeHex(oben)); gr.addColorStop(0.3, tankStufeHex(oben));
+  if (unten != null) { gr.addColorStop(0.5, tankStufeHex(mitte)); gr.addColorStop(0.75, tankStufeHex(unten)); gr.addColorStop(1, tankStufeHex(unten)); }
+  else { gr.addColorStop(0.65, tankStufeHex(mitte)); gr.addColorStop(1, tankStufeHex(mitte)); }
   g.fillStyle = gr;
   g.fillRect(0, 0, canvas.width, canvas.height);
   tex.needsUpdate = true;
@@ -1624,7 +1631,7 @@ function aktualisiereAnzeige(st) {
     pufBEl.textContent = '–';
     pufChip.innerHTML = '';
   }
-  document.getElementById('pufGrad').style.background = `linear-gradient(180deg, ${TANK2D.puffer.join(', ')})`;
+  document.getElementById('pufGrad').style.background = `linear-gradient(180deg, ${tankStufeHex(pufO)}, ${tankStufeHex(pufM)})`;
   document.getElementById('vInnenStatus').textContent = wpAbtau ? 'Abtaubetrieb' : wwLadung ? 'Ventil auf BWWP' : wpAn ? 'Heizbetrieb FBH' : 'Bereit';
   const druckEl = document.getElementById('vDruck');
   druckEl.textContent = `${zahl(druck, 2)} bar`;
@@ -1734,8 +1741,8 @@ function aktualisiereAnzeige(st) {
   document.getElementById('statusPills').innerHTML = pills.join('');
 
   // --- 3D-Geräte live aktualisieren ---
-  maleTankCanvas(pufCanvas, pufTex, 'puffer');
-  maleTankCanvas(bwCanvas, bwTex, 'bwwp');
+  maleTankCanvas(pufCanvas, pufTex, pufO, pufM);
+  maleTankCanvas(bwCanvas, bwTex, wwT, bwSp, kwT);
   wpRingMat.color.set(wpAbtau ? 0xf59e0b : wpAn ? 0xef4444 : 0x475569);
   wpLedMat.color.set(wpAbtau ? 0xf59e0b : wpHsAn ? 0xef4444 : wpAn ? 0x4ade80 : 0x475569);
   ieDispMat.color.set(wwLadung ? 0xe879f9 : wpAn ? 0x38bdf8 : 0x334155);
