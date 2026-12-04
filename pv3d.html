@@ -180,6 +180,57 @@
     body.licht #legende { top: 76px; right: 8px; font-size: 9.5px; }
     body.licht.licht-card #legende { display: none; }
   }
+  /* Wasser-Röntgen (04.12.2026) – Kopie der Licht-Regeln */
+  body.wasser #hinweis { display: none; }
+  #wasserBar { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 246px); background: rgba(17,20,27,.92); border: 1px solid #3f4856;
+              border-radius: 10px; padding: 6px 8px; box-shadow: 0 4px 16px rgba(0,0,0,.55); z-index: 4; font-size: 12px; backdrop-filter: blur(6px); }
+  #wasserBar[hidden] { display: none; }
+  #wasserBar .z { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  #wasserBar .zw { display: inline-flex; gap: 4px; align-items: center; }
+  #wasserBar button { background: #232833; color: var(--fg); border: 1px solid #475569; border-radius: 999px; height: 26px; padding: 0 9px; font: 500 11.5px system-ui, -apple-system, sans-serif; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+  #wasserBar button svg { width: 14px; height: 14px; margin-right: 0; vertical-align: 0; }
+  #wasserBar .zw button.an { background: #facc15; color: #111; border-color: #facc15; font-weight: 600; }
+  #wasserBar button.opt.an { background: #3f4856; border-color: #cbd5e1; color: #fff; }
+  #wasserBar .sep { width: 1px; height: 16px; background: #3f4856; margin: 0 2px; }
+  #wasserBar .sub { margin-top: 5px; font-size: 10.5px; color: var(--grau); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; line-height: 1.35; }
+  #wasserBar .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 3px; }
+  #wasserBar .ring { display: inline-block; width: 7px; height: 7px; border-radius: 50%; border: 1.5px dashed #64748b; margin-right: 3px; vertical-align: -1px; box-sizing: border-box; }
+  #wasserCard { position: absolute; left: 8px; bottom: 86px; width: 325px; max-width: calc(100% - 16px); background: rgba(17,20,27,.96); border: 1px solid #52525b;
+               border-radius: 10px; padding: 9px 11px; box-shadow: 0 6px 22px rgba(0,0,0,.65); z-index: 6; font-size: 12px; line-height: 1.48; backdrop-filter: blur(8px); max-height: 55vh; overflow-y: auto; }
+  #wasserCard[hidden] { display: none; }
+  #wasserCard .hd { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  #wasserCard .hd .n { font-weight: 700; font-size: 13.5px; flex: 1 1 auto; min-width: 0; }
+  #wasserCard .hd button { background: #27272a; color: var(--fg); border: 1px solid #52525b; border-radius: 6px; width: 26px; height: 24px; font-size: 13px; cursor: pointer; padding: 0; line-height: 1; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  #wasserCard .hd button svg { width: 14px; height: 14px; margin: 0; }
+  #wasserCard .row { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid rgba(255,255,255,.07); padding: 3px 0; }
+  #wasserCard .row .k { color: var(--grau); flex: 0 0 auto; }
+  #wasserCard .row .v { font-weight: 600; text-align: right; }
+  #wasserCard .badge, #tip .badge { display: inline-block; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 999px; margin-left: 5px; vertical-align: 1px; }
+  #wasserCard .b-an, #tip .b-an { background: rgba(250,204,21,.22); color: #fde047; border: 1px solid #f59e0b; }
+  #wasserCard .b-l-aus, #tip .b-l-aus { background: rgba(148,163,184,.16); color: #cbd5e1; border: 1px solid #64748b; }
+  #wasserCard .b-unb, #tip .b-unb { background: rgba(100,116,139,.14); color: #94a3b8; border: 1px dashed #64748b; }
+  #wasserCard .rlist { margin-top: 4px; border-top: 1px solid rgba(255,255,255,.08); }
+  #wasserCard .ritem { display: flex; align-items: center; gap: 6px; padding: 5px 4px; border-bottom: 1px solid rgba(255,255,255,.06); cursor: pointer; border-radius: 5px; }
+  #wasserCard .ritem:hover { background: rgba(255,255,255,.06); }
+  #wasserCard .ritem .rd { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+  #wasserCard .ritem .rn { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #wasserCard .ritem .rv { font-variant-numeric: tabular-nums; color: var(--grau); font-size: 11px; white-space: nowrap; }
+  @media (max-width: 560px) {
+    #wasserBar { left: 6px; right: 6px; bottom: 42px; max-width: none; padding: 5px 6px; }
+    #wasserBar .z { flex-wrap: nowrap; gap: 3px; overflow-x: auto; scrollbar-width: none; }
+    #wasserBar .z::-webkit-scrollbar { display: none; }
+    #wasserBar .zw { gap: 3px; }
+    #wasserBar button { height: 28px; padding: 0 7px; font-size: 11px; flex: 0 0 auto; }
+    #wasserBar .ltxt { display: none; }
+    #wasserBar .sep { margin: 0 1px; }
+    #wasserBar .sub { display: none; }
+    #wasserCard { left: 6px; right: 6px; width: auto; bottom: 88px; padding: 8px 10px; font-size: 11.5px; max-height: 46vh; }
+    body.wasser #kopf { right: 8px; font-size: 12px; }
+    body.wasser #kopf b { font-size: 14px; }
+    body.wasser #kopf3 { display: block; max-width: 56%; }
+    body.wasser #legende { top: 76px; right: 8px; font-size: 9.5px; }
+    body.wasser.wasser-card #legende { display: none; }
+  }
   /* Strom-Röntgen (Entwurf E1, 04.12.2026) – Kopie der Licht-Regeln */
   body.strom #hinweis { display: none; }
   #stromBar { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 246px); background: rgba(17,20,27,.92); border: 1px solid #3f4856;
@@ -291,7 +342,20 @@
   </div>
   <div class="sub"><span>Gerät oder Kabel antippen = Details · Werte der Geräte ≤ 1 min</span></div>
 </div>
-<div id="schichtMenue"><div class="sk">Schicht</div><button data-s="haus"></button><button data-s="waerme"></button><button data-s="licht"></button><button data-s="strom"></button><button data-s="wasser" disabled></button></div><div id="knoepfe"><button id="zschicht" style="display:none" title="Schichten: Haus, Wärme, Licht …"></button><button id="zlicht" style="display:none" title="Licht-Röntgenansicht (alle Lampen im Haus)"></button><button id="zfbh" style="display:none" title="FBH-Röntgenansicht (Fußbodenheizung im Haus)"></button><button id="zsonne" title="Sonnenstand einstellen (Datum + Uhrzeit)"></button><button id="zin" title="näher"></button><button id="zout" title="weiter"></button><button id="zmerk" title="Diese Ansicht als Startansicht merken"></button><button id="zreset" title="Zur Startansicht (Doppelklick: Standard)"></button></div>
+<div id="wasserCard" hidden></div>
+<div id="wasserBar" hidden>
+  <div class="z">
+    <span class="zw" id="wasserEtagen"><button data-e="alle" class="an">Alle</button><button data-e="DG">DG</button><button data-e="OG">OG</button><button data-e="EG">EG</button><button data-e="KG">KG</button><button data-e="AUSSEN">Außen</button></span>
+    <span class="sep"></span>
+    <span class="zw" id="wasserFilter"><button data-f="kalt">Kalt</button><button data-f="warm">Warm</button><button data-f="zirk">Zirk</button><button data-f="abw">Abw</button></span>
+    <span class="sep"></span>
+    <button id="wasserHeute" class="opt" title="Liter heute je Art">Heute</button>
+    <button id="wasserSchilder" class="opt an" title="Wert-Schilder ein-/ausblenden">🏷</button>
+    <button id="wasserZu" style="margin-left:auto" title="Wasser-Röntgen beenden">✕</button>
+  </div>
+  <div class="sub"><span>Zapfstelle oder Leitung antippen = Details · Werte ≤ 1 min</span></div>
+</div>
+<div id="schichtMenue"><div class="sk">Schicht</div><button data-s="haus"></button><button data-s="waerme"></button><button data-s="licht"></button><button data-s="strom"></button><button data-s="wasser"></button></div><div id="knoepfe"><button id="zschicht" style="display:none" title="Schichten: Haus, Wärme, Licht …"></button><button id="zlicht" style="display:none" title="Licht-Röntgenansicht (alle Lampen im Haus)"></button><button id="zfbh" style="display:none" title="FBH-Röntgenansicht (Fußbodenheizung im Haus)"></button><button id="zsonne" title="Sonnenstand einstellen (Datum + Uhrzeit)"></button><button id="zin" title="näher"></button><button id="zout" title="weiter"></button><button id="zmerk" title="Diese Ansicht als Startansicht merken"></button><button id="zreset" title="Zur Startansicht (Doppelklick: Standard)"></button></div>
 <div id="tip"></div>
 <script type="module">
 import * as THREE from './lib/three.module.min.js';
@@ -719,7 +783,7 @@ function lichterTueren(st, Q) {
   const alle = Q.get('licht') === 'alle', inv = (st && st['sensor.lichter_inventar'] && st['sensor.lichter_inventar'].attributes && st['sensor.lichter_inventar'].attributes.liste) || [];
   const qL = Q.get('licht') && !alle ? Q.get('licht').split(',') : [];   // Test: ?licht=Dachspitz,Couch 1
   const an = (praefix) => alle || qL.some((q) => praefix.startsWith(q)) || inv.some((l) => l && typeof l.n === 'string' && l.n.startsWith(praefix) && l.an === true);
-  const imHA = (quelle === 'ha' || quelle === 'snap' || alle || qL.length > 0) && !(typeof FBH !== 'undefined' && FBH.an) && !(typeof LICHT !== 'undefined' && LICHT.an) && !(typeof STROM !== 'undefined' && STROM.an);   // im FBH-/Licht-Röntgen keine Außen-Lichter
+  const imHA = (quelle === 'ha' || quelle === 'snap' || alle || qL.length > 0) && !(typeof FBH !== 'undefined' && FBH.an) && !(typeof LICHT !== 'undefined' && LICHT.an) && !(typeof STROM !== 'undefined' && STROM.an) && !(typeof WASSER !== 'undefined' && WASSER.an);   // im FBH-/Licht-Röntgen keine Außen-Lichter
   let neu = '';
   for (const [raum, mats] of Object.entries(RAUM)) { const ein = imHA && (RAUM_LICHT[raum] || []).some(an);
     const halb = !ein && imHA && (RAUM_MIT[raum] || []).some((r) => (RAUM_LICHT[r] || []).some(an)); neu += ein ? '1' : halb ? 'h' : '0';
@@ -861,6 +925,7 @@ const GIST = 'https://gist.githubusercontent.com/RoyalTarget/f9832b91288808b13a2
 const GIST_V = GIST.replace('data.json', 'verlauf.json');
 let quelle = 'ha';
 const FBH = { an: false, etage: 'alle', faecher: false, modus: 'w', schilder: true, wahl: null, hover: null, zielY: null, daten: null, webFh: null };
+const WASSER = { an: false, gebaut: false, etage: 'alle', filter: 'alle', gruppe: null, schilder: true, wahl: null, key: null, zielY: null, daten: null };
 const STROM = { an: false, gebaut: false, etage: 'alle', schilder: true, wahl: null, key: null, zielY: null, daten: null };
 const LICHT = { an: false, etage: 'alle', faecher: false, nurAn: false, schilder: true, wahl: null, wahlTyp: null, hover: null, zielY: null, daten: null };
 const SNAP = { geladen: false, states: null, zeit: null };
@@ -904,7 +969,7 @@ async function aktualisieren() {
   const Q = new URLSearchParams(location.search);
   const wpW = w('sensor.wp_leistung_elektrisch_gesamt'), dkW = w('sensor.klima_leistung_geschatzt');
   const abt = st && st['sensor.wolf_operating_mode_heater'] && st['sensor.wolf_operating_mode_heater'].state === 'Abtaubetrieb';
-  const roentgenAktiv = FBH.an || LICHT.an || STROM.an;
+  const roentgenAktiv = FBH.an || LICHT.an || STROM.an || WASSER.an;
   fahneWP.visible = !roentgenAktiv && (Q.has('an') ? Q.get('an').includes('wp') : (wpW ?? 0) > 150); fahneWP.userData.farbe(abt ? 0xf59e0b : 0x60a5fa);
   fahneDK.visible = !roentgenAktiv && (Q.has('an') ? Q.get('an').includes('dk') : (dkW ?? 0) > 50);
   // Daikin innen: läuft = geschätzte Leistung > 50 W; Modus aus climate.* (nur HA), sonst neutral
@@ -923,6 +988,7 @@ async function aktualisieren() {
   if (FBH.an) { await fbhAktualisieren(); return; }
   if (LICHT.an) { lichtAktualisieren(); return; }
   if (STROM.an) { stromAktualisieren(); return; }
+  if (WASSER.an) { wasserAktualisieren(); return; }
   const s = sonneSetzen(); let fText = '';
   for (const [seite, ent] of Object.entries(FENSTER)) { const f = FLUEGEL[seite], x = ent && st && st[ent];
     const pos = x ? Math.max(0, Math.min(Number(x.attributes?.current_position ?? (x.state === 'open' ? 100 : 0)) || 0, 100)) : 0;
@@ -950,11 +1016,13 @@ function treffer(ev) { const r = cv.getBoundingClientRect(); maus.set((ev.client
   if (FBH.an) return fbhTreffer(ray);
   if (LICHT.an) return lichtTreffer(ray);
   if (STROM.an) return stromTreffer(ray);
+  if (WASSER.an) return wasserTreffer(ray);
   const t = ray.intersectObjects(module, false)[0]; return t ? (t.object.userData.geplant ? 'geplant:' + t.object.userData.key : t.object.userData.key) : null; }
 function zeigeTip(key, ev) {
   if (FBH.an) { fbhHover(key, ev); return; }
   if (LICHT.an) { lichtHover(key, ev); return; }
   if (STROM.an) { stromHover(key, ev); return; }
+  if (WASSER.an) { wasserHover(key, ev); return; }
   for (const m of module) m.scale.setScalar(key && (m.userData.geplant ? 'geplant:' : '') + m.userData.key === key ? 1.03 : 1);
   if (!key) { tip.style.display = 'none'; return; }
   if (key.startsWith('geplant:')) { const f = F[key.slice(8)];
@@ -975,7 +1043,7 @@ cv.addEventListener('pointerleave', () => { zeigeTip(null); });
 let down = null;
 cv.addEventListener('pointerdown', (ev) => { down = [ev.clientX, ev.clientY]; });
 cv.addEventListener('pointerup', (ev) => { if (down && Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) < 6) {
-  if (FBH.an) fbhKlick(treffer(ev)); else if (LICHT.an) lichtKlick(treffer(ev)); else if (STROM.an) stromKlick(treffer(ev)); else if (ev.pointerType !== 'mouse') zeigeTip(treffer(ev), ev); } down = null; });
+  if (FBH.an) fbhKlick(treffer(ev)); else if (LICHT.an) lichtKlick(treffer(ev)); else if (STROM.an) stromKlick(treffer(ev)); else if (WASSER.an) wasserKlick(treffer(ev)); else if (ev.pointerType !== 'mouse') zeigeTip(treffer(ev), ev); } down = null; });
 document.getElementById('zin').onclick = () => { cam.position.lerp(controls.target, 0.2); controls.update(); };
 document.getElementById('zout').onclick = () => { cam.position.sub(controls.target).multiplyScalar(1.25).add(controls.target); controls.update(); };
 document.getElementById('zreset').onclick = () => reset();
@@ -1165,6 +1233,7 @@ function simStart() {
   if (FBH.an) fbhEnde();
   if (LICHT.an) lichtEnde();
   if (STROM.an) stromEnde();
+  if (WASSER.an) wasserEnde();
   const jetzt = new Date(); SIM.an = true; SIM.min = Math.floor((jetzt.getHours() * 60 + jetzt.getMinutes()) / 5) * 5;
   document.getElementById('sim').hidden = false; document.body.classList.add('sim'); document.getElementById('zsonne').classList.add('an');
   document.getElementById('simMin').value = SIM.min; sonnenBall.visible = true;
@@ -1885,6 +1954,7 @@ async function fbhStart(opts = {}) {
   if (SIM.an) simEnde();
   if (LICHT.an) lichtEnde();
   if (STROM.an) stromEnde();
+  if (WASSER.an) wasserEnde();
   FBH.blick = { pos: cam.position.clone(), ziel: controls.target.clone() };
   FBH.an = true;
   if (opts.etage) FBH.etage = opts.etage;
@@ -2865,6 +2935,7 @@ function lichtStart(opts = {}) {
   if (SIM.an) simEnde();
   if (FBH.an) fbhEnde();
   if (STROM.an) stromEnde();
+  if (WASSER.an) wasserEnde();
   LICHT.blick = { pos: cam.position.clone(), ziel: controls.target.clone() };
   LICHT.an = true;
   if (opts.etage) LICHT.etage = opts.etage;
@@ -2945,9 +3016,9 @@ const STROM_DEF = [
   {"n": "Daikin innen Dachspitz", "g": "DG", "typ": "klima_innen", "x": 1.85, "y": 3.87, "z": 9.58, "w": 0.8, "d": 0.22, "h": 0.29, "rot": 0, "q": "e:sensor.klima_dachspitz_leistung_geschatzt", "f": "y+", "est": 1},
   {"n": "Daikin Außengerät (Summe aller 3 Innengeräte)", "g": "AUSSEN", "typ": "aussengeraet", "x": 6.32, "y": 4.75, "z": 2.68, "w": 0.97, "d": 0.41, "h": 0.85, "rot": 90, "q": "hv:Daikin Klima (Außengerät + 3 Innengeräte)|Daikin Standby", "f": "x+"},
   {"n": "WP außen (Wolf)", "g": "AUSSEN", "typ": "aussengeraet", "x": 1.095, "y": 13.68, "z": 0, "w": 1.29, "d": 0.56, "h": 1.0, "rot": 0, "q": "wp", "f": "y-", "grp": "Wärmepumpe"},
-  {"n": "Kühl-Gefrier-Kombi", "g": "EG", "typ": "kuehlschrank", "x": 3.55, "y": 6.46, "z": 0, "w": 0.6, "d": 0.65, "h": 1.85, "rot": 270, "q": "hv:Kühlschrank", "f": "x+"},
+  {"n": "Kühl-Gefrier-Kombi", "g": "EG", "typ": "kuehlschrank", "x": 3.55, "y": 6.46, "z": 0, "w": 0.6, "d": 0.65, "h": 2.2, "rot": 270, "q": "hv:Kühlschrank", "f": "x+"},
   {"n": "Kochfeld", "g": "EG", "typ": "kochfeld", "x": 5.47, "y": 7.22, "z": 0.9, "w": 0.6, "d": 0.52, "h": 0.04, "rot": 0, "q": "hv:Kochfeld + Backofen", "grp": "Kochfeld + Backofen", "est": 1},
-  {"n": "Spülmaschine (Miele)", "g": "EG", "typ": "spuelmaschine", "x": 3.54, "y": 7.18, "z": 0, "w": 0.6, "d": 0.57, "h": 0.82, "rot": 270, "q": "hv:Spülmaschine", "f": "x+"},
+  {"n": "Spülmaschine (Miele)", "g": "EG", "typ": "spuelmaschine", "x": 3.54, "y": 7.18, "z": 0, "w": 0.6, "d": 0.57, "h": 0.9, "rot": 270, "q": "hv:Spülmaschine", "f": "x+"},
   {"n": "Thermomix", "g": "EG", "typ": "geraet", "x": 3.54, "y": 7.18, "z": 0.92, "w": 0.27, "d": 0.18, "h": 0.3, "rot": 0, "q": "hv:Thermomix", "f": "x+"},
   {"n": "Toaster", "g": "EG", "typ": "geraet", "x": 5.47, "y": 9.16, "z": 0.92, "w": 0.3, "d": 0.18, "h": 0.3, "rot": 0, "q": "hv:Toaster", "f": "x-"},
   {"n": "Airfryer", "g": "EG", "typ": "geraet", "x": 3.52, "y": 9.02, "z": 0.92, "w": 0.35, "d": 0.4, "h": 0.3, "rot": 0, "q": "hv:Airfryer", "f": "x+"},
@@ -2968,7 +3039,7 @@ const STROM_DEF = [
   {"n": "Apple TV", "g": "OG", "typ": "geraet", "x": 3.65, "y": 8.02, "z": 3.25, "w": 0.12, "d": 0.12, "h": 0.3, "rot": 0, "q": "hv:TV Yoga Steckdose", "grp": "TV Yoga (Steckdose, inkl. Apple TV)", "est": 1},
   {"n": "Ladestationen WZ (Würfel + Router)", "g": "EG", "typ": "leiste", "x": 1.61, "y": 4.36, "z": 0, "w": 0.5, "d": 0.08, "h": 0.06, "rot": 0, "q": "hv:Ladestation WZ Würfel|Ladestation WZ Router"},
   {"n": "Emils Schreibtisch", "g": "OG", "typ": "steckdose", "x": 4.89, "y": 4.31, "z": 3.05, "w": 0.15, "d": 0.15, "h": 0.1, "rot": 0, "q": "hv:Emils Schreibtisch"},
-  {"n": "SYR SafeTech", "g": "KG", "typ": "zaehler", "x": 5.73, "y": 8.4, "z": -1.42, "w": 0.35, "d": 0.25, "h": 0.3, "rot": 0, "q": "hv:SYR SafeTech (Wasser-Hauptventil)", "f": "x-"},
+  {"n": "SYR SafeTech", "g": "KG", "typ": "zaehler", "x": 4.1, "y": 9.18, "z": -0.52, "w": 0.32, "d": 0.14, "h": 0.18, "rot": 0, "q": "hv:SYR SafeTech (Wasser-Hauptventil)", "f": "y-"},
   {"n": "Miner NerdAxe", "g": "KG", "typ": "miner", "x": 5.15, "y": 5.64, "z": -1.62, "w": 0.15, "d": 0.15, "h": 0.12, "rot": 0, "q": "hv:Nerdaxe"},
   {"n": "Switch / Netzwerk", "g": "KG", "typ": "router", "x": 5.15, "y": 5.97, "z": -1.92, "w": 0.3, "d": 0.15, "h": 0.18, "rot": 0, "q": "hv:Switch Keller"},
   {"n": "WLAN-Repeater", "g": "KG", "typ": "router", "x": 5.8, "y": 7.9, "z": -2.12, "w": 0.12, "d": 0.12, "h": 0.18, "rot": 0, "q": "hv:WLAN-Repeater Keller"},
@@ -3179,7 +3250,7 @@ function stromKlick(key) { tip.style.display = 'none'; stromKarte(key && key !==
 function stromAktualisieren() { STROM.daten = stromDatenRechnen(); stromLegende(); stromEtageAnwenden(); if (STROM.key) stromKarte(STROM.key); }
 function stromStart(opts = {}) {
   if (quelle === 'web') return;   // nur im HA-Dashboard
-  if (SIM.an) simEnde(); if (FBH.an) fbhEnde(); if (LICHT.an) lichtEnde();
+  if (SIM.an) simEnde(); if (FBH.an) fbhEnde(); if (LICHT.an) lichtEnde(); if (WASSER.an) wasserEnde();
   stromBauen();
   STROM.blick = { pos: cam.position.clone(), ziel: controls.target.clone() };
   STROM.an = true; if (opts.etage) STROM.etage = opts.etage;
@@ -3208,15 +3279,365 @@ document.getElementById('stromZu').onclick = stromEnde;
 document.getElementById('stromSchilder').onclick = () => { STROM.schilder = !STROM.schilder; stromEtageAnwenden(); };
 document.querySelectorAll('#stromEtagen button').forEach((b) => { b.onclick = () => { STROM.etage = b.dataset.e; if (STROM.wahl && STROM.etage !== 'alle' && STROM.wahl.def.g !== STROM.etage) stromKarte(null); stromEtageAnwenden(); }; });
 
+// ---------- Wasser-Röntgen (LIVE 04.12.2026, Plan Claude + Gemini, Leitungswege Nutzer) ----------
+// Leitungswege Nutzer 04.12. abends + Fotos IMG_9688–9694 (Themen/Wasser_Garten.md „Leitungswege“):
+// Hausanschluss durch die Straßenmauer, auf Regalhöhe an der Garagenmauer entlang (Zähler, Filter) bis neben den Victron, Multiblock, dort hoch zur Decke,
+// an der Decke zurück zur Straßenecke und an der Straßenwand über dem Kellerfenster zum SYR (kurz vor der Hauptverteilung) → Nordecke.
+// Blauer Strang zweigt vor der Entkalkung ab: hoch → Küche kalt, über das grüne Absperrventil → Garten (am SYR vorbei; Fotos IMG_9692–9702); weiter zur Nordecke (Steigstrang hinter dem WaMa/Trockner-Turm, alles bis DG).
+// Warmwasser aus der BWWP an der Kellerdecke zur Nordecke, Küche zweigt direkt ab (keine Zirkulation); Zirkulation kehrt im DG um.
+// Abwasser: Küche + Bad DG (Kamin) treffen sich an der Kellerdecke, an der Waschraumwand runter zum KG-Waschbecken, gemeinsames Rohr
+// hinter Puffer + Turm zum Fallstrang Nordecke → Boden → Revisionsschacht (0,70 unter Kellerboden) → Straße. Wege in den Räumen schematisch.
+const W_ZF = { KG: KZ, EG: 0, OG: 2.75, DG: 5.425 };
+const W_R = { aw: [0.34, 9.19], kw: [0.43, 9.2], ww: [0.48, 9.2], zk: [0.53, 9.2] };   // Steigstränge Nordecke (WC EG beginnt bei x 0,55)
+const W_HA = [5.72, 7.5], W_BP = [5.72, 8.05], W_SYR = [4.1, 9.18], W_HAZ = KZ + 0.95, W_KAMIN = [3.6, 5.36], W_SCHACHT = [2.6, 8.4, -3.12], W_AWS = 7.45;   // AWS = Waschraumwand (Abwasser-Sammelweg)
+const W_BW = [4.15, 4.98, 0.33, 1.8];   // BWWP x, y, Radius, Höhe
+const WASSER_STELLEN = [
+  { n: 'Hausanschluss (Zähler, Filter, Multiblock)', g: 'KG', typ: 'ha', x: 5.7, y: 8.55, z: W_HAZ - 0.12, w: 1.2, d: 0.16, h: 0.26, rot: 90 },
+  { n: 'SYR SafeTech (Entkalkung, Leckschutz)', g: 'KG', typ: 'syr', x: W_SYR[0], y: W_SYR[1], z: KR - 0.1, w: 0.32, d: 0.14, h: 0.18, rot: 0 },
+  { n: 'Absperrventil Garten (Entleerung)', g: 'KG', typ: 'gventil', x: 5.7, y: W_BP[1] - 0.2, z: -0.95, w: 0.1, d: 0.1, h: 0.14, rot: 0 },
+  { n: 'Brauchwasser-WP (BWWP)', g: 'KG', typ: 'bwwp', x: W_BW[0], y: W_BW[1], z: KZ, zyl: W_BW[2], h: W_BW[3] },
+  { n: 'Zirkulationspumpe', g: 'KG', typ: 'zirk', x: 4.95, y: 5.3, z: -1.27, w: 0.2, d: 0.2, h: 0.2 },
+  { n: 'Revisionsschacht', g: 'KG', typ: 'schacht', x: W_SCHACHT[0], y: W_SCHACHT[1], z: W_SCHACHT[2], zyl: 0.3, h: KZ - W_SCHACHT[2] },
+  { n: 'Waschmaschine', g: 'KG', typ: 'wama', x: 0.46, y: 8.82, z: KZ, w: 0.6, d: 0.6, h: 0.85, rot: 90, kat: ['waschmaschine'], anz: 0.8, lauf: 'binary_sensor.waschmaschine_lauft' },
+  { n: 'Waschbecken Keller', g: 'KG', typ: 'wb', x: 2.09, y: 7.47, z: -1.57, w: 0.68, d: 0.26, h: 0.18, rot: 0, ww: true, kat: ['abspuelen', 'warm_kurz', 'kalt'], anz: -0.25 },
+  { n: 'WC EG', g: 'EG', typ: 'wc', x: 0.74, y: 8.89, z: 0, w: 0.38, d: 0.6, h: 0.42, rot: 180, kat: ['wc'], anz: 0.45 },
+  { n: 'Waschbecken WC EG', g: 'EG', typ: 'wb', x: 0.79, y: 7.63, z: 0.85, w: 0.43, d: 0.22, h: 0.15, rot: 0, ww: true, kat: ['abspuelen', 'warm_kurz', 'kalt'], anz: -0.3 },
+  { n: 'Spüle Küche', g: 'EG', typ: 'spuele', x: 3.52, y: 8.26, z: 0.72, w: 0.76, d: 0.48, h: 0.18, rot: 90, ww: true, kat: ['abspuelen', 'warm_kurz', 'kueche_kalt'], anz: -0.2, kueche: true },
+  { n: 'Spülmaschine', g: 'EG', typ: 'spm', x: 3.54, y: 7.18, z: 0, w: 0.6, d: 0.57, h: 0.9, rot: 270, kat: ['spuelmaschine_geschaetzt'], est: true, anz: 0.15, lauf: 'binary_sensor.spulmaschine_lauft', kueche: true },
+  { n: 'WC Bad OG', g: 'OG', typ: 'wc', x: 1.68, y: 7.7, z: 2.75, w: 0.38, d: 0.6, h: 0.42, rot: 0, kat: ['wc'], anz: 0.45 },
+  { n: 'Waschbecken Bad OG 1', g: 'OG', typ: 'wb', x: 2.87, y: 7.8, z: 3.6, w: 0.6, d: 0.45, h: 0.15, rot: 90, ww: true, kat: ['abspuelen', 'warm_kurz', 'kalt'], anz: -0.3 },
+  { n: 'Waschbecken Bad OG 2', g: 'OG', typ: 'wb', x: 2.87, y: 8.66, z: 3.6, w: 0.6, d: 0.45, h: 0.15, rot: 90, ww: true, kat: ['abspuelen', 'warm_kurz', 'kalt'], anz: -0.3 },
+  { n: 'Badewanne (Duschwanne) OG', g: 'OG', typ: 'wanne', x: 0.61, y: 8.3, z: 2.75, w: 1.99, d: 1.06, h: 0.5, rot: 90, ww: true, kat: ['dusche', 'badewanne'], anz: 0.6 },
+  { n: 'Dusche Bad DG', g: 'DG', typ: 'dusche', x: 3.65, y: 4.89, z: 5.43, w: 0.9, d: 0.9, h: 0.08, rot: 0, ww: true, kat: ['dusche'], anz: 1.1, kamin: true, ay: 0.4, hinterWB: 5.86, regen: 2.12 },
+  { n: 'Regenduschkopf Bad DG', g: 'DG', typ: 'kopf', x: 3.65, y: 4.89, z: 5.43 + 2.12, zyl: 0.15, h: 0.03 },
+  { n: 'Waschbecken Bad DG 1', g: 'DG', typ: 'wb', x: 5.67, y: 5.12, z: 6.28, w: 0.6, d: 0.45, h: 0.15, rot: 90, ww: true, kat: ['abspuelen', 'warm_kurz', 'kalt'], anz: -0.3, kamin: true },
+  { n: 'Waschbecken Bad DG 2', g: 'DG', typ: 'wb', x: 5.67, y: 6.09, z: 6.28, w: 0.6, d: 0.45, h: 0.15, rot: 90, ww: true, kat: ['abspuelen', 'warm_kurz', 'kalt'], anz: -0.3, kamin: true },
+  { n: 'WC Bad DG', g: 'DG', typ: 'wc', x: 4.45, y: 8.3, z: 5.43, w: 0.38, d: 0.6, h: 0.42, rot: 180, kat: ['wc'], anz: 0.45 },
+  { n: 'Außenhahn Garten', g: 'AUSSEN', typ: 'hahn', x: 6.31, y: -3.4, z: 0.5, w: 0.2, d: 0.2, h: 0.2, rot: 0, kat: ['garten'], est: true, anz: 0.1, ventil: 'input_boolean.garten_hinten_laeuft' },
+  { n: 'Außenhahn Straße', g: 'AUSSEN', typ: 'hahn', x: 5.46, y: 9.83, z: 0.5, w: 0.2, d: 0.2, h: 0.2, rot: 0, kat: ['garten'], est: true, anz: 0.1, ventil: 'input_boolean.garten_vorne_laeuft' },
+];
+// Arten heute: SYR-gemessen und am SYR vorbei (Schätzwert → violett)
+const W_KAT = { dusche: 'Dusche', badewanne: 'Badewanne', abspuelen: 'Abspülen', warm_kurz: 'warm kurz', kalt: 'kalt', wc: 'WC', waschmaschine: 'Waschmaschine',
+  kueche_kalt: 'Küche kalt', spuelmaschine_geschaetzt: 'Spülmaschine', garten: 'Garten' };
+const W_KAT_VORBEI = ['kueche_kalt', 'spuelmaschine_geschaetzt', 'garten'];
+const W_FARBE = { kw: 0x38bdf8, kb: 0x2dd4bf, ww: 0xef4444, zk: 0xf59e0b, aw: 0xa16207 };
+const W_ART = { kw: 'Kaltwasser (über SYR)', kb: 'Kaltwasser am SYR vorbei', ww: 'Warmwasser', zk: 'Zirkulation', aw: 'Abwasser' };
+const W_FILTER = { kalt: ['kw', 'kb'], warm: ['ww'], zirk: ['zk'], abw: ['aw'] };
+// Leitungen: {n, art, g, pts, lauf: Schlüssel für die Animation, st: Index Zapfstelle, nach: hinter dem SYR}
+function wasserLeitungen() {
+  const L = [], top = 6.05, KRb = KR - 0.1, KRw = KR + 0.08, KRz = KR - 0.18;
+  const etage = (z) => z < -0.05 ? 'KG' : z < 2.7 ? 'EG' : z < 5.38 ? 'OG' : 'DG';
+  const idx = (n) => WASSER_STELLEN.findIndex((s) => s.n === n);
+  const strang = (art, z0, z1, lauf, n) => { const [x, y] = W_R[art], gr = [[KZ - 0.3, 0, 'KG'], [0, 2.75, 'EG'], [2.75, 5.425, 'OG'], [5.425, 9, 'DG']];
+    for (const [a, b, g] of gr) { const lo = Math.max(a, Math.min(z0, z1)), hi = Math.min(b, Math.max(z0, z1)); if (hi - lo < 0.02) continue;
+      L.push({ n, art, g, lauf, nach: art !== 'aw', pts: z1 > z0 ? [[x, y, lo], [x, y, hi]] : [[x, y, hi], [x, y, lo]] }); } };
+  // Hausanschluss: Straßenmauer → an der Garagenmauer entlang → Multiblock → hoch → Decke zurück zur Straßenecke → Straßenwand → SYR → Nordecke
+  L.push({ n: 'Hausanschluss (Straße → Zähler → Multiblock)', art: 'kw', g: 'KG', lauf: 'haus', pts: [[5.7, T + 1.6, W_HAZ], [5.7, 9.2, W_HAZ], [5.7, W_BP[1], W_HAZ]] });
+  L.push({ n: 'Kaltwasser Multiblock → Kellerdecke', art: 'kw', g: 'KG', lauf: 'kw', pts: [[5.7, W_BP[1], W_HAZ], [5.7, W_HA[1], W_HAZ], [5.7, W_HA[1], KR], [5.7, 9.18, KR], [W_SYR[0] + 0.16, W_SYR[1], KR]] });
+  L.push({ n: 'Kaltwasser SYR → Nordecke', art: 'kw', g: 'KG', lauf: 'kw', nach: true, pts: [[W_SYR[0] - 0.16, W_SYR[1], KR], [W_R.kw[0], W_R.kw[1], KR]] });
+  strang('kw', KR, top, 'kw', 'Kaltwasser Steigstrang Nordecke');
+  // am SYR vorbei (blauer Strang vor der Entkalkung): hoch → Küche kalt; grünes Absperrventil → Garten
+  const iSp = idx('Spüle Küche'), iSm = idx('Spülmaschine'), iGh = idx('Außenhahn Garten'), iGs = idx('Außenhahn Straße');
+  L.push({ n: 'Blauer Strang (am SYR vorbei)', art: 'kb', g: 'KG', lauf: 'bypass', pts: [[5.7, W_BP[1], W_HAZ], [5.76, W_BP[1], W_HAZ], [5.76, W_BP[1], KRb]] });
+  L.push({ n: 'Kaltwasser Küche (am SYR vorbei)', art: 'kb', g: 'KG', st: iSp, pts: [[5.76, W_BP[1], KRb], [5.76, 8.26, KRb], [3.6, 8.26, KRb], [3.6, 8.26, KD]] });
+  L.push({ n: 'Kaltwasser Spüle (am SYR vorbei)', art: 'kb', g: 'EG', st: iSp, pts: [[3.6, 8.26, KD], [3.6, 8.26, 0.52]] });
+  L.push({ n: 'Kaltwasser Spülmaschine (am SYR vorbei)', art: 'kb', g: 'EG', st: iSm, pts: [[3.6, 8.26, 0.1], [3.6, 7.18, 0.1], [3.54, 7.18, 0.15]] });
+  L.push({ n: 'Gartenwasser → Absperrventil', art: 'kb', g: 'KG', lauf: 'garten', pts: [[5.76, W_BP[1], -0.7], [5.7, W_BP[1] - 0.2, -0.7], [5.7, W_BP[1] - 0.2, KRb - 0.06]] });
+  L.push({ n: 'Gartenwasser Straße', art: 'kb', g: 'AUSSEN', st: iGs, lauf: 'gvorne', pts: [[5.7, W_BP[1] - 0.2, KRb - 0.06], [5.62, W_BP[1] - 0.2, KRb - 0.06], [5.62, 9.83, KRb - 0.06], [5.46, 9.83, KRb - 0.06], [5.46, 9.83, 0.6]] });
+  L.push({ n: 'Gartenwasser Garten (Kellerdecke → Gartenseite)', art: 'kb', g: 'AUSSEN', st: iGh, lauf: 'ghinten', pts: [[5.7, W_BP[1] - 0.2, KRb - 0.06], [5.7, 0.25, KRb - 0.06], [5.7, 0.25, -0.6], [6.31, -0.3, -0.6], [6.31, -3.4, -0.6], [6.31, -3.4, 0.6]] });
+  // Kaltwasser zur BWWP (hinter dem SYR), außen am Speicher runter und unten hinein
+  L.push({ n: 'Kaltwasser zur BWWP', art: 'kw', g: 'KG', lauf: 'warm', nach: true, pts: [[3.3, W_SYR[1], KR], [3.3, W_BW[1], KR], [W_BW[0] - W_BW[2] - 0.12, W_BW[1], KR], [W_BW[0] - W_BW[2] - 0.12, W_BW[1], KZ + 0.25], [W_BW[0] - W_BW[2], W_BW[1], KZ + 0.25]] });
+  // Warmwasser: BWWP oben → Kellerdecke → Nordecke; Küche zweigt direkt ab
+  L.push({ n: 'Warmwasser BWWP → Nordecke', art: 'ww', g: 'KG', lauf: 'warm', nach: true, pts: [[W_BW[0], W_BW[1], KZ + W_BW[3]], [W_BW[0], W_BW[1], KRw], [3.2, W_BW[1], KRw], [3.2, W_R.ww[1] - 0.06, KRw], [W_R.ww[0], W_R.ww[1] - 0.06, KRw], [W_R.ww[0], W_R.ww[1], KRw]] });
+  L.push({ n: 'Warmwasser Küche (direkt, ohne Zirkulation)', art: 'ww', g: 'KG', st: iSp, nach: true, pts: [[3.2, 8.32, KRw], [3.45, 8.32, KRw], [3.45, 8.32, KD]] });
+  L.push({ n: 'Warmwasser Spüle', art: 'ww', g: 'EG', st: iSp, nach: true, pts: [[3.45, 8.32, KD], [3.45, 8.32, 0.52]] });
+  strang('ww', KRw, top - 0.1, 'warm', 'Warmwasser Steigstrang Nordecke');
+  L.push({ n: 'Zirkulation Umkehr DG', art: 'zk', g: 'DG', lauf: 'zk', nach: true, pts: [[W_R.ww[0], W_R.ww[1], top - 0.1], [W_R.zk[0], W_R.zk[1], top - 0.1]] });
+  strang('zk', top - 0.1, KRz, 'zk', 'Zirkulation Rücklauf Nordecke');
+  L.push({ n: 'Zirkulation → Pumpe → BWWP', art: 'zk', g: 'KG', lauf: 'zk', nach: true, pts: [[W_R.zk[0], W_R.zk[1], KRz], [4.95, W_R.zk[1] - 0.12, KRz], [4.95, 5.3, KRz], [4.95, 5.3, -1.17], [4.95, W_BW[1], -1.5], [W_BW[0] + W_BW[2], W_BW[1], -1.5]] });
+  // Abwasser: Fallstrang Nordecke → Boden → Revisionsschacht → Straße
+  strang('aw', top - 0.3, KZ - 0.25, null, 'Abwasser Fallstrang Nordecke');
+  L.push({ n: 'Abwasser zum Revisionsschacht', art: 'aw', g: 'KG', pts: [[W_R.aw[0], W_R.aw[1], KZ - 0.25], [W_SCHACHT[0], W_SCHACHT[1], W_SCHACHT[2] + 0.15]] });
+  L.push({ n: 'Abwasser zum Kanal (Straße)', art: 'aw', g: 'KG', pts: [[W_SCHACHT[0], W_SCHACHT[1], W_SCHACHT[2] + 0.12], [W_SCHACHT[0], T + 3, W_SCHACHT[2] + 0.05]] });
+  // Bad DG (Dusche + Waschbecken) im alten Kamin runter, an der Kellerdecke zur Küche, gemeinsam an der Waschraumwand runter
+  for (const [a, b, g] of [[5.3, 5.38, 'DG'], [2.75, 5.3, 'OG'], [0, 2.75, 'EG'], [KD - 0.12, 0, 'KG']]) L.push({ n: 'Abwasser Bad DG im alten Kamin', art: 'aw', g, pts: [[W_KAMIN[0], W_KAMIN[1], b], [W_KAMIN[0], W_KAMIN[1], a]] });
+  L.push({ n: 'Abwasser Bad DG → Küche (Kellerdecke)', art: 'aw', g: 'KG', pts: [[W_KAMIN[0], W_KAMIN[1], KD - 0.12], [3.38, W_KAMIN[1], KD - 0.12], [3.38, W_AWS, KD - 0.12]] });
+  L.push({ n: 'Abwasser Küche (durch die Kellerdecke)', art: 'aw', g: 'EG', st: iSp, pts: [[3.52, 8.26, 0.62], [3.38, 8.26, 0.05], [3.38, 8.26, -0.02]] });
+  L.push({ n: 'Abwasser Spülmaschine', art: 'aw', g: 'EG', st: iSm, pts: [[3.54, 7.18, 0.05], [3.38, 7.18, 0.02], [3.38, 8.26, 0.02]] });
+  L.push({ n: 'Abwasser Küche → Waschraumwand', art: 'aw', g: 'KG', pts: [[3.38, 8.26, -0.02], [3.38, 8.26, KD - 0.12], [3.38, W_AWS, KD - 0.12]] });
+  L.push({ n: 'Abwasser Küche + Bad DG an der Waschraumwand runter', art: 'aw', g: 'KG', pts: [[3.38, W_AWS, KD - 0.12], [2.3, W_AWS, KD - 0.12], [2.3, W_AWS, KZ + 0.3], [2.09, W_AWS, KZ + 0.3]] });
+  L.push({ n: 'Abwasser gemeinsam hinter Puffer + Turm → Nordecke', art: 'aw', g: 'KG', pts: [[2.09, W_AWS, KZ + 0.3], [0.33, W_AWS, KZ + 0.3], [0.33, W_R.aw[1] - 0.08, KZ + 0.3], [W_R.aw[0], W_R.aw[1], KZ + 0.25]] });
+  // Abzweige je Zapfstelle (Küche + Außenhähne oben eigens)
+  WASSER_STELLEN.forEach((s, i) => {
+    if (s.anz == null || s.kueche || s.typ === 'hahn') return;
+    const zf = W_ZF[s.g], za = s.z + s.anz, g = s.g, ay = s.y + (s.ay || 0);
+    const zl = s.g === 'KG' ? KR : zf + 0.12;   // Verteilung: KG unter der Decke, sonst im Estrich
+    const zweig = (art, off, zLeit) => { const [rx, ry] = W_R[art], yy = ry - 0.05 - off;
+      if (s.hinterWB) return [[rx, ry, zLeit], [rx, yy, zLeit], [s.hinterWB - off, yy, zLeit], [s.hinterWB - off, ay - off, zLeit], [s.x, ay - off, zLeit], [s.x, ay - off, za]];
+      return [[rx, ry, zLeit], [rx, yy, zLeit], [s.x + off, yy, zLeit], [s.x + off, ay, zLeit], [s.x + off, ay, za]]; };
+    L.push({ n: 'Kaltwasser ' + s.n, art: 'kw', g, st: i, nach: true, lauf: s.lauf ? 'masch' : null, pts: zweig('kw', 0, zl) });
+    if (s.ww) L.push({ n: 'Warmwasser ' + s.n, art: 'ww', g, st: i, nach: true, pts: zweig('ww', 0.06, zl + (s.g === 'KG' ? 0.08 : 0.04)) });
+    if (s.regen) L.push({ n: 'Regenduschkopf (Mischwasser von der Armatur)', art: 'ww', g, st: i, nach: true, pts: [[s.x, ay, za], [s.x, ay, s.z + s.regen + 0.03], [s.x, s.y, s.z + s.regen + 0.03]] });
+    const zo = s.typ === 'wb' ? s.z - 0.1 : s.z + 0.05;
+    if (s.g === 'KG' && s.typ === 'wb') { L.push({ n: 'Abwasser ' + s.n, art: 'aw', g, st: i, pts: [[s.x, s.y, zo], [s.x, s.y, KZ + 0.3], [s.x, W_AWS, KZ + 0.3]] }); return; }
+    if (s.typ === 'wama') { L.push({ n: 'Abwasser Waschmaschine', art: 'aw', g, st: i, pts: [[s.x, s.y, KZ + 0.6], [s.x, W_R.aw[1] - 0.06, KZ + 0.6], [W_R.aw[0], W_R.aw[1] - 0.06, KZ + 0.6]] }); return; }
+    const zab = zf - 0.1, ziel = s.kamin ? W_KAMIN : W_R.aw;
+    L.push({ n: 'Abwasser ' + s.n + (s.kamin ? ' (über den alten Kamin)' : ''), art: 'aw', g, st: i,
+      pts: [[s.x, s.aby ?? s.y, zo], [s.x, s.aby ?? s.y, zab], [s.x, ziel[1], zab], [ziel[0], ziel[1], zab]] });
+  });
+  for (const l of L) l.g = l.g || etage(l.pts[0][2]);
+  return L;
+}
+const wasserRoot = new THREE.Group(); wasserRoot.visible = false; inner.add(wasserRoot);
+const wasserEtagen = { KG: new THREE.Group(), EG: new THREE.Group(), OG: new THREE.Group(), DG: new THREE.Group(), AUSSEN: new THREE.Group() };
+for (const g of Object.values(wasserEtagen)) wasserRoot.add(g);
+const wasserObj = [], wasserHits = [], wasserRohr = [];
+function wasserBauen() {
+  if (WASSER.gebaut) return; WASSER.gebaut = true;
+  const mL = new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.28 });
+  const lin = (grp, pts) => grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map((p) => P(...p))), mL));
+  const ring = (grp, xy, z) => lin(grp, [...xy, xy[0]].map(([x, y]) => [x, y, z]));
+  ring(wasserEtagen.KG, [[0, 0], [B, 0], [B, T], [0, T]], KZ); ring(wasserEtagen.KG, [[0, 0], [B, 0], [B, T], [0, T]], KD);
+  ring(wasserEtagen.EG, [[0, WG.y], [B, WG.y], [B, T], [WF[1], T], [WF[1], T + WFT], [WF[0], T + WFT], [WF[0], T], [0, T]], 0.01);
+  ring(wasserEtagen.OG, [[0, 0], [B, 0], [B, T], [0, T]], 2.75); ring(wasserEtagen.DG, [[0, 0], [B, 0], [B, T], [0, T]], 5.425);
+  for (const [x, y] of [[0, 0], [B, 0], [B, T], [0, T]]) lin(wasserEtagen.AUSSEN, [[x, y, KZ], [x, y, TR]]);
+  lin(wasserEtagen.AUSSEN, [[-0.5, T + 3, 0.01], [B + 3, T + 3, 0.01]]);   // Straßenkante
+  // Schächte als schlichte Umrisse (ohne Schild): Steigstrang Nordecke + alter Kamin
+  const mS = new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.35 });
+  const schacht = (x0, x1, y0, y1, z0, z1, grp) => { const g = new THREE.BoxGeometry(x1 - x0, z1 - z0, y1 - y0), e = new THREE.LineSegments(new THREE.EdgesGeometry(g), mS);
+    e.position.copy(P((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)); grp.add(e); };
+  for (const [g, a, b] of [['KG', KZ, 0], ['EG', 0, 2.75], ['OG', 2.75, 5.425], ['DG', 5.425, 6.1]]) {
+    schacht(0.28, 0.6, 9.1, 9.27, a, b, wasserEtagen[g]); schacht(3.36, 3.87, 5.18, 5.54, Math.max(a, KD - 0.2), b, wasserEtagen[g]); }
+  WASSER_STELLEN.forEach((def) => {
+    const grp = wasserEtagen[def.g], quer = def.rot === 90 || def.rot === 270;
+    const sx = quer ? def.d : def.w, sy = quer ? def.w : def.d, c = P(def.x, def.y, def.z + def.h / 2);
+    const mat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.5, transparent: true, opacity: 0.6, emissive: 0x000000 });
+    const geo = def.zyl ? new THREE.CylinderGeometry(def.zyl, def.zyl, def.h, 24) : new THREE.BoxGeometry(Math.max(sx, 0.08), Math.max(def.h, 0.04), Math.max(sy, 0.08));
+    const knoten = new THREE.Group(); knoten.position.copy(c); grp.add(knoten);
+    const m = new THREE.Mesh(geo, mat); m.renderOrder = 9; knoten.add(m);
+    const kante = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0xcbd5e1, transparent: true, opacity: 0.55 }));
+    knoten.add(kante);
+    if (def.typ === 'wc') { const s = def.rot === 180 ? 1 : -1, sk = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.5, 0.14), mat); sk.position.set(0, 0.3, s * (def.d / 2 - 0.07)); knoten.add(sk); }
+    const hit = new THREE.Mesh(new THREE.SphereGeometry(Math.max(0.28, Math.min(0.6, Math.max(sx || 0.5, sy || 0.5, def.h) * 0.6)), 8, 6), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+    hit.userData.wasser = wasserObj.length; knoten.add(hit); wasserHits.push(hit);
+    const cv2 = document.createElement('canvas'); cv2.width = 300; cv2.height = 76; const tex = new THREE.CanvasTexture(cv2); tex.colorSpace = THREE.SRGBColorSpace;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false })); sp.scale.set(1.5, 0.38, 1);
+    sp.position.set(0, def.h / 2 + 0.3, 0); sp.renderOrder = 16; sp.visible = false; knoten.add(sp);
+    wasserObj.push({ def, knoten, m, mat, kante, sp, cv2, tex, laeuft: false });
+  });
+  const STR = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 4; const g = c.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 64, 4); g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(34, 0, 30, 4); return c; })();
+  for (const l of wasserLeitungen()) {
+    const pfad = new THREE.CurvePath(); const v = l.pts.map((p) => P(...p));
+    for (let i = 0; i < v.length - 1; i++) if (v[i].distanceTo(v[i + 1]) > 0.001) pfad.add(new THREE.LineCurve3(v[i], v[i + 1]));
+    if (!pfad.curves.length) continue;
+    const len = pfad.getLength(), tex = new THREE.CanvasTexture(STR); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(Math.max(1, len / 0.4), 1);
+    const r = l.art === 'aw' ? (l.st == null ? 0.05 : 0.032) : l.st == null ? 0.026 : 0.018;
+    const mat = new THREE.MeshBasicMaterial({ color: W_FARBE[l.art], transparent: true, opacity: 0.5 });
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(pfad, Math.max(12, Math.round(len * 8)), r, 6, false), mat); tube.renderOrder = 10;
+    const hit = new THREE.Mesh(new THREE.TubeGeometry(pfad, Math.max(12, Math.round(len * 4)), 0.16, 5, false), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+    const halter = new THREE.Group(); halter.add(tube); halter.add(hit); wasserEtagen[l.g].add(halter);
+    hit.userData.rohr = wasserRohr.length; wasserHits.push(hit);
+    wasserRohr.push({ l, tube, halter, mat, tex, lauf: 0 });
+  }
+}
+const wSv = (st, e) => { const x = st && st[e]; const v = x ? parseFloat(x.state) : NaN; return Number.isFinite(v) ? v : null; };
+function wasserDatenRechnen() {
+  const st = haZustaende() || {}, on = (e) => st[e]?.state === 'on';
+  const zl = st['sensor.zapfung_laufend'], heute = {};
+  for (const k of Object.keys(W_KAT)) heute[k] = wSv(st, 'sensor.wasser_heute_' + k);
+  const D = { flo: wSv(st, 'sensor.syr_connect_245124253_getflo'), bar: wSv(st, 'sensor.syr_connect_245124253_getbar'), cel: wSv(st, 'sensor.syr_connect_245124253_getcel'),
+    vol: wSv(st, 'sensor.syr_connect_245124253_getvol'), swm: wSv(st, 'sensor.wasserzahler_stadtwerke'), ventil: st['sensor.syr_ventil']?.state, alarm: st['sensor.syr_connect_245124253_getala']?.state,
+    zu: on('binary_sensor.wasser_abgesperrt'), lauft: on('binary_sensor.wasser_lauft'), warm: on('binary_sensor.warmwasser_wird_gezapft'), zirk: on('binary_sensor.cmi_zirkulationspumpe'),
+    t2: wSv(st, 'sensor.cmi_bwwp_mitte'), t11: wSv(st, 'sensor.cmi_t_speicher_mitte'), tww: wSv(st, 'sensor.cmi_t_warmwasser'), trl: wSv(st, 'sensor.cmi_t_zirkulation_rl'),
+    bwwpLauf: on('binary_sensor.bwwp_lauft'), leck: on('binary_sensor.keller_wassermelder_bwwp_uberflutung'), leckKabel: on('binary_sensor.keller_wassermelder_bwwp_kabel_ausgesteckt'),
+    winter: on('input_boolean.garten_winterfest'), frost: on('binary_sensor.frost_in_sicht'), giessen: st['sensor.giesspause_status']?.state,
+    gvorne: on('input_boolean.garten_vorne_laeuft'), ghinten: on('input_boolean.garten_hinten_laeuft'), liter: wSv(st, 'sensor.wasser_heute_liter'),
+    zapf: zl && zl.state !== 'unknown' && zl.state !== 'unavailable' ? { l: wSv(st, 'sensor.zapfung_laufend'), a: zl.attributes || {} } : null, heute };
+  D.fliesst = !D.zu && ((D.flo || 0) > 0 || D.lauft);
+  D.vorbei = W_KAT_VORBEI.reduce((a, k) => a + (heute[k] || 0), 0);
+  const syrSumme = Object.keys(W_KAT).filter((k) => !W_KAT_VORBEI.includes(k)).reduce((a, k) => a + (heute[k] || 0), 0);
+  D.pruef = D.liter == null ? 'ok' : Math.abs(syrSumme - D.liter) > 3 ? `Arten über SYR ${zahl(syrSumme)} l ≠ SYR heute ${zahl(D.liter)} l`
+    : Object.values(heute).some((v) => v != null && v < 0) ? 'negativer Tageswert' : 'ok';
+  for (const o of wasserObj) o.laeuft = !!(o.def.lauf && on(o.def.lauf)) || !!(o.def.ventil && D[o.def.ventil.includes('vorne') ? 'gvorne' : 'ghinten']);
+  const tempo = Math.max(0.4, Math.min(2.5, (D.flo || 300) / 500));
+  for (const r of wasserRohr) {
+    const k = r.l.lauf, zo = r.l.st != null ? wasserObj[r.l.st] : null;
+    r.lauf = k === 'kw' ? (D.fliesst ? tempo : 0) : k === 'warm' ? (D.warm && !D.zu ? 0.9 : 0) : k === 'zk' ? (D.zirk ? 0.5 : 0)
+      : k === 'haus' ? (D.fliesst || D.gvorne || D.ghinten ? tempo : 0) : k === 'bypass' ? (D.gvorne || D.ghinten ? 0.7 : 0) : k === 'garten' ? (D.gvorne || D.ghinten ? 0.7 : 0)
+      : k === 'gvorne' ? (D.gvorne ? 0.7 : 0) : k === 'ghinten' ? (D.ghinten ? 0.7 : 0) : k === 'masch' ? (zo && zo.laeuft && D.fliesst ? 0.8 : 0) : 0;
+  }
+  return D;
+}
+const wL = (v) => v == null ? '–' : `${zahl(v)} l`;
+const wT = (v) => v == null ? '–' : `${zahl(v, 1)} °C`;
+function wasserSchild(o, txt, farbe) {
+  const g = o.cv2.getContext('2d'); g.clearRect(0, 0, 300, 76); g.font = '600 26px system-ui'; const tw = Math.min(290, g.measureText(txt).width + 26);
+  g.fillStyle = 'rgba(15,23,42,0.88)'; g.strokeStyle = farbe; g.lineWidth = 3; g.beginPath(); g.roundRect((300 - tw) / 2, 12, tw, 50, 12); g.fill(); g.stroke();
+  g.fillStyle = '#f8fafc'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 150, 38, 280); o.tex.needsUpdate = true;
+}
+function wasserMalen() {
+  const D = WASSER.daten || {}, grp = WASSER.gruppe;
+  for (const o of wasserObj) {
+    const t = o.def.typ, sel = WASSER.wahl === o, inGrp = grp && o.def.kat && o.def.kat.includes(grp);
+    let farbe = null, txt = null, rand = '#38bdf8';
+    if (t === 'syr') { if (D.zu) { farbe = 0xef4444; txt = 'abgesperrt'; rand = '#ef4444'; } else if (D.fliesst) { farbe = 0x38bdf8; txt = `${zahl(D.flo || 0)} l/h`; } }
+    else if (t === 'bwwp') { farbe = D.leck ? 0xef4444 : D.bwwpLauf ? 0xfb923c : null; txt = D.leck ? 'Wasser am Boden!' : D.t2 != null ? `T2 ${zahl(D.t2, 1)} °C` : null; rand = '#ef4444'; }
+    else if (t === 'zirk') { farbe = D.zirk ? 0xf59e0b : null; txt = D.zirk ? 'Zirkulation an' : null; rand = '#f59e0b'; }
+    else if ((t === 'hahn' || t === 'gventil') && D.frost && !D.winter) { farbe = 0xef4444; txt = t === 'gventil' ? 'Frost: Garten entleeren' : null; rand = '#ef4444'; }
+    else if (o.laeuft) { farbe = t === 'hahn' ? 0x2dd4bf : 0x38bdf8; txt = t === 'hahn' ? 'Garten läuft' : `${o.def.n} läuft`; }
+    if (farbe != null) { o.mat.color.set(farbe); o.mat.emissive.set(farbe); o.mat.emissiveIntensity = 0.45; o.mat.opacity = 0.9; }
+    else if (inGrp) { o.mat.color.set(0x7dd3fc); o.mat.emissive.set(0x0ea5e9); o.mat.emissiveIntensity = 0.5; o.mat.opacity = 0.85; }
+    else { const winterAus = (t === 'hahn') && D.winter;
+      o.mat.color.set(t === 'schacht' ? 0x78716c : 0xcbd5e1); o.mat.emissive.set(0x000000); o.mat.opacity = t === 'schacht' ? 0.45 : winterAus ? 0.25 : grp ? 0.3 : 0.55; }
+    o.kante.material.color.set(sel || inGrp ? 0x38bdf8 : o.def.est ? 0xa78bfa : 0xcbd5e1); o.kante.material.opacity = sel || inGrp || o.def.est ? 1 : 0.55;
+    o.sp.visible = WASSER.schilder && !!txt; if (o.sp.visible) wasserSchild(o, txt, rand);
+  }
+  const wahlSt = WASSER.wahl ? wasserObj.indexOf(WASSER.wahl) : -1, F = WASSER.filter;
+  for (const r of wasserRohr) {
+    r.halter.visible = F === 'alle' || W_FILTER[F].includes(r.l.art);
+    const hl = wahlSt >= 0 && r.l.st === wahlSt, gesperrt = D.zu && r.l.nach, winterAus = D.winter && (r.l.lauf === 'gvorne' || r.l.lauf === 'ghinten');
+    r.mat.map = r.lauf ? r.tex : null; r.mat.needsUpdate = true;
+    r.mat.opacity = gesperrt || winterAus ? 0.15 : r.lauf || hl ? 0.95 : r.l.st == null ? 0.6 : 0.38;
+    r.mat.color.set(W_FARBE[r.l.art]);
+  }
+  document.getElementById('wasserBar').dataset.pruef = D.pruef || 'ok';
+  anfordern();
+}
+function wasserEtageAnwenden() {
+  const alle = WASSER.etage === 'alle';
+  for (const [et, grp] of Object.entries(wasserEtagen)) grp.visible = alle || et === WASSER.etage;
+  boden.material.transparent = true; boden.material.opacity = WASSER.etage === 'KG' ? 0.14 : 0.3; boden.material.depthWrite = false; boden.material.needsUpdate = true;
+  WASSER.zielY = WASSER.etage === 'KG' ? -1.2 : WASSER.etage === 'EG' ? 1.3 : WASSER.etage === 'OG' ? 4.0 : WASSER.etage === 'DG' ? 6.8 : WASSER.etage === 'AUSSEN' ? 1.4 : 3.8;
+  document.querySelectorAll('#wasserEtagen button').forEach((b) => b.classList.toggle('an', b.dataset.e === WASSER.etage));
+  document.querySelectorAll('#wasserFilter button').forEach((b) => b.classList.toggle('an', b.dataset.f === WASSER.filter));
+  document.getElementById('wasserSchilder').classList.toggle('an', WASSER.schilder);
+  document.getElementById('wasserHeute').classList.toggle('an', WASSER.key === 'H');
+  wasserMalen(); wasserKopf();
+}
+const W_VIOL = (t) => `<span style="border-bottom:2px solid #a78bfa">${t}</span>`;
+function wasserKopf() {
+  const D = WASSER.daten; if (!D) return;
+  document.querySelector('#kopf b').innerHTML = ic('wasser', '#38bdf8', 18) + `Wasser-Röntgen · ${D.zu ? 'Wasser abgesperrt' : D.fliesst ? 'fließt ' + zahl(D.flo || 0) + ' l/h' : 'kein Fluss'}`;
+  document.getElementById('kopf2').innerHTML = `heute ${wL(D.liter)} über SYR + ${W_VIOL(wL(D.vorbei))} Küche kalt, Spülmaschine, Garten · Druck ${D.bar == null ? '–' : zahl(D.bar, 1) + ' bar'} · BWWP T2 ${wT(D.t2)}`;
+  const z = D.zapf && D.lauft ? `Zapfung läuft${(D.zapf.l || 0) > 0 ? ': ' + wL(D.zapf.l) : ''}${D.warm ? ' (warm)' : ''} · ` : '';
+  document.getElementById('kopf3').textContent = z + `Kaltwasser ${wT(D.cel)} · Zirkulation ${D.zirk ? 'an' : 'aus'}${D.winter ? ' · Garten winterfest' : ''}${D.frost && !D.winter ? ' · Frost in Sicht: Garten entleeren!' : ''}`;
+}
+function wasserLegende() {
+  const s = (c, t, d) => `<span class="ll"><i style="display:inline-block;width:16px;height:${d || 3}px;background:${c}"></i>${t}</span>`;
+  document.getElementById('legende').innerHTML = 'Leitungen<div class="lleg">' + s('#38bdf8', 'Kaltwasser (SYR)') + s('#2dd4bf', 'am SYR vorbei') + s('#ef4444', 'Warmwasser') + s('#f59e0b', 'Zirkulation') + s('#a16207', 'Abwasser', 5)
+    + '<span class="ll"><i class="ldot" style="background:none;border:2px solid #a78bfa;box-sizing:border-box"></i>Schätzwert</span></div><div style="opacity:.75;margin-top:2px">Strichmuster wandert = Fluss gemessen · Wege in den Räumen schematisch</div>';
+}
+function wasserHeuteHtml() {
+  const D = WASSER.daten, h = D.heute, zeile = (k) => { const n = WASSER_STELLEN.filter((x) => x.kat && x.kat.includes(k)).length, v = W_KAT_VORBEI.includes(k);
+    return `<div class="row" data-k="${k}" style="cursor:pointer${WASSER.gruppe === k ? ';background:rgba(56,189,248,.18)' : ''}"><span class="k">${W_KAT[k]}${n > 1 ? ` <small style="opacity:.6">(${n} Stellen)</small>` : ''}</span><span class="v">${v ? W_VIOL(wL(h[k])) : wL(h[k])}</span></div>`; };
+  const syr = Object.keys(W_KAT).filter((k) => !W_KAT_VORBEI.includes(k)).sort((a, b) => (h[b] || 0) - (h[a] || 0));
+  return `<div class="hd"><span class="n">Heute ${wL((D.liter || 0) + D.vorbei)}</span><button id="wasserCardZu">✕</button></div><div class="g">Art antippen = Stellen markieren</div>`
+    + `<div class="row"><span class="k"><b>über SYR</b></span><span class="v">${wL(D.liter)}</span></div>` + syr.map(zeile).join('')
+    + `<div class="row"><span class="k"><b>am SYR vorbei</b></span><span class="v">${W_VIOL(wL(D.vorbei))}</span></div>` + W_KAT_VORBEI.map(zeile).join('');
+}
+function wasserStelleHtml(o, karte) {
+  const D = WASSER.daten, d = o.def, rows = [];
+  if (d.typ === 'syr') {
+    rows.push(['Durchfluss', D.flo == null ? '–' : zahl(D.flo) + ' l/h'], ['Druck', D.bar == null ? '–' : zahl(D.bar, 1) + ' bar'], ['Kaltwasser', wT(D.cel)],
+      ['Zähler SYR', D.vol == null ? '–' : zahl(D.vol, 3) + ' m³'], ['Ventil', D.zu ? 'abgesperrt' : D.ventil || '–'], ['heute', wL(D.liter)]);
+    if (D.alarm && !['unknown', 'unavailable', 'ff', 'FF', 'keiner', 'kein Alarm'].includes(D.alarm)) rows.push(['Alarm', D.alarm]);
+    if (D.zapf && D.lauft) rows.push(['Zapfung läuft', ((D.zapf.l || 0) > 0 ? wL(D.zapf.l) : '') + (D.zapf.a.start ? ' seit ' + new Date(D.zapf.a.start).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : '')]);
+  } else if (d.typ === 'ha') {
+    rows.push(['Zähler Stadtwerke', D.swm == null ? '–' : zahl(D.swm, 2) + ' m³'], ['Druck', D.bar == null ? '–' : zahl(D.bar, 1) + ' bar'], ['Weg', 'Straßenmauer → Garagenmauer (Zähler, Filter, Multiblock) → Decke → SYR'], ['davor abgezweigt', 'Küche kalt + Garten (am SYR vorbei)']);
+  } else if (d.typ === 'gventil') {
+    rows.push(['Garten', D.winter ? 'winterfest (zu, entleert)' : 'offen'], ['Frost in Sicht', D.frost ? 'ja' : 'nein']);
+  } else if (d.typ === 'bwwp') {
+    rows.push(['Speicher T2', wT(D.t2)], ['BWWP oben (T11)', wT(D.t11)], ['WW-Ausgang', wT(D.tww)], ['Zirkulation Rücklauf', wT(D.trl)], ['BWWP läuft', D.bwwpLauf ? 'ja' : 'nein'],
+      ['warm gezapft', D.warm ? 'ja' : 'nein'], ['Wassermelder', D.leck ? 'Wasser am Boden!' : D.leckKabel ? 'Fühlerkabel ausgesteckt' : 'trocken']);
+  } else if (d.typ === 'zirk') rows.push(['Pumpe', D.zirk ? 'an' : 'aus'], ['Rücklauf', wT(D.trl)], ['Weg', 'bis Bad DG, dort Umkehr · Küche ohne Zirkulation']);
+  else if (d.typ === 'kopf') rows.push(['Anschluss', 'von der Armatur an der Treppenwand, über dem Abfluss']);
+  else if (d.typ === 'schacht') rows.push(['Tiefe', '70 cm unter Kellerboden'], ['weiter', 'Richtung Straße in den Kanal']);
+  else {
+    rows.push(['Anschluss', (d.kueche || d.typ === 'hahn' ? 'kalt am SYR vorbei' : 'kalt über SYR') + (d.ww ? ' + warm' : '')],
+      ['Abwasser', d.kamin ? 'alter Kamin → Kellerdecke → Waschraumwand' : d.kueche ? 'Kellerdecke → Waschraumwand' : d.typ === 'hahn' ? '–' : d.g === 'KG' && d.typ === 'wb' ? 'gemeinsames Rohr → Nordecke' : 'Fallstrang Nordecke']);
+    if (d.kat) for (const k of d.kat) { const n = WASSER_STELLEN.filter((x) => x.kat && x.kat.includes(k)).length, v = W_KAT_VORBEI.includes(k);
+      rows.push([`${W_KAT[k]} heute`, (v ? W_VIOL(wL(D.heute[k])) : wL(D.heute[k])) + (n > 1 ? ` (alle ${n} zusammen)` : '')]); }
+    if (d.lauf) rows.push(['Maschine', o.laeuft ? 'läuft' : 'aus']);
+    if (d.ventil) rows.push(['Ventil', D.winter ? 'Winter: abgestellt' : o.laeuft ? 'läuft' : 'zu'], ['Gießen', D.giessen || '–']);
+  }
+  const et = d.g === 'AUSSEN' ? 'Außen' : d.g;
+  return (karte ? `<div class="hd"><span class="n">${d.n}</span><button id="wasserCardZu">✕</button></div>` : `<div class="n">${d.n}</div>`)
+    + `<div class="g">${et}</div>` + rows.map(([k, v]) => karte ? `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>` : `${k}: <b>${v}</b><br>`).join('');
+}
+function wasserRohrHtml(r, karte) {
+  const D = WASSER.daten, rows = [['Art', W_ART[r.l.art]], ['Fluss jetzt', r.lauf ? 'ja' : r.l.art === 'aw' ? 'nicht gemessen' : r.l.art === 'kb' && !r.l.lauf ? 'nicht gemessen' : D.zu && r.l.nach ? 'abgesperrt' : 'nein']];
+  if (r.l.st != null) rows.push(['Weg', 'im Raum schematisch']);
+  return (karte ? `<div class="hd"><span class="n">${r.l.n}</span><button id="wasserCardZu">✕</button></div>` : `<div class="n">${r.l.n}</div>`)
+    + rows.map(([k, v]) => karte ? `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>` : `${k}: <b>${v}</b><br>`).join('');
+}
+function wasserTreffer(rc) {
+  const z = wasserHits.filter((h) => h.parent.visible && h.parent.parent.visible);
+  const t = rc.intersectObjects(z, false)[0]; if (!t) return null;
+  return t.object.userData.rohr != null ? 'R:' + t.object.userData.rohr : 'S:' + t.object.userData.wasser;
+}
+const wasserHtml = (key, karte) => key === 'H' ? wasserHeuteHtml() : key.startsWith('R:') ? wasserRohrHtml(wasserRohr[+key.slice(2)], karte) : wasserStelleHtml(wasserObj[+key.slice(2)], karte);
+function wasserHover(key, ev) {
+  if (!key || !ev) { tip.style.display = 'none'; return; }
+  tip.innerHTML = wasserHtml(key, false); tip.style.display = 'block';
+  const r = cv.getBoundingClientRect(); let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 12;
+  if (x + tip.offsetWidth > r.width - 6) x = ev.clientX - r.left - tip.offsetWidth - 14; if (y + tip.offsetHeight > r.height - 6) y = r.height - tip.offsetHeight - 6;
+  tip.style.left = Math.max(x, 4) + 'px'; tip.style.top = Math.max(y, 4) + 'px';
+}
+function wasserKarte(key) {
+  const card = document.getElementById('wasserCard'); WASSER.key = key;
+  WASSER.wahl = key && key.startsWith('S:') ? wasserObj[+key.slice(2)] : null;
+  if (key !== 'H') WASSER.gruppe = null;
+  document.getElementById('wasserHeute').classList.toggle('an', key === 'H');
+  if (!key) { card.hidden = true; document.body.classList.remove('wasser-card'); wasserMalen(); return; }
+  card.innerHTML = wasserHtml(key, true); card.hidden = false; document.body.classList.add('wasser-card');
+  document.getElementById('wasserCardZu').onclick = () => wasserKarte(null);
+  if (key === 'H') card.querySelectorAll('[data-k]').forEach((z) => { z.onclick = () => { WASSER.gruppe = WASSER.gruppe === z.dataset.k ? null : z.dataset.k; wasserKarte('H'); }; });
+  wasserMalen();
+}
+function wasserKlick(key) { tip.style.display = 'none'; wasserKarte(key && key !== WASSER.key ? key : null); }
+function wasserAktualisieren() { WASSER.daten = wasserDatenRechnen(); wasserLegende(); wasserEtageAnwenden(); if (WASSER.key) wasserKarte(WASSER.key); }
+function wasserStart(opts = {}) {
+  if (quelle === 'web') return;   // nur im HA-Dashboard
+  if (SIM.an) simEnde(); if (FBH.an) fbhEnde(); if (LICHT.an) lichtEnde(); if (STROM.an) stromEnde();
+  wasserBauen();
+  WASSER.blick = { pos: cam.position.clone(), ziel: controls.target.clone() };
+  WASSER.an = true; if (opts.etage) WASSER.etage = opts.etage;
+  document.body.classList.add('wasser'); document.getElementById('wasserBar').hidden = false; tip.style.display = 'none';
+  huelleRoentgen(true); wasserRoot.visible = true;
+  lichterTueren(haZustaende(), new URLSearchParams(location.search));
+  wasserAktualisieren();
+  if (cv.clientWidth < 520) { cam.position.sub(controls.target).multiplyScalar(1.25).add(controls.target); controls.update(); }
+}
+function wasserEnde() {
+  WASSER.an = false; WASSER.wahl = null; WASSER.key = null; WASSER.zielY = null; WASSER.gruppe = null;
+  document.body.classList.remove('wasser', 'wasser-card');
+  document.getElementById('wasserBar').hidden = true; document.getElementById('wasserCard').hidden = true; tip.style.display = 'none';
+  wasserRoot.visible = false;
+  boden.material.transparent = false; boden.material.opacity = 1; boden.material.depthWrite = true; boden.material.needsUpdate = true;
+  huelleRoentgen(false); lichtLegendeMalen();
+  if (WASSER.blick) { cam.position.copy(WASSER.blick.pos); controls.target.copy(WASSER.blick.ziel); controls.update(); WASSER.blick = null; }
+  aktualisieren();
+}
+function wasserSchritt() {
+  let fl = false; const t = performance.now(), dt = Math.min(0.1, (t - (WASSER.t0 || t)) / 1000); WASSER.t0 = t;
+  for (const r of wasserRohr) if (r.lauf && r.halter.visible && r.halter.parent.visible) { r.tex.offset.x -= dt * r.lauf; fl = true; }
+  return fl;
+}
+document.getElementById('wasserZu').onclick = wasserEnde;
+document.getElementById('wasserSchilder').onclick = () => { WASSER.schilder = !WASSER.schilder; wasserEtageAnwenden(); };
+document.getElementById('wasserHeute').onclick = () => wasserKarte(WASSER.key === 'H' ? null : 'H');
+document.querySelectorAll('#wasserEtagen button').forEach((b) => { b.onclick = () => { WASSER.etage = b.dataset.e; if (WASSER.wahl && WASSER.etage !== 'alle' && WASSER.wahl.def.g !== WASSER.etage) wasserKarte(null); wasserEtageAnwenden(); }; });
+document.querySelectorAll('#wasserFilter button').forEach((b) => { b.onclick = () => { WASSER.filter = WASSER.filter === b.dataset.f ? 'alle' : b.dataset.f; wasserEtageAnwenden(); }; });
+
 // ---------- Größe + Schleife ----------
 function groesse() { const w = cv.clientWidth, h = cv.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h;
-  cam.fov = w / h < 1.1 ? 50 : 38; cam.updateProjectionMatrix(); if (FBH.an) fbhEtageAnwenden(); if (LICHT.an) lichtEtageAnwenden(); if (STROM.an) stromEtageAnwenden(); try { anfordern(); } catch (e) {} }
+  cam.fov = w / h < 1.1 ? 50 : 38; cam.updateProjectionMatrix(); if (FBH.an) fbhEtageAnwenden(); if (LICHT.an) lichtEtageAnwenden(); if (STROM.an) stromEtageAnwenden(); if (WASSER.an) wasserEtageAnwenden(); try { anfordern(); } catch (e) {} }
 new ResizeObserver(groesse).observe(cv); groesse(); reset();
 // Schilder ausblenden, wenn das Haus zwischen Kamera und Schild liegt (Sichtstrahl gegen Hausflächen, ohne Module/Glas)
 const verdecker = () => inner.children.filter((o) => o.isMesh && !module.includes(o) && o.material !== matGlas && o.material !== matGlasDach && !o.material.transparent);
 const sr = new THREE.Raycaster(), wp = new THREE.Vector3();
 function sichtbarkeit() {
-  if (FBH.an || LICHT.an || STROM.an) { for (const s of [...Object.values(schilder).map((o) => o.s), ...ETIKETTEN]) s.visible = false; return; }
+  if (FBH.an || LICHT.an || STROM.an || WASSER.an) { for (const s of [...Object.values(schilder).map((o) => o.s), ...ETIKETTEN]) s.visible = false; return; }
   const vd = verdecker();
   for (const s of [...Object.values(schilder).map((o) => o.s), ...ETIKETTEN]) { s.getWorldPosition(wp); const d = wp.distanceTo(cam.position);
     sr.set(cam.position, wp.clone().sub(cam.position).normalize()); sr.far = d - 0.4; s.visible = sr.intersectObjects(vd, false).length === 0; } }
@@ -3255,10 +3676,15 @@ function schleife() { const bew = controls.update(); let fl = false;
     if (STROM.zielY != null) { const dy = STROM.zielY - controls.target.y;
       if (Math.abs(dy) > 0.01) { controls.target.y += dy * 0.14; controls.update(); fl = bedarf = true; } else { controls.target.y = STROM.zielY; STROM.zielY = null; } }
   }
+  if (WASSER.an) {
+    if (wasserSchritt()) { fl = true; const t = performance.now(); if (t - (WASSER.zeichnen || 0) > 50) { WASSER.zeichnen = t; bedarf = true; } }
+    if (WASSER.zielY != null) { const dy = WASSER.zielY - controls.target.y;
+      if (Math.abs(dy) > 0.01) { controls.target.y += dy * 0.14; controls.update(); fl = bedarf = true; } else { controls.target.y = WASSER.zielY; WASSER.zielY = null; } }
+  }
   if (bew || bedarf) { if (!bew || fr++ % 6 === 0) sichtbarkeit(); renderer.render(scene, cam); bedarf = false; }
   if (bew || zieht || fl) requestAnimationFrame(schleife); else laeuft = false; }
 controls.addEventListener('change', anfordern);
-controls.addEventListener('start', () => { zieht = true; FBH.zielY = null; LICHT.zielY = null; STROM.zielY = null; anfordern(); });
+controls.addEventListener('start', () => { zieht = true; FBH.zielY = null; LICHT.zielY = null; STROM.zielY = null; WASSER.zielY = null; anfordern(); });
 controls.addEventListener('end', () => { zieht = false; anfordern(); });
 anfordern();
 aktualisieren().then(() => {
@@ -3274,22 +3700,23 @@ aktualisieren().then(() => {
   }
 });
 setInterval(aktualisieren, 5000);
-window.__pv3d = { SIM, SIMW, simStart, simTagRechnen, FBH, fbhStart, fbhEnde, fbhKarteZeigen, fbhEtageAnwenden, FBH_KREISE, LICHT, lichtStart, lichtEnde, lichtKarteZeigen, lichtEtageAnwenden, LICHT_DEF, LICHT_RAEUME, DREH, windPfeil, inner, haus, P, schilder, cam, THREE, controls, FLUEGEL };   // für Tests
+window.__pv3d = { WASSER, wasserStart, wasserEnde, wasserRohr, wasserObj, SIM, SIMW, simStart, simTagRechnen, FBH, fbhStart, fbhEnde, fbhKarteZeigen, fbhEtageAnwenden, FBH_KREISE, LICHT, lichtStart, lichtEnde, lichtKarteZeigen, lichtEtageAnwenden, LICHT_DEF, LICHT_RAEUME, DREH, windPfeil, inner, haus, P, schilder, cam, THREE, controls, FLUEGEL };   // für Tests
 
 // ---- Schichten-Menü (Entwurf E0, 04.12.2026): genau eine Fach-Schicht aktiv ----
 {
   const SCH = [['haus', 'haus', 'Haus (normal)'], ['waerme', 'fbh', 'Wärme / FBH'], ['licht', 'licht', 'Licht'], ['strom', 'sicherung', 'Strom'], ['wasser', 'wasser', 'Wasser']];
   const menue = document.getElementById('schichtMenue'), knopf = document.getElementById('zschicht');
   for (const [k, icn, txt] of SCH) { const b = menue.querySelector(`[data-s="${k}"]`); b.innerHTML = ic(icn) + `<span>${txt}</span>` + (b.disabled ? '<i>kommt</i>' : ''); }
-  const aktiv = () => FBH.an ? 'waerme' : LICHT.an ? 'licht' : STROM.an ? 'strom' : 'haus';
+  const aktiv = () => FBH.an ? 'waerme' : LICHT.an ? 'licht' : STROM.an ? 'strom' : WASSER.an ? 'wasser' : 'haus';
   const zeigen = () => { const a = aktiv(); menue.querySelectorAll('button').forEach((b) => b.classList.toggle('an', b.dataset.s === a)); knopf.classList.toggle('an', a !== 'haus'); };
   knopf.onclick = (e) => { e.stopPropagation(); zeigen(); menue.classList.toggle('auf'); };
   menue.onclick = (e) => {
     const b = e.target.closest('button'); if (!b || b.disabled) return; e.stopPropagation();
     const s = b.dataset.s, a = aktiv(); menue.classList.remove('auf');
     if (s === a) return;
-    if (s === 'haus') { if (FBH.an) fbhEnde(); if (LICHT.an) lichtEnde(); if (STROM.an) stromEnde(); }
+    if (s === 'haus') { if (FBH.an) fbhEnde(); if (LICHT.an) lichtEnde(); if (STROM.an) stromEnde(); if (WASSER.an) wasserEnde(); }
     else if (s === 'strom') stromStart();
+    else if (s === 'wasser') wasserStart();
     else if (s === 'waerme') fbhStart();      // beendet Licht selbst
     else if (s === 'licht') lichtStart();     // beendet FBH selbst
     setTimeout(zeigen, 50);
