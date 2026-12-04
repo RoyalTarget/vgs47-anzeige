@@ -180,6 +180,57 @@
     body.licht #legende { top: 76px; right: 8px; font-size: 9.5px; }
     body.licht.licht-card #legende { display: none; }
   }
+  /* Strom-Röntgen (Entwurf E1, 04.12.2026) – Kopie der Licht-Regeln */
+  body.strom #hinweis { display: none; }
+  #stromBar { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 246px); background: rgba(17,20,27,.92); border: 1px solid #3f4856;
+              border-radius: 10px; padding: 6px 8px; box-shadow: 0 4px 16px rgba(0,0,0,.55); z-index: 4; font-size: 12px; backdrop-filter: blur(6px); }
+  #stromBar[hidden] { display: none; }
+  #stromBar .z { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  #stromBar .zw { display: inline-flex; gap: 4px; align-items: center; }
+  #stromBar button { background: #232833; color: var(--fg); border: 1px solid #475569; border-radius: 999px; height: 26px; padding: 0 9px; font: 500 11.5px system-ui, -apple-system, sans-serif; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+  #stromBar button svg { width: 14px; height: 14px; margin-right: 0; vertical-align: 0; }
+  #stromBar .zw button.an { background: #facc15; color: #111; border-color: #facc15; font-weight: 600; }
+  #stromBar button.opt.an { background: #3f4856; border-color: #cbd5e1; color: #fff; }
+  #stromBar .sep { width: 1px; height: 16px; background: #3f4856; margin: 0 2px; }
+  #stromBar .sub { margin-top: 5px; font-size: 10.5px; color: var(--grau); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; line-height: 1.35; }
+  #stromBar .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 3px; }
+  #stromBar .ring { display: inline-block; width: 7px; height: 7px; border-radius: 50%; border: 1.5px dashed #64748b; margin-right: 3px; vertical-align: -1px; box-sizing: border-box; }
+  #stromCard { position: absolute; left: 8px; bottom: 86px; width: 325px; max-width: calc(100% - 16px); background: rgba(17,20,27,.96); border: 1px solid #52525b;
+               border-radius: 10px; padding: 9px 11px; box-shadow: 0 6px 22px rgba(0,0,0,.65); z-index: 6; font-size: 12px; line-height: 1.48; backdrop-filter: blur(8px); max-height: 55vh; overflow-y: auto; }
+  #stromCard[hidden] { display: none; }
+  #stromCard .hd { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  #stromCard .hd .n { font-weight: 700; font-size: 13.5px; flex: 1 1 auto; min-width: 0; }
+  #stromCard .hd button { background: #27272a; color: var(--fg); border: 1px solid #52525b; border-radius: 6px; width: 26px; height: 24px; font-size: 13px; cursor: pointer; padding: 0; line-height: 1; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  #stromCard .hd button svg { width: 14px; height: 14px; margin: 0; }
+  #stromCard .row { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid rgba(255,255,255,.07); padding: 3px 0; }
+  #stromCard .row .k { color: var(--grau); flex: 0 0 auto; }
+  #stromCard .row .v { font-weight: 600; text-align: right; }
+  #stromCard .badge, #tip .badge { display: inline-block; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 999px; margin-left: 5px; vertical-align: 1px; }
+  #stromCard .b-an, #tip .b-an { background: rgba(250,204,21,.22); color: #fde047; border: 1px solid #f59e0b; }
+  #stromCard .b-l-aus, #tip .b-l-aus { background: rgba(148,163,184,.16); color: #cbd5e1; border: 1px solid #64748b; }
+  #stromCard .b-unb, #tip .b-unb { background: rgba(100,116,139,.14); color: #94a3b8; border: 1px dashed #64748b; }
+  #stromCard .rlist { margin-top: 4px; border-top: 1px solid rgba(255,255,255,.08); }
+  #stromCard .ritem { display: flex; align-items: center; gap: 6px; padding: 5px 4px; border-bottom: 1px solid rgba(255,255,255,.06); cursor: pointer; border-radius: 5px; }
+  #stromCard .ritem:hover { background: rgba(255,255,255,.06); }
+  #stromCard .ritem .rd { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+  #stromCard .ritem .rn { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #stromCard .ritem .rv { font-variant-numeric: tabular-nums; color: var(--grau); font-size: 11px; white-space: nowrap; }
+  @media (max-width: 560px) {
+    #stromBar { left: 6px; right: 6px; bottom: 42px; max-width: none; padding: 5px 6px; }
+    #stromBar .z { flex-wrap: nowrap; gap: 3px; overflow-x: auto; scrollbar-width: none; }
+    #stromBar .z::-webkit-scrollbar { display: none; }
+    #stromBar .zw { gap: 3px; }
+    #stromBar button { height: 28px; padding: 0 7px; font-size: 11px; flex: 0 0 auto; }
+    #stromBar .ltxt { display: none; }
+    #stromBar .sep { margin: 0 1px; }
+    #stromBar .sub { display: none; }
+    #stromCard { left: 6px; right: 6px; width: auto; bottom: 88px; padding: 8px 10px; font-size: 11.5px; max-height: 46vh; }
+    body.strom #kopf { right: 8px; font-size: 12px; }
+    body.strom #kopf b { font-size: 14px; }
+    body.strom #kopf3 { display: block; max-width: 56%; }
+    body.strom #legende { top: 76px; right: 8px; font-size: 9.5px; }
+    body.strom.strom-card #legende { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -230,7 +281,17 @@
     <span>· Lampe oder Raum-Schild antippen = Details</span>
   </div>
 </div>
-<div id="schichtMenue"><div class="sk">Schicht</div><button data-s="haus"></button><button data-s="waerme"></button><button data-s="licht"></button><button data-s="strom" disabled></button><button data-s="wasser" disabled></button></div><div id="knoepfe"><button id="zschicht" style="display:none" title="Schichten: Haus, Wärme, Licht …"></button><button id="zlicht" style="display:none" title="Licht-Röntgenansicht (alle Lampen im Haus)"></button><button id="zfbh" style="display:none" title="FBH-Röntgenansicht (Fußbodenheizung im Haus)"></button><button id="zsonne" title="Sonnenstand einstellen (Datum + Uhrzeit)"></button><button id="zin" title="näher"></button><button id="zout" title="weiter"></button><button id="zmerk" title="Diese Ansicht als Startansicht merken"></button><button id="zreset" title="Zur Startansicht (Doppelklick: Standard)"></button></div>
+<div id="stromCard" hidden></div>
+<div id="stromBar" hidden>
+  <div class="z">
+    <span class="zw" id="stromEtagen"><button data-e="alle" class="an">Alle</button><button data-e="DG">DG</button><button data-e="OG">OG</button><button data-e="EG">EG</button><button data-e="KG">KG</button><button data-e="AUSSEN">Außen</button></span>
+    <span class="sep"></span>
+    <button id="stromSchilder" class="opt an" title="Wert-Schilder ein-/ausblenden">🏷</button>
+    <button id="stromZu" style="margin-left:auto" title="Strom-Röntgen beenden">✕</button>
+  </div>
+  <div class="sub"><span>Gerät oder Kabel antippen = Details · Werte der Geräte ≤ 1 min</span></div>
+</div>
+<div id="schichtMenue"><div class="sk">Schicht</div><button data-s="haus"></button><button data-s="waerme"></button><button data-s="licht"></button><button data-s="strom"></button><button data-s="wasser" disabled></button></div><div id="knoepfe"><button id="zschicht" style="display:none" title="Schichten: Haus, Wärme, Licht …"></button><button id="zlicht" style="display:none" title="Licht-Röntgenansicht (alle Lampen im Haus)"></button><button id="zfbh" style="display:none" title="FBH-Röntgenansicht (Fußbodenheizung im Haus)"></button><button id="zsonne" title="Sonnenstand einstellen (Datum + Uhrzeit)"></button><button id="zin" title="näher"></button><button id="zout" title="weiter"></button><button id="zmerk" title="Diese Ansicht als Startansicht merken"></button><button id="zreset" title="Zur Startansicht (Doppelklick: Standard)"></button></div>
 <div id="tip"></div>
 <script type="module">
 import * as THREE from './lib/three.module.min.js';
@@ -439,18 +500,18 @@ kiste(B, B + 3.12, GAR[0], GAR[1], GH, GH + 0.08, new THREE.MeshStandardMaterial
 { const k = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 8.7, 20), new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.7, roughness: 0.3 }));
   k.position.copy(P(B + 0.25, 1.15, 4.35)); k.castShadow = true; k.userData.schattenName = 'Kamin'; inner.add(k); }   // Kamin an der Gartenecke des Giebels (Nutzer)
 // Windfang Straßenseite (Dach 7°, +2,85) und Wintergarten Gartenseite (Glas)
-const WF = [1.2, 3.9], WFT = 1.9;
-const HT = { x0: 2.05, x1: 3.05, z1: 2.15, y: T + WFT }, HN = 1.4, WFH = 2.62, GB = [2.22, 2.54];   // Haustür vorn, Nischentiefe, Windfang-Höhe, Glasband unten/oben
+const WF = [0.91, 3.72], WFT = 1.68, WFD = 0.6;   // 04.12.2026 Nutzer vermessen: innen 1,43–3,20, Wände inkl. Dämmung 0,52, 1,68 vor Fassade, Dach 0,60 über (Auswertungen/Grundriss/windfang_skizze_2026-12-04.txt)
+const HT = { x0: 2.10, x1: 3.20, z1: 2.15, y: T + WFT }, HN = 1.4, WFH = 2.62, GB = [2.22, 2.54];   // Haustür vorn, Nischentiefe, Windfang-Höhe, Glasband unten/oben
 // 02.12.2026: Windfang als 3 Wände mit Löchern (Haustür + Glasband vorn, Glasband auch an beiden Seiten), alles eingerückt
 WAND.wfv = { punkt: (u, v) => P(u, T + WFT, v), innen: new THREE.Vector3(0, 0, -1), umriss: [[WF[0], 0], [WF[1], 0], [WF[1], WFH], [WF[0], WFH]], loch: [] };
 WAND.wfn = { punkt: (u, v) => P(WF[0], u, v), innen: new THREE.Vector3(1, 0, 0), quer: true, umriss: [[T, 0], [T + WFT, 0], [T + WFT, WFH], [T, WFH]], loch: [] };
 WAND.wfs = { punkt: (u, v) => P(WF[1], u, v), innen: new THREE.Vector3(-1, 0, 0), quer: true, umriss: [[T, 0], [T + WFT, 0], [T + WFT, WFH], [T, WFH]], loch: [] };
 poly([[WF[0], T, WFH], [WF[1], T, WFH], [WF[1], T + WFT, WFH], [WF[0], T + WFT, WFH]], matWand);
 laibung('wfv', HT.x0, HT.x1, 0, HT.z1, EIN, false); nische(HT.x0, HT.x1, HT.y - EIN, HT.y - HN, HT.z1);
-poly([[WF[0] - 0.1, T, 2.85], [WF[1] + 0.1, T, 2.85], [WF[1] + 0.1, T + WFT + 0.15, 2.85 - G7 * (WFT + 0.15)], [WF[0] - 0.1, T + WFT + 0.15, 2.85 - G7 * (WFT + 0.15)]], matBlech);
+poly([[WF[0] - 0.1, T, 2.85], [WF[1] + 0.1, T, 2.85], [WF[1] + 0.1, T + WFT + WFD, 2.85 - G7 * (WFT + WFD)], [WF[0] - 0.1, T + WFT + WFD, 2.85 - G7 * (WFT + WFD)]], matBlech);
 // Wintergarten 5,90 × 4,0 m (Nutzer 01.10.2026). 23.11.2026 (Fotos): Dach zum Garten geneigt (Hauswand +2,85 → vorne +2,45),
 // Front + SW-Seite Glas in weißen Rahmen (Aufteilung siehe unten, 02.12.2026)
-const WG = { x0: 0.04, x1: B - 0.04, y: -4.0, zh: 3.25, zv: 2.45 };   // zh 2,85 → 3,25 (02.12.2026, Nutzer-Foto + Bauplan-Schnitt: Anschluss ~0,6 m unter Emils Fensterbrüstung)
+const WG = { x0: 0.04, x1: B - 0.04, y: -4.0, zh: 3.25, zv: 2.45 }, WGS = 0, wgZ = (y) => WG.zh + (WG.zv - WG.zh) * (y / WG.y);   // zh 2,85 → 3,25 (02.12.2026, Nutzer-Foto + Bauplan-Schnitt: Anschluss ~0,6 m unter Emils Fensterbrüstung)
 { const matWGDach = new THREE.MeshStandardMaterial({ color: 0xdbeafe, roughness: 0.2, transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide });
   matGlas.depthWrite = false;   // sonst verdeckt das Glas die Lichtpunkte im Wintergarten (Sortierung nach Mesh-Ursprung)
   const TX = [WG.x0 + 2 * (WG.x1 - WG.x0) / 8, WG.x0 + 6 * (WG.x1 - WG.x0) / 8];   // 02.12.2026 (Nutzer): alle 4 Türen (Module 3–6) als eigene Flügel, kein festes Glas
@@ -458,18 +519,20 @@ const WG = { x0: 0.04, x1: B - 0.04, y: -4.0, zh: 3.25, zv: 2.45 };   // zh 2,85
                    poly([[TX[1], WG.y, 0], [WG.x1, WG.y, 0], [WG.x1, WG.y, WG.zv], [TX[1], WG.y, WG.zv]], matGlas, false),
                    poly([[TX[0], WG.y, 2.26], [TX[1], WG.y, 2.26], [TX[1], WG.y, WG.zv], [TX[0], WG.y, WG.zv]], matGlas, false),   // 02.12.2026: Oberlicht über den Türen (sonst dunkler Spalt bis zum Rähm)
                    poly([[WG.x0, 0, 0], [WG.x0, WG.y, 0], [WG.x0, WG.y, WG.zv], [WG.x0, 0, WG.zh]], matWand, false),   // 23.11.2026 (Innenfotos): Seite zu Nr. 45 = Wand mit Regal, kein Glas
-                   poly([[WG.x1, 0, 0], [WG.x1, WG.y, 0], [WG.x1, WG.y, WG.zv], [WG.x1, 0, WG.zh]], matGlas, false),
-                   poly([[WG.x0 - 0.05, 0, WG.zh + 0.02], [WG.x1 + 0.05, 0, WG.zh + 0.02], [WG.x1 + 0.05, WG.y - 0.12, WG.zv - 0.01], [WG.x0 - 0.05, WG.y - 0.12, WG.zv - 0.01]], matWGDach, false)]) m.receiveShadow = false;
+                   poly([[WG.x1, WGS, 0], [WG.x1, WG.y, 0], [WG.x1, WG.y, WG.zv], [WG.x1, WGS, wgZ(WGS)]], matGlas, false),
+                   poly([[WG.x1, 0, 0], [WG.x1, WGS, 0], [WG.x1, WGS, wgZ(WGS)], [WG.x1, 0, WG.zh]], matWand, false),   // WGS 0: SW-Seite 5 Fenstermodule bis zur alten Hausmauer (Nutzer 04.12.2026; der 1,00-Stutz ist der Pfeiler der WZ-Öffnung von innen)
+                   poly([[WG.x0 - 0.05, -0.3, wgZ(-0.3) + 0.02], [WG.x1 + 0.05, -0.3, wgZ(-0.3) + 0.02], [WG.x1 + 0.05, WG.y - 0.12, WG.zv - 0.01], [WG.x0 - 0.05, WG.y - 0.12, WG.zv - 0.01]], matWGDach, false)]) m.receiveShadow = false;
   const matWeiss = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.6 });
+  kiste(WG.x0, WG.x1, -0.3, 0, 3.16, WG.zh + 0.02, matWeiss);   // 04.12.2026 Nutzer-Foto: 30 cm geschlossener Deckenstreifen an der Hausmauer, darin die 8 Spots; Dachglas beginnt dahinter
   // 02.12.2026 (Nutzer + Fotos): Front SO 8 Module (von Nr. 45 → SW): 2 Fenster · 4 bodentiefe Türen · 2 Fenster; SW-Seite 5 Fenster;
   // alle Fenster auf einem Mäuerchen ≈ 0,40 m, Wand zu Nr. 45 ohne Glas. Sensor-Tür = SW-äußerste Tür (von innen die rechte), Modul 6
-  const MW = (WG.x1 - WG.x0) / 8, MX = (i) => WG.x0 + i * MW, BR = 0.4, SW5 = -WG.y / 5;
+  const MW = (WG.x1 - WG.x0) / 8, MX = (i) => WG.x0 + i * MW, BR = 0.4, SW5 = (WGS - WG.y) / 5;
   kiste(MX(0), MX(2), WG.y - 0.03, WG.y + 0.2, 0, BR, matWand); kiste(MX(6), MX(8), WG.y - 0.03, WG.y + 0.2, 0, BR, matWand);   // Mäuerchen vorne
-  kiste(WG.x1 - 0.2, WG.x1 + 0.03, WG.y - 0.03, 0, 0, BR, matWand);                                                               // Mäuerchen SW
+  kiste(WG.x1 - 0.2, WG.x1 + 0.03, WG.y - 0.03, WGS, 0, BR, matWand);                                                               // Mäuerchen SW
   for (let i = 0; i <= 8; i++) kiste(MX(i) - 0.035, MX(i) + 0.035, WG.y - 0.02, WG.y + 0.06, 0, WG.zv, matWeiss);                // Pfosten vorne
-  for (let i = 0; i < 5; i++) { const yy = WG.y + i * SW5; kiste(WG.x1 - 0.06, WG.x1 + 0.02, yy - 0.035, yy + 0.035, 0, WG.zv + (WG.zh - WG.zv) * (i / 5), matWeiss); }   // Pfosten SW
+  for (let i = 0; i <= 5; i++) { const yy = WG.y + i * SW5; kiste(WG.x1 - 0.06, WG.x1 + 0.02, yy - 0.035, yy + 0.035, 0, wgZ(yy), matWeiss); }   // Pfosten SW
   for (const [a, b] of [[0, 2], [6, 8]]) kiste(MX(a), MX(b), WG.y - 0.04, WG.y + 0.22, BR, BR + 0.05, matWeiss);                 // Fensterbank vorne
-  kiste(WG.x1 - 0.22, WG.x1 + 0.04, WG.y, 0, BR, BR + 0.05, matWeiss);
+  kiste(WG.x1 - 0.22, WG.x1 + 0.04, WG.y, WGS, BR, BR + 0.05, matWeiss);
   // Dach: Stahlträger je Modul von der Hauswand (unter Emils Fenstern) Richtung SO zur Front, Glasfelder dazwischen (Nutzer 02.12.2026)
   for (let i = 0; i <= 8; i++) { const x = MX(i), tr = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.08, Math.hypot(WG.y, WG.zh - WG.zv) + 0.1), matWeiss);
     tr.position.copy(P(x, WG.y / 2, (WG.zh + WG.zv) / 2 + 0.05)); tr.rotation.x = -Math.atan2(WG.zh - WG.zv, -WG.y); inner.add(tr); }                                                            // Fensterbank SW
@@ -500,7 +563,7 @@ function etikett(txt, pos, farbe, breite = 2.6) {
 }
 // WP CHA-07 (Lageplan v6, Projektverlauf 23.10.): Vorgarten Straßenseite (NW), Ecke zu Nr. 45, Außeneinheit 1,29 × 0,56 × 0,98 m,
 // Ansaugung zur Straße, Ausblasung 2,4 m gegen den Windfang bzw. halb in den Gang
-const WPX = [0.45, 1.74], WPY0 = T + WFT + 2.4;
+const WPX = [0.45, 1.74], WPY0 = T + 4.3;   // WP-Front 4,3 m vor der Fassade (vorher T + WFT 1,9 + 2,4)
 kiste(WPX[0], WPX[1], WPY0, WPY0 + 0.56, 0, 0.98, new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.5 }));
 const fahneWP = pfeil([(WPX[0] + WPX[1]) / 2, WPY0 - 0.05, 0.5], [0, -1, 0], 2.3, 0x60a5fa, 0.35, 0.8);
 etikett('WP CHA-07', [(WPX[0] + WPX[1]) / 2, WPY0 + 0.3, 2.0], '#f59e0b');
@@ -600,7 +663,7 @@ glasIn('wfv', WF[0] + 0.25, WF[1] - 0.25, GB[0], GB[1], glas('flur_eg'));   // G
 for (const w of ['wfn', 'wfs']) glasIn(w, T + 0.25, T + WFT - 0.25, GB[0], GB[1], glas('flur_eg'));
 // Gartenseite (Blick vom Garten: links = SW = großes x): OG beide Fenster Emil; EG hinter dem Wintergarten Öffnung zum Wohnzimmer
 wandFenster('gar', 3.7, 5.0, 3.85, 5.3, 'emil', true, EIN); wandFenster('gar', 0.6, 1.9, 3.85, 5.3, 'emil', true, EIN);   // 25.11.2026 (Nutzer): beide Emil-Fenster gleich groß
-wandFenster('gar', 1.0, 5.0, 0.05, 2.15, 'wz');
+wandFenster('gar', 0.86, 5.06, 0.05, 2.15, 'wz');   // 04.12.2026 vermessen: 0,58 ab Wand Nr. 45 innen (0,28) + Öffnung 4,20, Pfeiler Garagenseite innen 0,75 / vom WiGa 1,00
 // Gauben: Garten (GZ) zwei große Flügelfenster fast bis zum Gaubenboden, Straße (LZ) breites Band mit 4 Flügeln (Geländer 24.11.2026 entfernt)
 { const so = GAUBE_FENSTER.so, nw = GAUBE_FENSTER.nw;
   so.geometry = new THREE.PlaneGeometry(GAUBE_SO[1] - GAUBE_SO[0] - 0.5, 1.6); so.position.copy(P((GAUBE_SO[0] + GAUBE_SO[1]) / 2, -0.02, TR + 0.88)); so.material = glas('gz');
@@ -656,7 +719,7 @@ function lichterTueren(st, Q) {
   const alle = Q.get('licht') === 'alle', inv = (st && st['sensor.lichter_inventar'] && st['sensor.lichter_inventar'].attributes && st['sensor.lichter_inventar'].attributes.liste) || [];
   const qL = Q.get('licht') && !alle ? Q.get('licht').split(',') : [];   // Test: ?licht=Dachspitz,Couch 1
   const an = (praefix) => alle || qL.some((q) => praefix.startsWith(q)) || inv.some((l) => l && typeof l.n === 'string' && l.n.startsWith(praefix) && l.an === true);
-  const imHA = (quelle === 'ha' || quelle === 'snap' || alle || qL.length > 0) && !(typeof FBH !== 'undefined' && FBH.an) && !(typeof LICHT !== 'undefined' && LICHT.an);   // im FBH-/Licht-Röntgen keine Außen-Lichter
+  const imHA = (quelle === 'ha' || quelle === 'snap' || alle || qL.length > 0) && !(typeof FBH !== 'undefined' && FBH.an) && !(typeof LICHT !== 'undefined' && LICHT.an) && !(typeof STROM !== 'undefined' && STROM.an);   // im FBH-/Licht-Röntgen keine Außen-Lichter
   let neu = '';
   for (const [raum, mats] of Object.entries(RAUM)) { const ein = imHA && (RAUM_LICHT[raum] || []).some(an);
     const halb = !ein && imHA && (RAUM_MIT[raum] || []).some((r) => (RAUM_LICHT[r] || []).some(an)); neu += ein ? '1' : halb ? 'h' : '0';
@@ -715,7 +778,7 @@ for (const [key, zm] of [['fassade_oben', 6.45], ['fassade_unten', 5.28]])
   for (const ym of [2.005, 3.835, 5.665, 7.495]) modul(key, [B + 0.02, ym, zm], [0, 1, 0], [0, 0, 1], ML, MB, [1, 0, 0]);
 kiste(B + 0.05, B + 0.12, 1.1, 1.17, 0, 4.72, matBlech);
 // Balkonkraftwerk: 2 hochkant auf dem Windfangdach (7°, zur Straße geneigt)
-for (const dx of [-0.59, 0.59]) { const xm = (WF[0] + WF[1]) / 2, d = WFT / 2 + 0.05;
+for (const dx of [-0.59, 0.59]) { const xm = (WF[0] + WF[1]) / 2, d = (WFT + WFD) / 2;
   modul('bkw', [xm + dx, T + d, 2.85 - G7 * d], [-1, 0, 0], [0, 1, -G7], MB, ML); }
 
 // Dachfenster Straßenseite zwischen Gaube und Giebel, nahe der Traufe (Nutzer 30.09.2026)
@@ -798,6 +861,7 @@ const GIST = 'https://gist.githubusercontent.com/RoyalTarget/f9832b91288808b13a2
 const GIST_V = GIST.replace('data.json', 'verlauf.json');
 let quelle = 'ha';
 const FBH = { an: false, etage: 'alle', faecher: false, modus: 'w', schilder: true, wahl: null, hover: null, zielY: null, daten: null, webFh: null };
+const STROM = { an: false, gebaut: false, etage: 'alle', schilder: true, wahl: null, key: null, zielY: null, daten: null };
 const LICHT = { an: false, etage: 'alle', faecher: false, nurAn: false, schilder: true, wahl: null, wahlTyp: null, hover: null, zielY: null, daten: null };
 const SNAP = { geladen: false, states: null, zeit: null };
 async function ladeSnap() {
@@ -840,7 +904,7 @@ async function aktualisieren() {
   const Q = new URLSearchParams(location.search);
   const wpW = w('sensor.wp_leistung_elektrisch_gesamt'), dkW = w('sensor.klima_leistung_geschatzt');
   const abt = st && st['sensor.wolf_operating_mode_heater'] && st['sensor.wolf_operating_mode_heater'].state === 'Abtaubetrieb';
-  const roentgenAktiv = FBH.an || LICHT.an;
+  const roentgenAktiv = FBH.an || LICHT.an || STROM.an;
   fahneWP.visible = !roentgenAktiv && (Q.has('an') ? Q.get('an').includes('wp') : (wpW ?? 0) > 150); fahneWP.userData.farbe(abt ? 0xf59e0b : 0x60a5fa);
   fahneDK.visible = !roentgenAktiv && (Q.has('an') ? Q.get('an').includes('dk') : (dkW ?? 0) > 50);
   // Daikin innen: läuft = geschätzte Leistung > 50 W; Modus aus climate.* (nur HA), sonst neutral
@@ -858,6 +922,7 @@ async function aktualisieren() {
   document.getElementById('zschicht').style.display = quelle === 'web' ? 'none' : '';   // Schichten (FBH/Licht) nur im HA-Dashboard, nie auf der Website (E0)
   if (FBH.an) { await fbhAktualisieren(); return; }
   if (LICHT.an) { lichtAktualisieren(); return; }
+  if (STROM.an) { stromAktualisieren(); return; }
   const s = sonneSetzen(); let fText = '';
   for (const [seite, ent] of Object.entries(FENSTER)) { const f = FLUEGEL[seite], x = ent && st && st[ent];
     const pos = x ? Math.max(0, Math.min(Number(x.attributes?.current_position ?? (x.state === 'open' ? 100 : 0)) || 0, 100)) : 0;
@@ -884,10 +949,12 @@ function treffer(ev) { const r = cv.getBoundingClientRect(); maus.set((ev.client
   ray.setFromCamera(maus, cam);
   if (FBH.an) return fbhTreffer(ray);
   if (LICHT.an) return lichtTreffer(ray);
+  if (STROM.an) return stromTreffer(ray);
   const t = ray.intersectObjects(module, false)[0]; return t ? (t.object.userData.geplant ? 'geplant:' + t.object.userData.key : t.object.userData.key) : null; }
 function zeigeTip(key, ev) {
   if (FBH.an) { fbhHover(key, ev); return; }
   if (LICHT.an) { lichtHover(key, ev); return; }
+  if (STROM.an) { stromHover(key, ev); return; }
   for (const m of module) m.scale.setScalar(key && (m.userData.geplant ? 'geplant:' : '') + m.userData.key === key ? 1.03 : 1);
   if (!key) { tip.style.display = 'none'; return; }
   if (key.startsWith('geplant:')) { const f = F[key.slice(8)];
@@ -908,7 +975,7 @@ cv.addEventListener('pointerleave', () => { zeigeTip(null); });
 let down = null;
 cv.addEventListener('pointerdown', (ev) => { down = [ev.clientX, ev.clientY]; });
 cv.addEventListener('pointerup', (ev) => { if (down && Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) < 6) {
-  if (FBH.an) fbhKlick(treffer(ev)); else if (LICHT.an) lichtKlick(treffer(ev)); else if (ev.pointerType !== 'mouse') zeigeTip(treffer(ev), ev); } down = null; });
+  if (FBH.an) fbhKlick(treffer(ev)); else if (LICHT.an) lichtKlick(treffer(ev)); else if (STROM.an) stromKlick(treffer(ev)); else if (ev.pointerType !== 'mouse') zeigeTip(treffer(ev), ev); } down = null; });
 document.getElementById('zin').onclick = () => { cam.position.lerp(controls.target, 0.2); controls.update(); };
 document.getElementById('zout').onclick = () => { cam.position.sub(controls.target).multiplyScalar(1.25).add(controls.target); controls.update(); };
 document.getElementById('zreset').onclick = () => reset();
@@ -1097,6 +1164,7 @@ function simTagSetzen(d) { d = new Date(d); d.setHours(0, 0, 0, 0); SIM.tag = d;
 function simStart() {
   if (FBH.an) fbhEnde();
   if (LICHT.an) lichtEnde();
+  if (STROM.an) stromEnde();
   const jetzt = new Date(); SIM.an = true; SIM.min = Math.floor((jetzt.getHours() * 60 + jetzt.getMinutes()) / 5) * 5;
   document.getElementById('sim').hidden = false; document.body.classList.add('sim'); document.getElementById('zsonne').classList.add('an');
   document.getElementById('simMin').value = SIM.min; sonnenBall.visible = true;
@@ -1816,6 +1884,7 @@ async function fbhAktualisieren() {
 async function fbhStart(opts = {}) {
   if (SIM.an) simEnde();
   if (LICHT.an) lichtEnde();
+  if (STROM.an) stromEnde();
   FBH.blick = { pos: cam.position.clone(), ziel: controls.target.clone() };
   FBH.an = true;
   if (opts.etage) FBH.etage = opts.etage;
@@ -1865,8 +1934,8 @@ function kgSchild(grp, txt, pos, farbe = '#cbd5e1', gr = 1) {
 }
 // Kellerräume (Boden + Umriss + Name)
 { const R = [['Werkstatt', [[0, 0], [3.64, 0], [3.64, 4.45], [0, 4.45]]], ['Musikzimmer', [[3.72, 0], [5.98, 0], [5.98, 4.44], [3.72, 4.44]]],
-    ['Flur', [[1.86, 4.46], [3.65, 4.46], [3.65, 7.28], [1.86, 7.28]]],
-    ['Waschraum / Technik', [[3.65, 4.46], [5.98, 4.46], [5.98, 9.5], [0, 9.5], [0, 7.28], [3.65, 7.28]]]];
+    ['Flur', [[1.86, 4.46], [3.65, 4.46], [3.65, 7.36], [1.86, 7.36]]],
+    ['Waschraum / Technik', [[3.65, 4.46], [5.98, 4.46], [5.98, 9.5], [0, 9.5], [0, 7.36], [3.65, 7.36]]]];   // 04.12.2026: Wand auf 7,36 (Kellertreppe analog EG-Treppe, Nutzer)
   for (const [n, poly] of R) {
     const sh = new THREE.Shape(poly.map(([x, y]) => new THREE.Vector2(x, y)));
     const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: n.startsWith('Wasch') ? 0x1e293b : 0x18212f, transparent: true, opacity: 0.85, side: THREE.DoubleSide }));
@@ -1902,7 +1971,7 @@ for (const [g, z] of Object.entries(ETZ)) {
 }
 // Treppen (Nutzer 02.12.2026, EG-Bauplan): U-Lauf, beide Enden zur Diele, zwei gewendelte Knicke an der Wand zu Nr. 45;
 // unten Straßenseite, oben Gartenseite (gegenüber HKV). Leicht dargestellt: dünne Trittstufen + angedeutete Setzstufen, in den Knicken als Wendelstufen.
-{ const lauf = [[1.85, 6.85], [0.5, 6.85], [0.5, 4.9], [1.85, 4.9]], W = 0.425;   // endet vor der Waschraum-Wand (y 7,28)   // Laufbreite 0,85
+{ const lauf = [[1.8, 6.87], [0.78, 6.87], [0.78, 5.2], [1.8, 5.2]], W = 0.495;   // 04.12.2026 Nutzer vermessen (Kellertreppe hinter der Kellertür analog): Öffnung zum Flur 0,99 (y 6,37–7,36), Kern = Nische 1,25–1,80 × 5,60–6,37   // endet vor der Waschraum-Wand (y 7,28)   // Laufbreite 0,85
   const teile = []; let L = 0;   // Mittellinie: Geraden + Viertelkreise (Mittelpunkt = innere Ecke)
   const dir = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
   let start = lauf[0];
@@ -2127,7 +2196,7 @@ const LICHT_DEF = [
   { n: 'Lampe links', kurz: 'Lampe links (Wand Nr. 45)', rm: 'wiga', form: 'punkt', pos: [0.35, -3.70, 1.00] },
   { n: 'Lampe rechts', kurz: 'Lampe rechts (SW-Ecke)', rm: 'wiga', form: 'punkt', pos: [5.45, -3.75, 0.95] },
   { n: 'Rohr', kurz: 'Rohr', rm: 'wiga', form: 'punkt', pos: [0.32, -2.18, 1.68] },
-  { n: 'Deckenlicht (Dimmer)', kurz: 'Deckenlicht WiGa (8 Spots)', rm: 'wiga', form: 'teile', teile: [{ form: 'spot', pos: [0.685, -0.34, 2.66] }, { form: 'spot', pos: [1.355, -0.34, 2.66] }, { form: 'spot', pos: [2.025, -0.34, 2.66] }, { form: 'spot', pos: [2.695, -0.34, 2.66] }, { form: 'spot', pos: [3.365, -0.34, 2.66] }, { form: 'spot', pos: [4.035, -0.34, 2.66] }, { form: 'spot', pos: [4.705, -0.34, 2.66] }, { form: 'spot', pos: [5.375, -0.34, 2.66] }] },
+  { n: 'Deckenlicht (Dimmer)', kurz: 'Deckenlicht WiGa (8 Spots)', rm: 'wiga', form: 'teile', teile: [{ form: 'spot', pos: [0.685, -0.15, 3.14] }, { form: 'spot', pos: [1.355, -0.15, 3.14] }, { form: 'spot', pos: [2.025, -0.15, 3.14] }, { form: 'spot', pos: [2.695, -0.15, 3.14] }, { form: 'spot', pos: [3.365, -0.15, 3.14] }, { form: 'spot', pos: [4.035, -0.15, 3.14] }, { form: 'spot', pos: [4.705, -0.15, 3.14] }, { form: 'spot', pos: [5.375, -0.15, 3.14] }] },
   { n: 'Übergang', kurz: 'Übergang WZ/WiGa', rm: 'wiga', form: 'punkt', pos: [2.85, -0.22, 2.38] },
   // --- EG: Wohnzimmer (5) ---
   { n: 'Gin', kurz: 'Gin (SW-Wand oben)', rm: 'wz', form: 'leiste', a: [5.62, 1.35, 1.78], b: [5.62, 3.15, 1.78] },
@@ -2144,7 +2213,7 @@ const LICHT_DEF = [
   { n: 'Flur EG (Eve)', kurz: 'Flur EG (3 Pendel)', rm: 'flur_eg', form: 'pendel', pts: [[2.47, 6.547, 2.08], [2.47, 8.38, 2.08], [2.47, 10.213, 2.08]], decke: 2.48 },
   { n: 'WC EG (Melder)', kurz: 'WC EG (4 Spots)', rm: 'wc', form: 'teile', teile: [{ form: 'spot', pos: [0.51, 8.08, 2.46] }, { form: 'spot', pos: [1.01, 8.08, 2.46] }, { form: 'spot', pos: [0.51, 8.58, 2.46] }, { form: 'spot', pos: [1.01, 8.58, 2.46] }] },
   // Nutzer 02.12.2026: auf den Treppen je zwei indirekte Lampen in den beiden Ecken (Knicke an der Wand zu Nr. 45)
-  { n: 'Treppenhaus EG–OG (Melder)', kurz: 'Treppe EG–OG (2 Eck-Wandlampen, Melder in Lampe 1)', rm: 'treppe_eg', form: 'teile', teile: [{ form: 'wandup', pos: [0.21, 7.1, 1.9] }, { form: 'wandup', pos: [0.27, 4.62, 2.05] }] },
+  { n: 'Treppenhaus EG–OG (Melder)', kurz: 'Treppe EG–OG (2 Eck-Wandlampen, Melder in Lampe 1)', rm: 'treppe_eg', form: 'teile', teile: [{ form: 'wandup', pos: [0.32, 7.32, 1.9] }, { form: 'wandup', pos: [0.32, 4.74, 3.1] }] },   // 04.12.2026 Nutzer: Lampe 2 höher, Treppe steigt (Stufe dort ~2,0 m, Lampe 1 ~0,8 m)
   // --- OG (7) ---
   { n: 'Bad OG eine Lampe (Melder)', kurz: 'Bad OG Decke (4 Spots)', rm: 'bad_og', form: 'teile', teile: [{ form: 'spot', pos: [2.0, 7.7, 5.28] }, { form: 'spot', pos: [2.7, 7.7, 5.28] }, { form: 'spot', pos: [2.0, 8.4, 5.28] }, { form: 'spot', pos: [2.7, 8.4, 5.28] }] },
   { n: 'Bad OG zweite Lampe (beide an, je 30 W)', kurz: 'Bad OG Waschbecken (4 Spots)', rm: 'bad_og', form: 'teile', teile: [{ form: 'spot', pos: [3.05, 7.6, 4.75] }, { form: 'spot', pos: [3.05, 7.95, 4.75] }, { form: 'spot', pos: [3.05, 8.5, 4.75] }, { form: 'spot', pos: [3.05, 8.85, 4.75] }] },
@@ -2157,7 +2226,7 @@ const LICHT_DEF = [
   // --- DG (11) ---
   // Nutzer 02.12.2026: Dachspitz = Leiste oben an der Fassade (SW-Giebel, Annahme) + kleine Leiste an der Wand zu Nr. 45 bei der Treppe runter + 2 Spots im LZ
   { n: 'Dachspitz (Melder)', kurz: 'Dachspitz (Neon + 3 Spots Treppe + 2 Spots LZ)', rm: 'dachspitz', form: 'teile', teile: [{ form: 'neon', a: [5.65, 4.075, 9.28], b: [5.65, 5.305, 9.28] }, { form: 'spot', pos: [0.19, 4.86, 7.325] }, { form: 'spot', pos: [0.19, 5.22, 7.325] }, { form: 'spot', pos: [0.19, 5.58, 7.325] }, { form: 'spot', pos: [1.0, 7.15, 7.635] }, { form: 'spot', pos: [1.4, 7.15, 7.635] }] },
-  { n: 'Flur DG = Treppe OG–DG (Melder)', kurz: 'Treppe OG–DG (2 Eck-Wandlampen + 3 Spots unten + 3 Spots Flur DG)', rm: 'treppe_dg', form: 'teile', teile: [{ form: 'wandup', pos: [0.21, 7.1, 4.65] }, { form: 'wandup', pos: [0.27, 4.62, 4.8] }, { form: 'spot', pos: [1.5, 6.657, 4.65] }, { form: 'spot', pos: [1.5, 6.84, 4.65] }, { form: 'spot', pos: [1.5, 7.023, 4.65] }, { form: 'spot', pos: [3.05, 4.643, 7.635] }, { form: 'spot', pos: [3.05, 4.86, 7.635] }, { form: 'spot', pos: [3.05, 5.077, 7.635] }] },
+  { n: 'Flur DG = Treppe OG–DG (Melder)', kurz: 'Treppe OG–DG (2 Eck-Wandlampen + 3 Spots unten + 3 Spots Flur DG)', rm: 'treppe_dg', form: 'teile', teile: [{ form: 'wandup', pos: [0.32, 7.32, 4.65] }, { form: 'wandup', pos: [0.32, 4.74, 5.85] }, { form: 'spot', pos: [1.5, 6.657, 4.65] }, { form: 'spot', pos: [1.5, 6.84, 4.65] }, { form: 'spot', pos: [1.5, 7.023, 4.65] }, { form: 'spot', pos: [3.05, 4.643, 7.635] }, { form: 'spot', pos: [3.05, 4.86, 7.635] }, { form: 'spot', pos: [3.05, 5.077, 7.635] }] },
   { n: 'Licht oben (Melder, Schalter oben)', kurz: 'Bad DG Decke (7 Spots)', rm: 'bad_dg', form: 'teile', teile: [{ form: 'spot', pos: [3.655, 4.831, 7.735] }, { form: 'spot', pos: [4.365, 4.641, 7.735] }, { form: 'spot', pos: [5.075, 4.45, 7.735] }, { form: 'spot', pos: [3.85, 5.56, 7.735] }, { form: 'spot', pos: [4.56, 5.37, 7.735] }, { form: 'spot', pos: [5.27, 5.18, 7.735] }, { form: 'spot', pos: [4.755, 6.099, 7.735] }] },
   { n: 'Licht unten (Melder nachts, Schalter unten)', kurz: 'Bad DG unten (2 Leisten an den Waschbecken)', rm: 'bad_dg', form: 'teile', teile: [{ form: 'leiste', a: [5.6, 4.72, 6.35], b: [5.6, 4.72, 6.95] }, { form: 'leiste', a: [5.6, 6.5, 6.35], b: [5.6, 6.5, 6.95] }] },
   { n: 'GZ oben', kurz: 'GZ oben (6 Spots)', rm: 'gz', form: 'teile', teile: [{ form: 'spot', pos: [1.005, 2.7, 7.595] }, { form: 'spot', pos: [1.895, 2.7, 7.595] }, { form: 'spot', pos: [2.785, 2.7, 7.595] }, { form: 'spot', pos: [3.675, 2.7, 7.595] }, { form: 'spot', pos: [4.565, 2.7, 7.595] }, { form: 'spot', pos: [5.455, 2.7, 7.595] }] },
@@ -2226,7 +2295,7 @@ const LICHT_DEF_BY_N = Object.fromEntries(LICHT_DEF.map((d) => [d.n, d]));
     sp.scale.set(1.25, 0.41, 1); sp.position.copy(P(badgeX, badgeY, z + 0.22)); sp.renderOrder = 14;
     lichtEtagen[et].add(sp); lichtEtageBadges[et] = sp;
   };
-  decke('KG', [[0, 0], [B, 0], [B, T], [0, T]], KZ, [[[0, 4.45], [B, 4.45]], [[3.68, 0], [3.68, 7.28]], [[0, 7.28], [3.68, 7.28]]]);
+  decke('KG', [[0, 0], [B, 0], [B, T], [0, T]], KZ, [[[0, 4.45], [B, 4.45]], [[3.68, 0], [3.68, 7.36]], [[0, 7.36], [3.68, 7.36]]]);
   decke('EG', [[0, -4.0], [B, -4.0], [B, T], [WF[1], T], [WF[1], T + WFT], [WF[0], T + WFT], [WF[0], T], [0, T]], 0.01,
     [[[0, 0], [B, 0]], [[0, 4.90], [B, 4.90]], [[3.08, 4.90], [3.08, T]], [[1.35, 7.35], [1.35, T]], [[0, 7.35], [1.35, 7.35]]]);
   decke('OG', [[0, 0], [B, 0], [B, T], [0, T]], 2.75,
@@ -2795,6 +2864,7 @@ function lichtStart(opts = {}) {
   if (quelle === 'web') return;   // strikt nur im HA-Dashboard (nie Website)
   if (SIM.an) simEnde();
   if (FBH.an) fbhEnde();
+  if (STROM.an) stromEnde();
   LICHT.blick = { pos: cam.position.clone(), ziel: controls.target.clone() };
   LICHT.an = true;
   if (opts.etage) LICHT.etage = opts.etage;
@@ -2852,15 +2922,301 @@ document.getElementById('lichtFaecher').onclick = () => {
 document.getElementById('lichtNurAn').onclick = () => { LICHT.nurAn = !LICHT.nurAn; lichtEtageAnwenden(); };
 document.getElementById('lichtSchilder').onclick = () => { LICHT.schilder = !LICHT.schilder; lichtEtageAnwenden(); };
 
+// ---------- Strom-Röntgen (Entwurf E1, 04.12.2026) ----------
+// Geräte aus Auswertungen/Grundriss/grundriss_geraete_2026-12-04.json (Nutzer-Zeichnung), Ausrichtung Claude:
+// Rückseite an die Wand, Front (helle Fläche) in den Raum. Werte: sensor.hv_live (Liste g wie HV-Karte, 1×/min),
+// WP/Daikin-Innengeräte/PV/Akku/Haus direkt. Aufbau erst beim ersten Einschalten (stromBauen). Nur HA, nie Website.
+const STROM_DEF = [
+  {"n": "WP-Inneneinheit", "g": "KG", "typ": "klima_innen", "x": 1.4, "y": 7.45, "z": -0.8, "w": 0.5, "d": 0.4, "h": 0.7, "rot": 0, "q": "wp", "f": "y+", "grp": "Wärmepumpe"},
+  {"n": "BWWP", "g": "KG", "typ": "speicher", "x": 4.15, "y": 4.98, "z": -2.42, "w": 0.65, "d": 0.65, "h": 1.8, "rot": 0, "q": "hv:Wolf BWWP 280", "zyl": 0.33},
+  {"n": "PMG (Heizkreispumpe)", "g": "KG", "typ": "pumpe", "x": 3.25, "y": 7.2, "z": -1, "w": 0.3, "d": 0.3, "h": 0.25, "rot": 0, "q": "pumpe:hk", "est": 1},
+  {"n": "Hauptverteilung", "g": "KG", "typ": "verteiler", "x": 3.15, "y": 9.3, "z": -1.4, "w": 1.2, "d": 0.25, "h": 1.0, "rot": 0, "q": "hv_haus", "f": "y-"},
+  {"n": "Waschmaschine", "g": "KG", "typ": "waschmaschine", "x": 0.33, "y": 8.8, "z": -2.42, "w": 0.6, "d": 0.6, "h": 0.85, "rot": 90, "q": "hv:Miele Waschmaschine", "f": "x+"},
+  {"n": "Trockner", "g": "KG", "typ": "trockner", "x": 0.33, "y": 8.8, "z": -1.57, "w": 0.6, "d": 0.6, "h": 0.85, "rot": 90, "q": "hv:Miele Trockner", "f": "x+"},
+  {"n": "Victron / Wechselrichter", "g": "KG", "typ": "wr", "x": 5.7, "y": 6.5, "z": -1.2, "w": 1.6, "d": 0.25, "h": 0.7, "rot": 90, "q": "pv", "f": "x-"},
+  {"n": "Akku", "g": "KG", "typ": "akku", "x": 5.62, "y": 4.89, "z": -2.42, "w": 0.73, "d": 0.45, "h": 0.95, "rot": 90, "q": "akku", "f": "x-"},
+  {"n": "Entfeuchter", "g": "KG", "typ": "entfeuchter", "x": 3.975, "y": 7.735, "z": -2.42, "w": 0.47, "d": 0.35, "h": 0.6, "rot": 0, "q": "hv:Entfeuchter", "f": "y-"},
+  {"n": "Zirkulationspumpe", "g": "KG", "typ": "pumpe", "x": 4.95, "y": 5.3, "z": -1.17, "w": 0.2, "d": 0.2, "h": 0.25, "rot": 0, "q": "pumpe:zirk", "est": 1},
+  {"n": "HKV EG (Stellantriebe WZ + WiGa gemessen)", "g": "EG", "typ": "verteiler", "x": 3, "y": 4.9, "z": 0.24, "w": 0.9, "d": 0.16, "h": 1.0, "rot": 90, "q": "hv:WZ Antriebe|WiGa Antriebe"},
+  {"n": "HKV OG (Stellantriebe)", "g": "OG", "typ": "verteiler", "x": 3, "y": 4.9, "z": 2.99, "w": 0.9, "d": 0.16, "h": 1.0, "rot": 90, "q": "hv:Regelleisten + übrige Stellantriebe FBH", "grp": "übrige Stellantriebe OG + DG (2F7)", "est": 1},
+  {"n": "HKV DG (Stellantriebe)", "g": "DG", "typ": "verteiler", "x": 3, "y": 4.9, "z": 5.66, "w": 0.9, "d": 0.16, "h": 1.0, "rot": 90, "q": "hv:Regelleisten + übrige Stellantriebe FBH", "grp": "übrige Stellantriebe OG + DG (2F7)", "est": 1},
+  {"n": "Daikin innen WiGa", "g": "EG", "typ": "klima_innen", "x": 3.255, "y": -0.135, "z": 1.9, "w": 0.83, "d": 0.23, "h": 0.29, "rot": 0, "q": "e:sensor.klima_wintergarten_leistung_geschatzt", "f": "y-", "est": 1},
+  {"n": "Daikin innen Emil", "g": "OG", "typ": "klima_innen", "x": 5.76, "y": 1.37, "z": 4.2, "w": 0.8, "d": 0.22, "h": 0.29, "rot": 90, "q": "e:sensor.klima_emil_leistung_geschatzt", "f": "x-", "est": 1},
+  {"n": "Daikin innen Dachspitz", "g": "DG", "typ": "klima_innen", "x": 1.85, "y": 3.87, "z": 9.58, "w": 0.8, "d": 0.22, "h": 0.29, "rot": 0, "q": "e:sensor.klima_dachspitz_leistung_geschatzt", "f": "y+", "est": 1},
+  {"n": "Daikin Außengerät (Summe aller 3 Innengeräte)", "g": "AUSSEN", "typ": "aussengeraet", "x": 6.32, "y": 4.75, "z": 2.68, "w": 0.97, "d": 0.41, "h": 0.85, "rot": 90, "q": "hv:Daikin Klima (Außengerät + 3 Innengeräte)|Daikin Standby", "f": "x+"},
+  {"n": "WP außen (Wolf)", "g": "AUSSEN", "typ": "aussengeraet", "x": 1.095, "y": 13.68, "z": 0, "w": 1.29, "d": 0.56, "h": 1.0, "rot": 0, "q": "wp", "f": "y-", "grp": "Wärmepumpe"},
+  {"n": "Kühl-Gefrier-Kombi", "g": "EG", "typ": "kuehlschrank", "x": 3.55, "y": 6.46, "z": 0, "w": 0.6, "d": 0.65, "h": 1.85, "rot": 270, "q": "hv:Kühlschrank", "f": "x+"},
+  {"n": "Kochfeld", "g": "EG", "typ": "kochfeld", "x": 5.47, "y": 7.22, "z": 0.9, "w": 0.6, "d": 0.52, "h": 0.04, "rot": 0, "q": "hv:Kochfeld + Backofen", "grp": "Kochfeld + Backofen", "est": 1},
+  {"n": "Spülmaschine (Miele)", "g": "EG", "typ": "spuelmaschine", "x": 3.54, "y": 7.18, "z": 0, "w": 0.6, "d": 0.57, "h": 0.82, "rot": 270, "q": "hv:Spülmaschine", "f": "x+"},
+  {"n": "Thermomix", "g": "EG", "typ": "geraet", "x": 3.54, "y": 7.18, "z": 0.92, "w": 0.27, "d": 0.18, "h": 0.3, "rot": 0, "q": "hv:Thermomix", "f": "x+"},
+  {"n": "Toaster", "g": "EG", "typ": "geraet", "x": 5.47, "y": 9.16, "z": 0.92, "w": 0.3, "d": 0.18, "h": 0.3, "rot": 0, "q": "hv:Toaster", "f": "x-"},
+  {"n": "Airfryer", "g": "EG", "typ": "geraet", "x": 3.52, "y": 9.02, "z": 0.92, "w": 0.35, "d": 0.4, "h": 0.3, "rot": 0, "q": "hv:Airfryer", "f": "x+"},
+  {"n": "Kaffeemaschine", "g": "EG", "typ": "kaffee", "x": 5.59, "y": 5.24, "z": 0.92, "w": 0.3, "d": 0.4, "h": 0.4, "rot": 0, "q": "hv:Kaffeemaschine", "f": "x-"},
+  {"n": "Dunstabzug", "g": "EG", "typ": "dunstabzug", "x": 5.61, "y": 7.21, "z": 1.6, "w": 0.47, "d": 0.23, "h": 0.35, "rot": 90, "q": "hv:Kochfeld + Backofen", "f": "x-", "grp": "Kochfeld + Backofen", "est": 1},
+  {"n": "Backofen", "g": "EG", "typ": "backofen", "x": 5.47, "y": 7.21, "z": 0.5, "w": 0.43, "d": 0.5, "h": 0.6, "rot": 90, "q": "hv:Kochfeld + Backofen", "f": "x-", "grp": "Kochfeld + Backofen", "est": 1},
+  {"n": "Wasserkocher", "g": "EG", "typ": "wasserkocher", "x": 5.5, "y": 8.78, "z": 0.92, "w": 0.22, "d": 0.22, "h": 0.25, "rot": 0, "q": "hv:Wasserkocher", "f": "x-"},
+  {"n": "TV Wohnzimmer (Sony)", "g": "EG", "typ": "tv", "x": 2.69, "y": 4.33, "z": 0.6, "w": 1.4, "d": 0.25, "h": 0.8, "rot": 0, "q": "hv:Sony", "f": "y-", "an2": {"x": 2.4, "y": 2.45, "f": "x-"}},
+  {"n": "iMac", "g": "EG", "typ": "monitor", "x": 0.29, "y": 0.65, "z": 0.75, "w": 0.54, "d": 0.23, "h": 0.45, "rot": 270, "q": "hv:Ladestation iMac (Meross)", "f": "x+", "grp": "iMac-Ecke (Meross)"},
+  {"n": "Ladestation iMac", "g": "EG", "typ": "steckdose", "x": 0.54, "y": 1.08, "z": 0.75, "w": 0.23, "d": 0.1, "h": 0.1, "rot": 0, "q": "hv:Ladestation iMac (Meross)", "grp": "iMac-Ecke (Meross)"},
+  {"n": "Apple TV", "g": "EG", "typ": "geraet", "x": 2.7, "y": 4.33, "z": 0.5, "w": 0.12, "d": 0.12, "h": 0.3, "rot": 0, "q": "hv:TV-Ecke WZ (Apple TV, 2 HomePod mini, Sky) ohne Sony", "grp": "TV-Ecke WZ"},
+  {"n": "HomePod WiGa", "g": "EG", "typ": "lautsprecher", "x": 5.16, "y": 0.02, "z": 0.75, "w": 0.17, "d": 0.17, "h": 0.17, "rot": 0},
+  {"n": "FRITZ!Box", "g": "EG", "typ": "router", "x": 1.66, "y": 4.3, "z": 0.5, "w": 0.25, "d": 0.18, "h": 0.18, "rot": 0, "q": "hv:Router 1 (FRITZ!Box)"},
+  {"n": "Drucker", "g": "EG", "typ": "geraet", "x": 5.59, "y": -0.44, "z": 0, "w": 0.45, "d": 0.35, "h": 0.3, "rot": 0, "f": "y-"},
+  {"n": "HomePod (weiterer)", "g": "EG", "typ": "lautsprecher", "x": 2.64, "y": 4.09, "z": 0.8, "w": 0.12, "d": 0.12, "h": 0.17, "rot": 0, "q": "hv:TV-Ecke WZ (Apple TV, 2 HomePod mini, Sky) ohne Sony", "grp": "TV-Ecke WZ"},
+  {"n": "Roomba-Station", "g": "EG", "typ": "roomba", "x": 2.78, "y": 7.01, "z": 0, "w": 0.35, "d": 0.35, "h": 0.1, "rot": 0, "q": "e:input_number.sh_roomba_w", "est": 1},
+  {"n": "TV Yoga", "g": "OG", "typ": "tv", "x": 3.58, "y": 7.99, "z": 3.35, "w": 1.48, "d": 0.31, "h": 0.8, "rot": 270, "q": "hv:TV Yoga Steckdose", "f": "x+", "grp": "TV Yoga (Steckdose, inkl. Apple TV)", "est": 1},
+  {"n": "Apple TV", "g": "OG", "typ": "geraet", "x": 3.65, "y": 8.02, "z": 3.25, "w": 0.12, "d": 0.12, "h": 0.3, "rot": 0, "q": "hv:TV Yoga Steckdose", "grp": "TV Yoga (Steckdose, inkl. Apple TV)", "est": 1},
+  {"n": "Ladestationen WZ (Würfel + Router)", "g": "EG", "typ": "leiste", "x": 1.61, "y": 4.36, "z": 0, "w": 0.5, "d": 0.08, "h": 0.06, "rot": 0, "q": "hv:Ladestation WZ Würfel|Ladestation WZ Router"},
+  {"n": "Emils Schreibtisch", "g": "OG", "typ": "steckdose", "x": 4.89, "y": 4.31, "z": 3.05, "w": 0.15, "d": 0.15, "h": 0.1, "rot": 0, "q": "hv:Emils Schreibtisch"},
+  {"n": "SYR SafeTech", "g": "KG", "typ": "zaehler", "x": 5.73, "y": 8.4, "z": -1.42, "w": 0.35, "d": 0.25, "h": 0.3, "rot": 0, "q": "hv:SYR SafeTech (Wasser-Hauptventil)", "f": "x-"},
+  {"n": "Miner NerdAxe", "g": "KG", "typ": "miner", "x": 5.15, "y": 5.64, "z": -1.62, "w": 0.15, "d": 0.15, "h": 0.12, "rot": 0, "q": "hv:Nerdaxe"},
+  {"n": "Switch / Netzwerk", "g": "KG", "typ": "router", "x": 5.15, "y": 5.97, "z": -1.92, "w": 0.3, "d": 0.15, "h": 0.18, "rot": 0, "q": "hv:Switch Keller"},
+  {"n": "WLAN-Repeater", "g": "KG", "typ": "router", "x": 5.8, "y": 7.9, "z": -2.12, "w": 0.12, "d": 0.12, "h": 0.18, "rot": 0, "q": "hv:WLAN-Repeater Keller"},
+  {"n": "HomePod mini Keller", "g": "KG", "typ": "lautsprecher", "x": 3.85, "y": 7.05, "z": -1.62, "w": 0.12, "d": 0.12, "h": 0.17, "rot": 0},
+  {"n": "WLAN-Repeater", "g": "OG", "typ": "router", "x": 3.68, "y": 4.34, "z": 3.05, "w": 0.12, "d": 0.12, "h": 0.18, "rot": 0, "q": "hv:WLAN-Repeater Emil"},
+  {"n": "WLAN-Repeater (FRITZ!)", "g": "DG", "typ": "router", "x": 3.68, "y": 8.05, "z": 5.93, "w": 0.25, "d": 0.18, "h": 0.18, "rot": 0, "q": "hv:Router 2 (Lesezimmer)"},
+  {"n": "Ladestation Lesezimmer", "g": "DG", "typ": "leiste", "x": 3.67, "y": 8.42, "z": 5.43, "w": 0.23, "d": 0.19, "h": 0.06, "rot": 0, "q": "hv:Ladestation Lesezimmer"},
+  {"n": "Kühlschrank Garage", "g": "AUSSEN", "typ": "kuehlschrank", "x": 6.42, "y": 6.44, "z": 0, "w": 0.6, "d": 0.65, "h": 0.85, "rot": 270, "q": "hv:Kühlschrank Garage", "f": "x+"},
+  {"n": "Bitaxe", "x": 5.15, "y": 5.8, "z": -1.62, "w": 0.13, "d": 0.1, "h": 0.12, "q": "e:sensor.bitaxe_leistung", "k": "4F8", "g": "KG", "typ": "miner", "rot": 0},
+  {"n": "Raspberry Pi (Home Assistant)", "x": 5.15, "y": 6.12, "z": -1.92, "w": 0.1, "d": 0.1, "h": 0.06, "q": "hv:Raspberry Pi", "g": "KG", "typ": "miner", "rot": 0},
+  {"n": "Daikin-Hub", "x": 5.15, "y": 5.72, "z": -1.92, "w": 0.1, "d": 0.1, "h": 0.05, "q": "e:input_number.daikin_hub_w", "est": 1, "g": "KG", "typ": "miner", "rot": 0},
+  {"n": "Kellerlüfter (Maico)", "x": 5.85, "y": 0.15, "z": -0.5, "w": 0.25, "d": 0.25, "h": 0.25, "q": "hv:Kellerlüfter Maico (Musikzimmer, Ø)", "f": "x-", "g": "KG", "typ": "miner", "rot": 0},
+  {"n": "KitchenAid Küchenmaschine", "g": "EG", "x": 5.5, "y": 8.97, "z": 0.92, "w": 0.25, "d": 0.35, "h": 0.36, "f": "x-", "k": "4F5", "typ": "miner", "rot": 0},
+  {"n": "Kaffeemühle", "g": "EG", "x": 5.6, "y": 5.6, "z": 0.92, "w": 0.18, "d": 0.2, "h": 0.35, "k": "4F3", "typ": "miner", "rot": 0},
+  {"n": "eufy HomeBase (Kameras)", "g": "EG", "x": 1.95, "y": 4.36, "z": 0.0, "w": 0.13, "d": 0.13, "h": 0.2, "q": "e:input_number.sh_homebase_w", "est": 1, "k": "4F6", "typ": "miner", "rot": 0},
+  {"n": "Föhn (unter rechtem Waschbecken)", "g": "DG", "x": 5.6, "y": 6.09, "z": 5.85, "w": 0.12, "d": 0.25, "h": 0.25, "q": "hv:Föhn Bad DG", "typ": "miner", "rot": 0},
+  {"n": "Fenster West (Shelly-Antrieb)", "g": "DG", "x": 3.0, "y": 4.76, "z": 7.3, "w": 0.06, "d": 0.06, "h": 0.05, "q": "hv:Fenster West", "typ": "miner", "rot": 0},
+  {"n": "Fenster Ost (Shelly-Antrieb)", "g": "DG", "x": 3.0, "y": 4.96, "z": 7.3, "w": 0.06, "d": 0.06, "h": 0.05, "q": "hv:Fenster Ost", "typ": "miner", "rot": 0},
+  {"n": "Iceriver Miner", "x": 5.15, "y": 5.85, "z": -2.32, "w": 0.3, "d": 0.2, "h": 0.2, "q": "hv:Iceriver Miner|Miner Lüfter", "g": "KG", "typ": "miner", "rot": 0},
+  {"n": "Balkonkraftwerk (2 Module)", "g": "AUSSEN", "typ": "pv", "x": 2.55, "y": 10.45, "z": 2.75, "w": 2.2, "d": 1.7, "h": 0.05, "rot": 0, "q": "bkw"}
+];
+// PV-/BKW-Kabel 3D (Nutzer 04.12.2026, Themen/PV_Akku_Prognose.md „Kabelwege PV“); Höhen: Traufe TR, Garagenterrasse GH, Windfangdach WFH
+const STROM_KABEL = [
+  { n: 'PV Ost (Gaube + Dach Ost)', art: 'pv', q: ['sensor.mppt1_gaube_ost_leistung_pv_ertrag', 'sensor.mppt2_leistung_pv_tracker_2_dach_ost'],
+    pts: [[B + 0.1, 0.9, TR + NEIG * 0.9 + 0.08], [B + 0.1, T / 2, FI + 0.08], [B + 0.1, T - 0.1, TR + NEIG * 0.1 + 0.08], [6.24, 9.45, TR], [6.24, 9.45, 0.05], [6.24, 9.76, 0.05], [5.24, 9.76, 0.05], [5.24, 9.76, -0.62]] },
+  { n: 'PV Fassade Süd (oben + unten)', art: 'pv', q: ['sensor.mppt2_leistung_pv_tracker_3_sued_oben', 'sensor.mppt2_leistung_pv_tracker_4_sued_unten'],
+    pts: [[6.18, 4.75, 4.6], [6.18, 4.75, GH], [6.18, 7.3, GH], [6.18, 7.3, 0.05], [6.18, 9.7, 0.05], [5.21, 9.7, 0.05], [5.21, 9.7, -0.62]] },
+  { n: 'PV West (Gaube + Dach West)', art: 'pv', q: ['sensor.mppt3_gaube_west_leistung_pv_ertrag', 'sensor.mppt2_leistung_pv_tracker_5_dach_west'],
+    pts: [[6.28, 9.45, TR], [6.28, 9.45, 0.05], [6.28, 9.8, 0.05], [5.27, 9.8, 0.05], [5.27, 9.8, -0.62]] },
+  { n: 'PV alle 6 Strings (Keller)', art: 'pv', q: ['sensor.mppt1_gaube_ost_leistung_pv_ertrag', 'sensor.mppt2_leistung_pv_tracker_2_dach_ost', 'sensor.mppt2_leistung_pv_tracker_3_sued_oben',
+      'sensor.mppt2_leistung_pv_tracker_4_sued_unten', 'sensor.mppt3_gaube_west_leistung_pv_ertrag', 'sensor.mppt2_leistung_pv_tracker_5_dach_west'],
+    pts: [[5.21, 9.6, -0.62], [5.21, 9.3, -0.4], [5.75, 9.3, -0.4], [5.75, 6.5, -0.4], [5.75, 6.5, -0.5]] },
+  { n: 'Balkonkraftwerk', art: 'bkw', q: ['bkw'],
+    pts: [[1.73, T + 0.35, WFH], [WF[0] + 0.04, T + 0.35, WFH], [WF[0] + 0.04, T + 0.01, WFH], [WF[0] - 0.22, T + 0.01, WFH], [WF[0] - 0.22, T + 0.06, 0.05], [1.46, T + 0.06, 0.05], [1.46, T + 0.06, -0.62], [1.46, 9.15, -0.4], [3.15, 9.15, -0.4], [3.15, 9.3, -0.4]] },
+];
+const stromRoot = new THREE.Group(); stromRoot.visible = false; inner.add(stromRoot);
+const stromEtagen = { KG: new THREE.Group(), EG: new THREE.Group(), OG: new THREE.Group(), DG: new THREE.Group(), AUSSEN: new THREE.Group() };
+for (const g of Object.values(stromEtagen)) stromRoot.add(g);
+const stromObj = [], stromHits = [], stromKabelObj = [];
+const STROM_FARBE = (wt) => wt >= 1500 ? 0xef4444 : wt >= 400 ? 0xf97316 : wt >= 50 ? 0xfacc15 : 0xa3e635;   // Leistung → Farbe
+function stromBauen() {
+  if (STROM.gebaut) return; STROM.gebaut = true;
+  // Orientierung: Hausumriss + Geschossböden als dünne Linien (je Etage gefiltert)
+  const mL = new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.28 });
+  const lin = (grp, pts) => grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map((p) => P(...p))), mL));
+  const ring = (grp, xy, z) => lin(grp, [...xy, xy[0]].map(([x, y]) => [x, y, z]));
+  ring(stromEtagen.KG, [[0, 0], [B, 0], [B, T], [0, T]], KZ); ring(stromEtagen.KG, [[0, 0], [B, 0], [B, T], [0, T]], -0.22);
+  ring(stromEtagen.EG, [[0, WG.y], [B, WG.y], [B, T], [WF[1], T], [WF[1], T + WFT], [WF[0], T + WFT], [WF[0], T], [0, T]], 0.01);
+  ring(stromEtagen.OG, [[0, 0], [B, 0], [B, T], [0, T]], 2.75); ring(stromEtagen.DG, [[0, 0], [B, 0], [B, T], [0, T]], 5.425);
+  ring(stromEtagen.AUSSEN, [[B, GAR[0]], [B + 2.9, GAR[0]], [B + 2.9, GAR[1]], [B, GAR[1]]], 0.01);
+  for (const [x, y] of [[0, 0], [B, 0], [B, T], [0, T]]) lin(stromEtagen.AUSSEN, [[x, y, KZ], [x, y, TR]]);
+  // Geräte
+  for (const def of STROM_DEF) {
+    const grp = stromEtagen[def.g], quer = def.rot === 90 || def.rot === 270;
+    const sx = quer ? def.d : def.w, sy = quer ? def.w : def.d, c = P(def.x, def.y, def.z + def.h / 2);
+    const mat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.55, emissive: 0x000000, transparent: true, opacity: 0.55 });
+    const geo = def.zyl ? new THREE.CylinderGeometry(def.zyl, def.zyl, def.h, 24) : new THREE.BoxGeometry(Math.max(sx, 0.06), Math.max(def.h, 0.03), Math.max(sy, 0.06));
+    const knoten = new THREE.Group(); knoten.position.copy(c); grp.add(knoten);
+    const m = new THREE.Mesh(geo, mat); m.renderOrder = 9; knoten.add(m);
+    const kante = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0xcbd5e1, transparent: true, opacity: 0.5 }));
+    knoten.add(kante);
+    let front = null;
+    if (def.f && def.h > 0.1) {   // Front = helle Fläche (Tür/Bedienseite) Richtung Raum
+      const fw = def.f[0] === 'x' ? sy : sx, fm = new THREE.Mesh(new THREE.PlaneGeometry(fw * 0.86, def.h * 0.86), new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.35, side: THREE.DoubleSide }));
+      const s = def.f[1] === '+' ? 1 : -1, off = (def.f[0] === 'x' ? sx : sy) / 2 + 0.012;
+      if (def.f[0] === 'x') { fm.position.x += s * off; fm.rotation.y = Math.PI / 2; } else { fm.position.z += s * off; }
+      knoten.add(fm); front = fm;
+    }
+    const hit = new THREE.Mesh(new THREE.SphereGeometry(Math.max(0.3, Math.min(0.6, Math.max(sx, sy, def.h) * 0.6)), 8, 6), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+    hit.userData.strom = stromObj.length; knoten.add(hit); stromHits.push(hit);
+    // Wertschild (nur bei laufendem Gerät sichtbar)
+    const cv2 = document.createElement('canvas'); cv2.width = 300; cv2.height = 76; const tex = new THREE.CanvasTexture(cv2); tex.colorSpace = THREE.SRGBColorSpace;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false })); sp.scale.set(1.5, 0.38, 1);
+    sp.position.set(0, def.h / 2 + 0.32, 0); sp.renderOrder = 16; sp.visible = false; knoten.add(sp);
+    stromObj.push({ def, knoten, c0: c.clone(), m, mat, kante, front, sp, cv2, tex, w: null, zust: 'unb' });
+  }
+  // Kabel
+  const STR = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 4; const g = c.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 64, 4); g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(34, 0, 30, 4); return c; })();
+  for (const k of STROM_KABEL) {
+    const pfad = new THREE.CurvePath(); const v = k.pts.map((p) => P(...p));
+    for (let i = 0; i < v.length - 1; i++) if (v[i].distanceTo(v[i + 1]) > 0.001) pfad.add(new THREE.LineCurve3(v[i], v[i + 1]));
+    const len = pfad.getLength(), tex = new THREE.CanvasTexture(STR); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(Math.max(1, len / 0.45), 1);
+    const farbe = k.art === 'bkw' ? 0x22c55e : 0xf59e0b;
+    const mat = new THREE.MeshBasicMaterial({ color: farbe, map: tex, transparent: true, opacity: 0.95 });
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(pfad, Math.max(24, Math.round(len * 10)), 0.035, 6, false), mat); tube.renderOrder = 10;
+    stromEtagen[k.pts[0][2] < 0 ? 'KG' : 'AUSSEN'].add(tube);
+    const hit = new THREE.Mesh(new THREE.TubeGeometry(pfad, Math.max(24, Math.round(len * 6)), 0.22, 5, false), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+    hit.userData.kabel = stromKabelObj.length; tube.parent.add(hit); stromHits.push(hit);
+    stromKabelObj.push({ k, tube, mat, tex, w: 0 });
+  }
+}
+const stromSv = (st, e) => { const x = st && st[e]; const v = x ? parseFloat(x.state) : NaN; return Number.isFinite(v) ? v : null; };
+function stromDatenRechnen() {
+  const st = haZustaende() || {}, hv = {};
+  for (const r of st['sensor.hv_live']?.attributes?.g || []) hv[r[0]] = { w: r[3], kreis: r[1], est: !!r[4], z: r[5] };
+  const phase = st['sensor.sicherungen']?.attributes?.kreis_phase || {};
+  const pvKeys = STROM_KABEL[3].q, pv = pvKeys.reduce((a, e) => a + (stromSv(st, e) || 0), 0);
+  const bkwL = stromSv(st, 'sensor.em111_bkw_gesamtleistung'), bkw = bkwL != null ? Math.abs(bkwL) : hv['Balkonkraftwerk (Erzeugung)']?.w != null ? Math.abs(hv['Balkonkraftwerk (Erzeugung)'].w) : null;
+  const D = { haus: stromSv(st, 'sensor.hausverbrauch'), netz: stromSv(st, 'sensor.em_540_netzmessgeraet_leistung'), soc: stromSv(st, 'sensor.venus_dc_batterie_ladestand'),
+    akkuW: stromSv(st, 'sensor.venus_dc_batterie_leistung'), pv, bkw, wp: stromSv(st, 'sensor.wp_leistung_elektrisch_gesamt'), p: st['sensor.hv_live']?.attributes?.p || [], geraete: [], phase };
+  for (const o of stromObj) {
+    const q = o.def.q; let w = null, kreis = null, est = !!o.def.est, quelleTxt = '';
+    if (!q) { quelleTxt = 'ohne Messung'; }
+    else if (q.startsWith('hv:')) { let s = 0, ok = false; for (const n of q.slice(3).split('|')) { const r = hv[n]; if (r) { kreis = kreis || r.kreis; est = est || r.est; if (r.w != null) { s += r.w; ok = true; } } } w = ok ? s : null; quelleTxt = est ? 'geschätzt' : 'gemessen'; }
+    else if (q.startsWith('e:')) { w = stromSv(st, q.slice(2)); quelleTxt = q.includes('klima_') ? 'geschätzt (Modell)' : 'Typwert (Helfer)'; kreis = q.includes('klima_') ? '5F6' : null; }
+    else if (q === 'wp') { const sb = (D.wp ?? 0) < 50 ? (hv['WP Standby (Regelung, Wolf-Link)']?.w || 0) : 0; w = D.wp == null ? null : D.wp + sb; kreis = sb ? '5F1 + 5F2' : '5F1'; quelleTxt = sb ? 'Standby (Regelung, Wolf-Link)' : 'gemessen (CMI)'; est = !!sb; }
+    else if (q.startsWith('pumpe:')) { const hk = q === 'pumpe:hk', an = st[hk ? 'binary_sensor.cmi_hk_pumpe' : 'binary_sensor.cmi_zirkulationspumpe']?.state;
+      w = an == null ? null : an === 'on' ? (stromSv(st, hk ? 'input_number.ht_hk_pumpe_w' : 'input_number.ht_zirk_w') ?? 0) : 0; kreis = '5F4'; quelleTxt = 'Pumpe an/aus (UVR) × Typwert'; }
+    else if (q === 'bkw') { w = D.bkw; kreis = '1F3'; quelleTxt = 'Erzeugung (EM111)'; }
+    else if (q === 'pv') { w = D.pv; kreis = '1F1'; quelleTxt = 'PV-Leistung (6 Strings)'; }
+    else if (q === 'akku') { w = D.akkuW; kreis = '1F1'; quelleTxt = 'Akku-Leistung'; }
+    else if (q === 'hv_haus') { w = D.haus; quelleTxt = 'Haus gesamt'; }
+    const absW = w == null ? null : Math.abs(w);
+    o.w = w; o.kreis = kreis || o.def.k || null; o.est = est; o.quelle = quelleTxt;
+    o.zust = absW == null ? 'unb' : absW >= 5 ? 'an' : 'aus';
+    D.geraete.push(o);
+  }
+  for (const kb of stromKabelObj) kb.w = kb.k.q[0] === 'bkw' ? (bkw || 0) : kb.k.q.reduce((a, e) => a + (stromSv(st, e) || 0), 0);
+  return D;
+}
+function stromSchild(o) {
+  const g = o.cv2.getContext('2d'); g.clearRect(0, 0, 300, 76);
+  const txt = `${o.def.n.length > 16 ? o.def.n.slice(0, 15) + '.' : o.def.n} ${o.w >= 1000 ? zahl(o.w / 1000, 1) + ' kW' : zahl(Math.abs(o.w)) + ' W'}`;
+  g.font = '600 26px system-ui'; const tw = Math.min(290, g.measureText(txt).width + 26);
+  g.fillStyle = 'rgba(15,23,42,0.88)'; g.strokeStyle = '#' + new THREE.Color(STROM_FARBE(Math.abs(o.w))).getHexString(); g.lineWidth = 3;
+  g.beginPath(); g.roundRect((300 - tw) / 2, 12, tw, 50, 12); g.fill(); g.stroke();
+  g.fillStyle = '#f8fafc'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 150, 38, 280); o.tex.needsUpdate = true;
+}
+function stromMalen() {
+  for (const o of stromObj) {
+    const sel = STROM.wahl === o, an = o.zust === 'an', w = Math.abs(o.w || 0);
+    if (an) { const f = STROM_FARBE(w); o.mat.color.set(f); o.mat.emissive.set(f); o.mat.emissiveIntensity = 0.55; o.mat.opacity = 0.92; o.kante.material.opacity = 0.8; }
+    else if (o.zust === 'aus') { o.mat.color.set(0x64748b); o.mat.emissive.set(0x000000); o.mat.opacity = 0.6; o.kante.material.opacity = 0.55; }
+    else { o.mat.color.set(0x334155); o.mat.emissive.set(0x000000); o.mat.opacity = 0.22; o.kante.material.opacity = 0.3; }
+    if (sel) { o.kante.material.color.set(0x38bdf8); o.kante.material.opacity = 1; } else if (o.est) { o.kante.material.color.set(0xa78bfa); o.kante.material.opacity = Math.max(o.kante.material.opacity, 0.85); } else o.kante.material.color.set(0xcbd5e1);
+    o.sp.visible = STROM.schilder && an && (w >= 20 || sel) && !(o.def.grp && stromObj.find((x) => x.def.grp === o.def.grp && x.zust === 'an') !== o);
+    if (o.sp.visible) stromSchild(o);
+    if (o.def.an2) {   // TV WZ: an = gedreht in die Raummitte, aus = am Couch-Ende (Nutzer 04.12.)
+      const a2 = o.def.an2, um = an ? Math.atan2(-(a2.f[0] === 'x' ? (a2.f[1] === '+' ? 1 : -1) : 0), -(a2.f[0] === 'y' ? (a2.f[1] === '+' ? 1 : -1) : 0)) - Math.atan2(-(o.def.f[0] === 'x' ? (o.def.f[1] === '+' ? 1 : -1) : 0), -(o.def.f[0] === 'y' ? (o.def.f[1] === '+' ? 1 : -1) : 0)) : 0;
+      o.knoten.position.copy(an ? P(a2.x, a2.y, o.def.z + o.def.h / 2) : o.c0); o.knoten.rotation.y = um;
+    }
+  }
+  for (const kb of stromKabelObj) { const an = kb.w >= 1; kb.mat.opacity = an ? 0.95 : 0.35; kb.mat.color.set(an ? (kb.k.art === 'bkw' ? 0x22c55e : 0xf59e0b) : 0x64748b); }
+  anfordern();
+}
+function stromEtageAnwenden() {
+  const alle = STROM.etage === 'alle';
+  for (const [et, grp] of Object.entries(stromEtagen)) grp.visible = alle || et === STROM.etage;
+  boden.material.transparent = true; boden.material.opacity = STROM.etage === 'KG' ? 0.14 : 0.3; boden.material.depthWrite = false; boden.material.needsUpdate = true;
+  STROM.zielY = STROM.etage === 'KG' ? -1.2 : STROM.etage === 'EG' ? 1.3 : STROM.etage === 'OG' ? 4.0 : STROM.etage === 'DG' ? 6.8 : STROM.etage === 'AUSSEN' ? 1.4 : 3.8;
+  document.querySelectorAll('#stromEtagen button').forEach((b) => b.classList.toggle('an', b.dataset.e === STROM.etage));
+  document.getElementById('stromSchilder').classList.toggle('an', STROM.schilder);
+  stromMalen(); stromKopf();
+}
+const fmtW = (w) => w == null ? '–' : Math.abs(w) >= 1000 ? `${zahl(w / 1000, 2)} kW` : `${zahl(w)} W`;
+function stromKopf() {
+  const D = STROM.daten; if (!D) return;
+  document.querySelector('#kopf b').innerHTML = ic('sicherung', '#facc15', 18) + `Strom-Röntgen · Haus ${fmtW(D.haus)}`;
+  const ak = D.akkuW == null ? '' : D.akkuW > 20 ? ` (lädt ${fmtW(D.akkuW)})` : D.akkuW < -20 ? ` (gibt ${fmtW(-D.akkuW)})` : '';
+  document.getElementById('kopf2').textContent = `PV ${fmtW(D.pv)}${D.bkw ? ' + BKW ' + fmtW(D.bkw) : ''} · Akku ${zahl(D.soc)} %${ak} · Netz ${D.netz == null ? '–' : D.netz >= 0 ? 'Bezug ' + fmtW(D.netz) : 'Einspeisung ' + fmtW(-D.netz)}`;
+  const n = (z) => D.geraete.filter((o) => o.zust === z && (STROM.etage === 'alle' || o.def.g === STROM.etage)).length;
+  document.getElementById('kopf3').textContent = `${n('an')} Geräte an · ${n('aus')} aus · ${n('unb')} ohne Messung${STROM.etage !== 'alle' ? ' · ' + (STROM.etage === 'AUSSEN' ? 'Außen' : STROM.etage) : ''}`;
+}
+function stromLegende() {
+  document.getElementById('legende').innerHTML = 'Geräte-Leistung<div class="lleg">'
+    + [['#a3e635', '< 50 W'], ['#facc15', '50–400 W'], ['#f97316', '0,4–1,5 kW'], ['#ef4444', '> 1,5 kW']].map(([c, t]) => `<span class="ll"><i class="ldot" style="background:${c}"></i>${t}</span>`).join('')
+    + '<span class="ll"><i class="ldot" style="background:none;border:2px solid #a78bfa;box-sizing:border-box"></i>Schätzwert</span><span class="ll"><i class="ldot aus"></i>aus</span><span class="ll"><i class="ldot unb"></i>ohne Messung</span>'
+    + '<span class="ll"><i style="display:inline-block;width:16px;height:3px;background:#f59e0b"></i>PV-Kabel</span><span class="ll"><i style="display:inline-block;width:16px;height:3px;background:#22c55e"></i>Balkonkraftwerk</span></div>';
+}
+function stromGeraetHtml(o, karte) {
+  const D = STROM.daten, ph = o.kreis && D.phase[o.kreis] ? ` · ${D.phase[o.kreis]}` : '';
+  const b = o.zust === 'an' ? '<span class="badge b-an">läuft</span>' : o.zust === 'aus' ? '<span class="badge b-l-aus">aus</span>' : '<span class="badge b-unb">ohne Messung</span>';
+  const rows = [['Leistung', o.zust === 'unb' ? '–' : fmtW(o.w)], ['Sicherung', o.kreis ? o.kreis + ph : '–']];
+  if (o.def.grp) rows.push(['gehört zu', o.def.grp]);
+  if (o.def.q === 'akku') rows.splice(1, 0, ['Ladestand', zahl(D.soc) + ' %']);
+  if (o.def.q === 'hv_haus') { rows.splice(1, 0, ['Netz', D.netz == null ? '–' : D.netz >= 0 ? 'Bezug ' + fmtW(D.netz) : 'Einspeisung ' + fmtW(-D.netz)]);
+    D.p.forEach((x, i) => rows.push([`L${i + 1}`, fmtW(x[0])])); }
+  const et = o.def.g === 'AUSSEN' ? 'Außen' : o.def.g;
+  return (karte ? `<div class="hd"><span class="n">${o.def.n}${b}</span><button id="stromCardZu">✕</button></div>` : `<div class="n">${o.def.n}${b}</div>`)
+    + `<div class="g">${et}</div>` + rows.map(([k, v]) => karte ? `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>` : `${k}: <b>${v}</b><br>`).join('');
+}
+function stromKabelHtml(kb, karte) {
+  const rows = [['Leistung jetzt', fmtW(kb.w)]];
+  return (karte ? `<div class="hd"><span class="n">${kb.k.n}</span><button id="stromCardZu">✕</button></div>` : `<div class="n">${kb.k.n}</div>`)
+    + rows.map(([k, v]) => karte ? `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>` : `${k}: <b>${v}</b><br>`).join('');
+}
+function stromTreffer(rc) {
+  const z = stromHits.filter((h) => h.parent.visible);
+  const t = rc.intersectObjects(z, false)[0]; if (!t) return null;
+  return t.object.userData.kabel != null ? 'K:' + t.object.userData.kabel : 'G:' + t.object.userData.strom;
+}
+const stromHtml = (key, karte) => key.startsWith('K:') ? stromKabelHtml(stromKabelObj[+key.slice(2)], karte) : stromGeraetHtml(stromObj[+key.slice(2)], karte);
+function stromHover(key, ev) {
+  if (!key || !ev) { tip.style.display = 'none'; return; }
+  tip.innerHTML = stromHtml(key, false); tip.style.display = 'block';
+  const r = cv.getBoundingClientRect(); let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 12;
+  if (x + tip.offsetWidth > r.width - 6) x = ev.clientX - r.left - tip.offsetWidth - 14; if (y + tip.offsetHeight > r.height - 6) y = r.height - tip.offsetHeight - 6;
+  tip.style.left = Math.max(x, 4) + 'px'; tip.style.top = Math.max(y, 4) + 'px';
+}
+function stromKarte(key) {
+  const card = document.getElementById('stromCard'); STROM.key = key;
+  STROM.wahl = key && key.startsWith('G:') ? stromObj[+key.slice(2)] : null;
+  if (!key) { card.hidden = true; document.body.classList.remove('strom-card'); stromMalen(); return; }
+  card.innerHTML = stromHtml(key, true); card.hidden = false; document.body.classList.add('strom-card');
+  document.getElementById('stromCardZu').onclick = () => stromKarte(null); stromMalen();
+}
+function stromKlick(key) { tip.style.display = 'none'; stromKarte(key && key !== STROM.key ? key : null); }
+function stromAktualisieren() { STROM.daten = stromDatenRechnen(); stromLegende(); stromEtageAnwenden(); if (STROM.key) stromKarte(STROM.key); }
+function stromStart(opts = {}) {
+  if (quelle === 'web') return;   // nur im HA-Dashboard
+  if (SIM.an) simEnde(); if (FBH.an) fbhEnde(); if (LICHT.an) lichtEnde();
+  stromBauen();
+  STROM.blick = { pos: cam.position.clone(), ziel: controls.target.clone() };
+  STROM.an = true; if (opts.etage) STROM.etage = opts.etage;
+  document.body.classList.add('strom'); document.getElementById('stromBar').hidden = false; tip.style.display = 'none';
+  huelleRoentgen(true); stromRoot.visible = true;
+  lichterTueren(haZustaende(), new URLSearchParams(location.search));
+  stromAktualisieren();
+  if (cv.clientWidth < 520) { cam.position.sub(controls.target).multiplyScalar(1.25).add(controls.target); controls.update(); }
+}
+function stromEnde() {
+  STROM.an = false; STROM.wahl = null; STROM.key = null; STROM.zielY = null;
+  document.body.classList.remove('strom', 'strom-card');
+  document.getElementById('stromBar').hidden = true; document.getElementById('stromCard').hidden = true; tip.style.display = 'none';
+  stromRoot.visible = false;
+  boden.material.transparent = false; boden.material.opacity = 1; boden.material.depthWrite = true; boden.material.needsUpdate = true;
+  huelleRoentgen(false); lichtLegendeMalen();
+  if (STROM.blick) { cam.position.copy(STROM.blick.pos); controls.target.copy(STROM.blick.ziel); controls.update(); STROM.blick = null; }
+  aktualisieren();
+}
+function stromSchritt() {   // Strichmuster wandert in Flussrichtung, Tempo ~ Leistung
+  let fl = false; const t = performance.now(), dt = Math.min(0.1, (t - (STROM.t0 || t)) / 1000); STROM.t0 = t;
+  for (const kb of stromKabelObj) if (kb.w >= 1 && kb.tube.parent.visible) { kb.tex.offset.x -= dt * (0.6 + Math.min(2.4, kb.w / 600)); fl = true; }
+  return fl;
+}
+document.getElementById('stromZu').onclick = stromEnde;
+document.getElementById('stromSchilder').onclick = () => { STROM.schilder = !STROM.schilder; stromEtageAnwenden(); };
+document.querySelectorAll('#stromEtagen button').forEach((b) => { b.onclick = () => { STROM.etage = b.dataset.e; if (STROM.wahl && STROM.etage !== 'alle' && STROM.wahl.def.g !== STROM.etage) stromKarte(null); stromEtageAnwenden(); }; });
+
 // ---------- Größe + Schleife ----------
 function groesse() { const w = cv.clientWidth, h = cv.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h;
-  cam.fov = w / h < 1.1 ? 50 : 38; cam.updateProjectionMatrix(); if (FBH.an) fbhEtageAnwenden(); if (LICHT.an) lichtEtageAnwenden(); try { anfordern(); } catch (e) {} }
+  cam.fov = w / h < 1.1 ? 50 : 38; cam.updateProjectionMatrix(); if (FBH.an) fbhEtageAnwenden(); if (LICHT.an) lichtEtageAnwenden(); if (STROM.an) stromEtageAnwenden(); try { anfordern(); } catch (e) {} }
 new ResizeObserver(groesse).observe(cv); groesse(); reset();
 // Schilder ausblenden, wenn das Haus zwischen Kamera und Schild liegt (Sichtstrahl gegen Hausflächen, ohne Module/Glas)
 const verdecker = () => inner.children.filter((o) => o.isMesh && !module.includes(o) && o.material !== matGlas && o.material !== matGlasDach && !o.material.transparent);
 const sr = new THREE.Raycaster(), wp = new THREE.Vector3();
 function sichtbarkeit() {
-  if (FBH.an || LICHT.an) { for (const s of [...Object.values(schilder).map((o) => o.s), ...ETIKETTEN]) s.visible = false; return; }
+  if (FBH.an || LICHT.an || STROM.an) { for (const s of [...Object.values(schilder).map((o) => o.s), ...ETIKETTEN]) s.visible = false; return; }
   const vd = verdecker();
   for (const s of [...Object.values(schilder).map((o) => o.s), ...ETIKETTEN]) { s.getWorldPosition(wp); const d = wp.distanceTo(cam.position);
     sr.set(cam.position, wp.clone().sub(cam.position).normalize()); sr.far = d - 0.4; s.visible = sr.intersectObjects(vd, false).length === 0; } }
@@ -2894,10 +3250,15 @@ function schleife() { const bew = controls.update(); let fl = false;
       if (Math.abs(dy) > 0.01) { controls.target.y += dy * 0.14; controls.update(); fl = bedarf = true; } else { controls.target.y = LICHT.zielY; LICHT.zielY = null; }
     }
   }
+  if (STROM.an) {
+    if (stromSchritt()) { fl = true; const t = performance.now(); if (t - (STROM.zeichnen || 0) > 50) { STROM.zeichnen = t; bedarf = true; } }
+    if (STROM.zielY != null) { const dy = STROM.zielY - controls.target.y;
+      if (Math.abs(dy) > 0.01) { controls.target.y += dy * 0.14; controls.update(); fl = bedarf = true; } else { controls.target.y = STROM.zielY; STROM.zielY = null; } }
+  }
   if (bew || bedarf) { if (!bew || fr++ % 6 === 0) sichtbarkeit(); renderer.render(scene, cam); bedarf = false; }
   if (bew || zieht || fl) requestAnimationFrame(schleife); else laeuft = false; }
 controls.addEventListener('change', anfordern);
-controls.addEventListener('start', () => { zieht = true; FBH.zielY = null; LICHT.zielY = null; anfordern(); });
+controls.addEventListener('start', () => { zieht = true; FBH.zielY = null; LICHT.zielY = null; STROM.zielY = null; anfordern(); });
 controls.addEventListener('end', () => { zieht = false; anfordern(); });
 anfordern();
 aktualisieren().then(() => {
@@ -2920,14 +3281,15 @@ window.__pv3d = { SIM, SIMW, simStart, simTagRechnen, FBH, fbhStart, fbhEnde, fb
   const SCH = [['haus', 'haus', 'Haus (normal)'], ['waerme', 'fbh', 'Wärme / FBH'], ['licht', 'licht', 'Licht'], ['strom', 'sicherung', 'Strom'], ['wasser', 'wasser', 'Wasser']];
   const menue = document.getElementById('schichtMenue'), knopf = document.getElementById('zschicht');
   for (const [k, icn, txt] of SCH) { const b = menue.querySelector(`[data-s="${k}"]`); b.innerHTML = ic(icn) + `<span>${txt}</span>` + (b.disabled ? '<i>kommt</i>' : ''); }
-  const aktiv = () => FBH.an ? 'waerme' : LICHT.an ? 'licht' : 'haus';
+  const aktiv = () => FBH.an ? 'waerme' : LICHT.an ? 'licht' : STROM.an ? 'strom' : 'haus';
   const zeigen = () => { const a = aktiv(); menue.querySelectorAll('button').forEach((b) => b.classList.toggle('an', b.dataset.s === a)); knopf.classList.toggle('an', a !== 'haus'); };
   knopf.onclick = (e) => { e.stopPropagation(); zeigen(); menue.classList.toggle('auf'); };
   menue.onclick = (e) => {
     const b = e.target.closest('button'); if (!b || b.disabled) return; e.stopPropagation();
     const s = b.dataset.s, a = aktiv(); menue.classList.remove('auf');
     if (s === a) return;
-    if (s === 'haus') { if (FBH.an) fbhEnde(); if (LICHT.an) lichtEnde(); }
+    if (s === 'haus') { if (FBH.an) fbhEnde(); if (LICHT.an) lichtEnde(); if (STROM.an) stromEnde(); }
+    else if (s === 'strom') stromStart();
     else if (s === 'waerme') fbhStart();      // beendet Licht selbst
     else if (s === 'licht') lichtStart();     // beendet FBH selbst
     setTimeout(zeigen, 50);
