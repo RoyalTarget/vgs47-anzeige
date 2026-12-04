@@ -54,6 +54,18 @@
   #knoepfe button { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
   #knoepfe button#zfbh.an { background: #f97316; color: #fff; border-color: #fb923c; }
   #knoepfe button svg { width: 16px; height: 16px; display: block; }
+  /* Schichten-Menü (Entwurf E0, 04.12.2026) */
+  #knoepfe button#zschicht.an { background: #0ea5e9; color: #fff; border-color: #38bdf8; }
+  #schichtMenue { position: absolute; right: 8px; bottom: 42px; display: none; flex-direction: column; gap: 2px; z-index: 8;
+    background: rgba(24,24,27,.97); border: 1px solid #52525b; border-radius: 10px; padding: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.55); min-width: 168px; }
+  #schichtMenue.auf { display: flex; }
+  #schichtMenue .sk { font-size: 11px; color: var(--grau); padding: 2px 8px 4px; }
+  #schichtMenue button { display: flex; align-items: center; gap: 9px; background: none; border: 0; color: var(--fg); font-size: 14px; padding: 9px 10px; border-radius: 7px; cursor: pointer; text-align: left; min-height: 40px; }
+  #schichtMenue button svg { width: 18px; height: 18px; flex: none; }
+  #schichtMenue button.an { background: #0c4a6e; }
+  #schichtMenue button[disabled] { color: #71717a; cursor: default; }
+  #schichtMenue button i { font-style: normal; font-size: 11px; color: #71717a; margin-left: auto; }
+  #entwurfMarke { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); background: #7c3aed; color: #fff; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 9px; pointer-events: none; z-index: 9; }
   body.fbh #hinweis { display: none; }
   body.fbh #legende .bar { background: linear-gradient(90deg, #334155, #9a3412, #ea580c, #f59e0b, #fef08a); }
   #legende .fleg { margin-top: 4px; display: flex; flex-direction: column; gap: 2px; align-items: flex-end; font-size: 10px; }
@@ -218,7 +230,7 @@
     <span>· Lampe oder Raum-Schild antippen = Details</span>
   </div>
 </div>
-<div id="knoepfe"><button id="zlicht" style="display:none" title="Licht-Röntgenansicht (alle Lampen im Haus)"></button><button id="zfbh" style="display:none" title="FBH-Röntgenansicht (Fußbodenheizung im Haus)"></button><button id="zsonne" title="Sonnenstand einstellen (Datum + Uhrzeit)"></button><button id="zin" title="näher"></button><button id="zout" title="weiter"></button><button id="zmerk" title="Diese Ansicht als Startansicht merken"></button><button id="zreset" title="Zur Startansicht (Doppelklick: Standard)"></button></div>
+<div id="schichtMenue"><div class="sk">Schicht</div><button data-s="haus"></button><button data-s="waerme"></button><button data-s="licht"></button><button data-s="strom" disabled></button><button data-s="wasser" disabled></button></div><div id="knoepfe"><button id="zschicht" style="display:none" title="Schichten: Haus, Wärme, Licht …"></button><button id="zlicht" style="display:none" title="Licht-Röntgenansicht (alle Lampen im Haus)"></button><button id="zfbh" style="display:none" title="FBH-Röntgenansicht (Fußbodenheizung im Haus)"></button><button id="zsonne" title="Sonnenstand einstellen (Datum + Uhrzeit)"></button><button id="zin" title="näher"></button><button id="zout" title="weiter"></button><button id="zmerk" title="Diese Ansicht als Startansicht merken"></button><button id="zreset" title="Zur Startansicht (Doppelklick: Standard)"></button></div>
 <div id="tip"></div>
 <script type="module">
 import * as THREE from './lib/three.module.min.js';
@@ -241,9 +253,10 @@ const ICON = {
   schatten: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 7h6.5M12 11h9M12 15h8M12 19h4.5"/>',
   licht: '<path d="M9 18h6M10 21h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
   lichtAn: '<path d="M9 18h6M10 21h4M12 5a5 5 0 0 0-3 9v2h6v-2a5 5 0 0 0-3-9zM12 1v1.5M4.2 4.2l1.1 1.1M19.8 4.2l-1.1 1.1M2 11h1.5M20.5 11H22"/>',
-  sicherung: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>' };
+  sicherung: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  schichten: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>', haus: '<path d="M3 11l9-7 9 7M5 10v10h14V10"/>', wasser: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>' };
 const ic = (n, c = 'currentColor', g = 16) => `<svg class="ik" width="${g}" height="${g}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[n] || ''}</svg>`;
-for (const [id, n] of [['zlicht', 'licht'], ['zfbh', 'fbh'], ['zsonne', 'sonne'], ['zin', 'plus'], ['zout', 'minus'], ['zmerk', 'pin'], ['zreset', 'zurueck'],
+for (const [id, n] of [['zschicht', 'schichten'], ['zlicht', 'licht'], ['zfbh', 'fbh'], ['zsonne', 'sonne'], ['zin', 'plus'], ['zout', 'minus'], ['zmerk', 'pin'], ['zreset', 'zurueck'],
   ['simZurueck', 'links'], ['simVor', 'rechts'], ['simZu', 'zu'], ['simKlein', 'ein'], ['simPlay', 'play'], ['fbhZu', 'zu'], ['lichtZu', 'zu']]) { const b = document.getElementById(id); if (b) b.innerHTML = ic(n); }
 { const f = document.getElementById('fbhFaecher'), sc = document.getElementById('fbhSchilder');
   if (f) f.innerHTML = ic('faecher') + '<span class="ltxt"> Fächer</span>'; if (sc) sc.innerHTML = ic('tag') + '<span class="ltxt"> Schilder</span>';
@@ -842,8 +855,7 @@ async function aktualisieren() {
   const wAus = wq ? +wq.split(',')[0] : ((quelle === 'ha' || quelle === 'snap') && wx ? Number(wx.attributes?.wind_bearing) : null), wKmh = wq ? +wq.split(',')[1] : ((quelle === 'ha' || quelle === 'snap') && wx ? Number(wx.attributes?.wind_speed) : null);
   windSetzen(!roentgenAktiv && Number.isFinite(wAus) ? wAus : null, !roentgenAktiv && Number.isFinite(wKmh) ? wKmh : null);
   const lt = lichterTueren(st, Q);
-  document.getElementById('zfbh').style.display = quelle === 'web' ? 'none' : '';   // FBH-Röntgen nur im HA-Dashboard (Claude 02.12.2026)
-  document.getElementById('zlicht').style.display = quelle === 'web' ? 'none' : ''; // Licht-Röntgen nur im HA-Dashboard, nie auf der Website
+  document.getElementById('zschicht').style.display = quelle === 'web' ? 'none' : '';   // Schichten (FBH/Licht) nur im HA-Dashboard, nie auf der Website (E0)
   if (FBH.an) { await fbhAktualisieren(); return; }
   if (LICHT.an) { lichtAktualisieren(); return; }
   const s = sonneSetzen(); let fText = '';
@@ -2107,7 +2119,7 @@ const LICHT_RAEUME = {
 // Exakte 3D-Zuordnung aller 52 Lampen aus sensor.lichter_inventar
 const LICHT_DEF = [
   // --- EG: Wintergarten (10) ---
-  { n: 'Esstisch', kurz: 'Esstisch (3 Pendel)', rm: 'wiga', form: 'pendel', pts: [[4.5, -1.0, 1.65], [4.5, -2.0, 1.65], [4.5, -3.0, 1.65]], decke: 2.72 },
+  { n: 'Esstisch', kurz: 'Esstisch (3 Pendel)', rm: 'wiga', form: 'pendel', pts: [[5.29, -1.413, 2.32], [5.29, -2.08, 2.32], [5.29, -2.747, 2.32]], decke: 2.72 },
   { n: 'Bücher oben', kurz: 'Bücher oben', rm: 'wiga', form: 'leiste', a: [0.36, -0.4, 2.15], b: [0.36, -2.0, 2.15] },
   { n: 'Bücher unten', kurz: 'Bücher unten', rm: 'wiga', form: 'leiste', a: [0.52, -0.3, 0.38], b: [0.52, -3.3, 0.38] },
   { n: 'Tintin', kurz: 'Tintin', rm: 'wiga', form: 'leiste', a: [0.36, -0.6, 1.38], b: [0.36, -1.9, 1.38] },
@@ -2115,61 +2127,61 @@ const LICHT_DEF = [
   { n: 'Lampe links', kurz: 'Lampe links (Wand Nr. 45)', rm: 'wiga', form: 'punkt', pos: [0.35, -3.70, 1.00] },
   { n: 'Lampe rechts', kurz: 'Lampe rechts (SW-Ecke)', rm: 'wiga', form: 'punkt', pos: [5.45, -3.75, 0.95] },
   { n: 'Rohr', kurz: 'Rohr', rm: 'wiga', form: 'punkt', pos: [0.32, -2.18, 1.68] },
-  { n: 'Deckenlicht (Dimmer)', kurz: 'Deckenlicht WiGa', rm: 'wiga', form: 'punkt', pos: [2.85, -2.05, 2.66] },
+  { n: 'Deckenlicht (Dimmer)', kurz: 'Deckenlicht WiGa (8 Spots)', rm: 'wiga', form: 'teile', teile: [{ form: 'spot', pos: [0.685, -0.34, 2.66] }, { form: 'spot', pos: [1.355, -0.34, 2.66] }, { form: 'spot', pos: [2.025, -0.34, 2.66] }, { form: 'spot', pos: [2.695, -0.34, 2.66] }, { form: 'spot', pos: [3.365, -0.34, 2.66] }, { form: 'spot', pos: [4.035, -0.34, 2.66] }, { form: 'spot', pos: [4.705, -0.34, 2.66] }, { form: 'spot', pos: [5.375, -0.34, 2.66] }] },
   { n: 'Übergang', kurz: 'Übergang WZ/WiGa', rm: 'wiga', form: 'punkt', pos: [2.85, -0.22, 2.38] },
   // --- EG: Wohnzimmer (5) ---
   { n: 'Gin', kurz: 'Gin (SW-Wand oben)', rm: 'wz', form: 'leiste', a: [5.62, 1.35, 1.78], b: [5.62, 3.15, 1.78] },
   { n: 'Regal', kurz: 'Regal (SW-Wand unten)', rm: 'wz', form: 'leiste', a: [5.62, 1.35, 1.12], b: [5.62, 3.15, 1.12] },
-  { n: 'Couch 1', kurz: 'Couch 1 (iMac)', rm: 'wz', form: 'punkt', pos: [0.68, 2.90, 1.25] },
-  { n: 'Couch 2', kurz: 'Couch 2 (Ecke Nr. 45)', rm: 'wz', form: 'punkt', pos: [0.68, 0.90, 1.25] },
-  { n: 'Seillicht (Dimmer)', kurz: 'Seillicht (Decke)', rm: 'wz', form: 'seil', pfad: [[1.35, 2.25, 2.46], [4.75, 2.25, 2.46], [4.75, 4.15, 2.46]] },
+  { n: 'Couch 1', kurz: 'Couch 1 (Tischlampe)', rm: 'wz', form: 'tischlampe', pos: [0.33, 4.17, 1.25], h: 0.7, gross: true },
+  { n: 'Couch 2', kurz: 'Couch 2 (Tischlampe)', rm: 'wz', form: 'tischlampe', pos: [0.37, 1.41, 1.25], h: 0.7, gross: true },
+  { n: 'Seillicht (Dimmer)', kurz: 'Seillicht (Decke)', rm: 'wz', form: 'seil', pfad: [[0.99, 2.44, 2.46], [4.17, 2.44, 2.46], [4.17, 4.56, 2.46]] },
   // --- EG: Küche (4) ---
-  { n: 'Unterschrank A (Funk)', kurz: 'Unterschrank A (Herdseite)', rm: 'kueche', form: 'leiste', a: [5.52, 5.55, 1.48], b: [5.52, 8.35, 1.48] },
-  { n: 'Unterschrank B', kurz: 'Unterschrank B (Spülseite)', rm: 'kueche', form: 'leiste', a: [3.32, 5.75, 1.48], b: [3.32, 8.55, 1.48] },
-  { n: 'Decke Birne Garten', kurz: 'Decke Garten', rm: 'kueche', form: 'punkt', pos: [4.45, 6.05, 2.48] },
-  { n: 'Decke Birne Kühlschrank', kurz: 'Decke Kühlschrank', rm: 'kueche', form: 'punkt', pos: [4.45, 8.05, 2.48] },
+  { n: 'Unterschrank A (Funk)', kurz: 'Unterschrank A (Fassadenseite)', rm: 'kueche', form: 'leiste', a: [5.71, 5.015, 1.48], b: [5.71, 9.205, 1.48] },
+  { n: 'Unterschrank B', kurz: 'Unterschrank B (Spülseite)', rm: 'kueche', form: 'leiste', a: [3.34, 6.875, 1.48], b: [3.34, 9.185, 1.48] },
+  { n: 'Decke Birne Garten', kurz: 'Decke Garten', rm: 'kueche', form: 'pendel', pts: [[4.45, 5.99, 2.08]], decke: 2.48 },
+  { n: 'Decke Birne Kühlschrank', kurz: 'Decke Kühlschrank', rm: 'kueche', form: 'pendel', pts: [[4.44, 8.69, 2.08]], decke: 2.48 },
   // --- EG: Flur, WC, Treppe (3) ---
-  { n: 'Flur EG (Eve)', kurz: 'Deckenlicht Flur EG', rm: 'flur_eg', form: 'punkt', pos: [2.52, 8.45, 2.48] },
-  { n: 'WC EG (Melder)', kurz: 'Deckenlicht WC EG', rm: 'wc', form: 'punkt', pos: [0.76, 8.35, 2.46] },
+  { n: 'Flur EG (Eve)', kurz: 'Flur EG (3 Pendel)', rm: 'flur_eg', form: 'pendel', pts: [[2.47, 6.547, 2.08], [2.47, 8.38, 2.08], [2.47, 10.213, 2.08]], decke: 2.48 },
+  { n: 'WC EG (Melder)', kurz: 'WC EG (4 Spots)', rm: 'wc', form: 'teile', teile: [{ form: 'spot', pos: [0.51, 8.08, 2.46] }, { form: 'spot', pos: [1.01, 8.08, 2.46] }, { form: 'spot', pos: [0.51, 8.58, 2.46] }, { form: 'spot', pos: [1.01, 8.58, 2.46] }] },
   // Nutzer 02.12.2026: auf den Treppen je zwei indirekte Lampen in den beiden Ecken (Knicke an der Wand zu Nr. 45)
-  { n: 'Treppenhaus EG–OG (Melder)', kurz: 'Treppe EG–OG (2 indirekt in den Ecken)', rm: 'treppe_eg', form: 'teile', teile: [{ form: 'punkt', pos: [0.2, 7.2, 1.0] }, { form: 'punkt', pos: [0.2, 4.55, 2.0] }] },
+  { n: 'Treppenhaus EG–OG (Melder)', kurz: 'Treppe EG–OG (2 Eck-Wandlampen, Melder in Lampe 1)', rm: 'treppe_eg', form: 'teile', teile: [{ form: 'wandup', pos: [0.21, 7.1, 1.9] }, { form: 'wandup', pos: [0.27, 4.62, 2.05] }] },
   // --- OG (7) ---
-  { n: 'Bad OG eine Lampe (Melder)', kurz: 'Bad OG Lampe 1', rm: 'bad_og', form: 'punkt', pos: [2.35, 8.05, 5.14] },
-  { n: 'Bad OG zweite Lampe (beide an, je 30 W)', kurz: 'Bad OG Lampe 2', rm: 'bad_og', form: 'punkt', pos: [1.68, 8.75, 4.96] },
-  { n: 'Flur OG (< 10 W, kein Sprung)', kurz: 'Deckenlicht Flur OG', rm: 'flur_og', form: 'punkt', pos: [2.48, 5.75, 5.15] },
-  { n: 'Yoga (< 10 W, kein Sprung)', kurz: 'Deckenlicht Yoga', rm: 'yoga', form: 'punkt', pos: [4.45, 7.10, 5.15] },
-  { n: 'Emil oben', kurz: 'Kinderzimmer oben', rm: 'emil', form: 'punkt', pos: [4.25, 2.35, 5.15] },
-  { n: 'Emil unten', kurz: 'Kinderzimmer unten', rm: 'emil', form: 'punkt', pos: [1.65, 2.25, 5.15] },
+  { n: 'Bad OG eine Lampe (Melder)', kurz: 'Bad OG Decke (4 Spots)', rm: 'bad_og', form: 'teile', teile: [{ form: 'spot', pos: [2.0, 7.7, 5.28] }, { form: 'spot', pos: [2.7, 7.7, 5.28] }, { form: 'spot', pos: [2.0, 8.4, 5.28] }, { form: 'spot', pos: [2.7, 8.4, 5.28] }] },
+  { n: 'Bad OG zweite Lampe (beide an, je 30 W)', kurz: 'Bad OG Waschbecken (4 Spots)', rm: 'bad_og', form: 'teile', teile: [{ form: 'spot', pos: [3.05, 7.6, 4.75] }, { form: 'spot', pos: [3.05, 7.95, 4.75] }, { form: 'spot', pos: [3.05, 8.5, 4.75] }, { form: 'spot', pos: [3.05, 8.85, 4.75] }] },
+  { n: 'Flur OG (< 10 W, kein Sprung)', kurz: 'Deckenlicht Flur OG', rm: 'flur_og', form: 'pendel', pts: [[2.48, 5.75, 4.9]], decke: 5.3 },
+  { n: 'Yoga (< 10 W, kein Sprung)', kurz: 'Deckenlicht Yoga (3 Spots)', rm: 'yoga', form: 'schiene', pos: [4.45, 7.10, 5.10], len: 0.5, nS: 3, decke: 5.30 },
+  { n: 'Emil oben', kurz: 'Kinderzimmer oben (3 Spots)', rm: 'emil', form: 'schiene', pos: [4.25, 2.28, 5.10], len: 0.5, nS: 3, decke: 5.30 },
+  { n: 'Emil unten', kurz: 'Kinderzimmer unten (3 Spots)', rm: 'emil', form: 'schiene', pos: [1.65, 2.25, 5.10], len: 0.5, nS: 3, decke: 5.30 },
   // 03.12.2026 (Nutzer): Govee LED-Stehlampe = stehende Lichtleiste, linke Ecke = Süden (Giebel SW × Gartenseite SO), ~1,4 m hoch
   { n: 'Stehlampe Emil', kurz: 'Kinderzimmer Stehlampe', rm: 'emil', form: 'leiste', a: [B - 0.30, 0.30, 3.10], b: [B - 0.30, 0.30, 4.50] },
   // --- DG (11) ---
   // Nutzer 02.12.2026: Dachspitz = Leiste oben an der Fassade (SW-Giebel, Annahme) + kleine Leiste an der Wand zu Nr. 45 bei der Treppe runter + 2 Spots im LZ
-  { n: 'Dachspitz (Melder)', kurz: 'Dachspitz (Leisten + 2 Spots LZ)', rm: 'dachspitz', form: 'teile', teile: [{ form: 'leiste', a: [B - 0.12, T / 2 - 1.0, 8.9], b: [B - 0.12, T / 2 + 1.0, 8.9] }, { form: 'leiste', a: [0.1, 5.0, 7.3], b: [0.1, 5.6, 7.3] }, { form: 'punkt', pos: [1.5, 7.9, 7.6] }, { form: 'punkt', pos: [2.8, 7.9, 7.6] }] },
-  { n: 'Flur DG = Treppe OG–DG (Melder)', kurz: 'Treppe OG–DG (2 indirekt in den Ecken)', rm: 'treppe_dg', form: 'teile', teile: [{ form: 'punkt', pos: [0.2, 7.2, 3.75] }, { form: 'punkt', pos: [0.2, 4.55, 4.75] }] },
-  { n: 'Licht oben (Melder, Schalter oben)', kurz: 'Bad DG Decke', rm: 'bad_dg', form: 'punkt', pos: [4.72, 6.15, 7.62] },
-  { n: 'Licht unten (Melder nachts, Schalter unten)', kurz: 'Bad DG unten', rm: 'bad_dg', form: 'punkt', pos: [4.72, 7.65, 6.95] },
-  { n: 'GZ oben', kurz: 'GZ oben', rm: 'gz', form: 'punkt', pos: [3.85, 2.45, 7.60] },
-  { n: 'GZ unten (Deckenbirne)', kurz: 'GZ unten', rm: 'gz', form: 'punkt', pos: [1.75, 2.65, 7.52] },
-  { n: 'Wandlicht Lesezimmer', kurz: 'Wandlicht LZ (Fläche, Wand zum Bad DG)', rm: 'lz', form: 'flaeche', a: [3.86, 7.6, 6.75], b: [3.86, 8.2, 6.75] },
-  { n: 'Leselampe', kurz: 'Leselampe LZ', rm: 'lz', form: 'punkt', pos: [2.98, 7.95, 6.68] },
-  { n: 'LZ links', kurz: 'LZ Decke links', rm: 'lz', form: 'punkt', pos: [1.55, 7.05, 7.60] },
-  { n: 'LZ rechts (Deckenbirne, Annahme)', kurz: 'LZ Decke rechts', rm: 'lz', form: 'punkt', pos: [3.05, 6.60, 7.60] },
+  { n: 'Dachspitz (Melder)', kurz: 'Dachspitz (Neon + 3 Spots Treppe + 2 Spots LZ)', rm: 'dachspitz', form: 'teile', teile: [{ form: 'neon', a: [5.65, 4.075, 9.28], b: [5.65, 5.305, 9.28] }, { form: 'spot', pos: [0.19, 4.86, 7.325] }, { form: 'spot', pos: [0.19, 5.22, 7.325] }, { form: 'spot', pos: [0.19, 5.58, 7.325] }, { form: 'spot', pos: [1.0, 7.15, 7.635] }, { form: 'spot', pos: [1.4, 7.15, 7.635] }] },
+  { n: 'Flur DG = Treppe OG–DG (Melder)', kurz: 'Treppe OG–DG (2 Eck-Wandlampen + 3 Spots unten + 3 Spots Flur DG)', rm: 'treppe_dg', form: 'teile', teile: [{ form: 'wandup', pos: [0.21, 7.1, 4.65] }, { form: 'wandup', pos: [0.27, 4.62, 4.8] }, { form: 'spot', pos: [1.5, 6.657, 4.65] }, { form: 'spot', pos: [1.5, 6.84, 4.65] }, { form: 'spot', pos: [1.5, 7.023, 4.65] }, { form: 'spot', pos: [3.05, 4.643, 7.635] }, { form: 'spot', pos: [3.05, 4.86, 7.635] }, { form: 'spot', pos: [3.05, 5.077, 7.635] }] },
+  { n: 'Licht oben (Melder, Schalter oben)', kurz: 'Bad DG Decke (7 Spots)', rm: 'bad_dg', form: 'teile', teile: [{ form: 'spot', pos: [3.655, 4.831, 7.735] }, { form: 'spot', pos: [4.365, 4.641, 7.735] }, { form: 'spot', pos: [5.075, 4.45, 7.735] }, { form: 'spot', pos: [3.85, 5.56, 7.735] }, { form: 'spot', pos: [4.56, 5.37, 7.735] }, { form: 'spot', pos: [5.27, 5.18, 7.735] }, { form: 'spot', pos: [4.755, 6.099, 7.735] }] },
+  { n: 'Licht unten (Melder nachts, Schalter unten)', kurz: 'Bad DG unten (2 Leisten an den Waschbecken)', rm: 'bad_dg', form: 'teile', teile: [{ form: 'leiste', a: [5.6, 4.72, 6.35], b: [5.6, 4.72, 6.95] }, { form: 'leiste', a: [5.6, 6.5, 6.35], b: [5.6, 6.5, 6.95] }] },
+  { n: 'GZ oben', kurz: 'GZ oben (6 Spots)', rm: 'gz', form: 'teile', teile: [{ form: 'spot', pos: [1.005, 2.7, 7.595] }, { form: 'spot', pos: [1.895, 2.7, 7.595] }, { form: 'spot', pos: [2.785, 2.7, 7.595] }, { form: 'spot', pos: [3.675, 2.7, 7.595] }, { form: 'spot', pos: [4.565, 2.7, 7.595] }, { form: 'spot', pos: [5.455, 2.7, 7.595] }] },
+  { n: 'GZ unten (Deckenbirne)', kurz: 'GZ unten', rm: 'gz', form: 'pendel', pts: [[2.8, 1.69, 7.115]], decke: 7.515 },
+  { n: 'Wandlicht Lesezimmer', kurz: 'Wandlicht LZ (Fläche, Wand zum Bad DG)', rm: 'lz', form: 'flaeche', a: [3.65, 7.555, 6.755], b: [3.65, 7.905, 6.755] },
+  { n: 'Leselampe', kurz: 'Leselampe LZ (Schreibtischlampe)', rm: 'lz', form: 'tischlampe', pos: [3.62, 8.37, 6.675], h: 0.45 },
+  { n: 'LZ links', kurz: 'LZ Decke links (2 Spots)', rm: 'lz', form: 'teile', teile: [{ form: 'spot', pos: [2.63, 7.16, 7.595] }, { form: 'spot', pos: [3.11, 7.16, 7.595] }] },
+  { n: 'LZ rechts (Deckenbirne, Annahme)', kurz: 'LZ Decke rechts', rm: 'lz', form: 'pendel', pts: [[2.2, 8.0, 7.195]], decke: 7.595 },
   { n: 'Tischlampen (3–4, selten)', kurz: 'Tischlampen DG', rm: 'lz', form: 'punkt', pos: [2.22, 8.32, 6.32] },
   // --- KG (4) ---
-  { n: 'Flur & Treppe (LED-Birne + 1× Neon 120)', kurz: 'Keller Flur & Treppe', rm: 'keller_flur', form: 'neon', a: [2.65, 5.15, -0.52], b: [2.65, 6.55, -0.52] },
+  { n: 'Flur & Treppe (LED-Birne + 1× Neon 120)', kurz: 'Keller Flur & Treppe (Neon + Wandlampe)', rm: 'keller_flur', form: 'teile', teile: [{ form: 'neon', a: [2.65, 5.15, -0.52], b: [2.65, 6.55, -0.52] }, { form: 'punkt', pos: [0.12, 5.9, -0.52] }] },
   { n: 'Technik/Waschraum (2× LED 120 + 2× Neon 140)', kurz: 'Technik/Waschraum', rm: 'waschraum', form: 'neon', a: [4.55, 6.55, -0.52], b: [4.55, 8.65, -0.52], a2: [1.15, 8.35, -0.52], b2: [2.65, 8.35, -0.52] },
-  { n: 'Werkstatt (2× Neon 140 + 1× Neon 120)', kurz: 'Werkstatt (Neon)', rm: 'werkstatt', form: 'neon', a: [1.05, 2.25, -0.52], b: [2.65, 2.25, -0.52] },
-  { n: 'Musikzimmer (2× Neon 140)', kurz: 'Musikzimmer (Neon)', rm: 'musik', form: 'neon', a: [4.15, 2.22, -0.52], b: [5.55, 2.22, -0.52] },
+  { n: 'Werkstatt (2× Neon 140 + 1× Neon 120)', kurz: 'Werkstatt (Neon)', rm: 'werkstatt', form: 'neon', a: [1.85, 1.45, -0.52], b: [1.85, 3.05, -0.52] },
+  { n: 'Musikzimmer (2× Neon 140)', kurz: 'Musikzimmer (Neon)', rm: 'musik', form: 'neon', a: [4.85, 1.52, -0.52], b: [4.85, 2.92, -0.52] },
   // --- Außen: Garten, Vorgarten, Garage (9) ---
   { n: 'Lounge', kurz: 'Lounge (Lichterkette)', rm: 'garten', form: 'kette', pfad: ring(1.7, -5.7, 1.0, 10), z: 1.80, nP: 12 },
   { n: 'Gartenlampe', kurz: 'Gartenlampe', rm: 'garten', form: 'punkt', pos: [5.40, -10.60, 1.05] },
   { n: 'Birke', kurz: 'Birke (Lichterkette)', rm: 'garten', form: 'kette', pfad: ring(7.7, -10.6, 0.8, 10), z: 2.50, nP: 10 },
   { n: 'Lichterkette Zaun', kurz: 'Lichterkette Zaun', rm: 'garten', form: 'kette', pfad: [[9.6, -0.3], [9.6, -7.3]], z: 1.25, nP: 14 },
-  { n: 'Gartenstrahler (früher Bewegungsmelder)', kurz: 'Gartenstrahler', rm: 'garten', form: 'punkt', pos: [7.55, 1.22, 2.32] },
+  { n: 'Gartenstrahler (früher Bewegungsmelder)', kurz: 'Gartenstrahler (2×)', rm: 'garten', form: 'teile', teile: [{ form: 'punkt', pos: [1.53, -4.25, 2.32] }, { form: 'punkt', pos: [5.03, -4.25, 2.32] }] },
   { n: 'Tisch', kurz: 'Biergarten Tisch', rm: 'vorgarten', form: 'kette', pfad: [[B - 0.05, T + 0.05], [4.6, 14.6], [WF[1] + 0.05, T + WFT + 0.05], [B - 0.05, T + 0.05]], z: 2.35, nP: 14 },
   { n: 'Baum', kurz: 'Vorgarten Baum', rm: 'vorgarten', form: 'kette', pfad: ring(4.6, 14.6, 0.7, 10), z: 2.20, nP: 10 },
-  { n: 'Vorgarten Garage (Bewegungsmelder)', kurz: 'Vorgarten Garage', rm: 'vorgarten', form: 'punkt', pos: [6.32, 7.45, 2.18] },
-  { n: 'Garage Neon (2× 140)', kurz: 'Garage Neon', rm: 'garage', form: 'neon', a: [7.54, 2.85, 2.36], b: [7.54, 5.85, 2.36] },
+  { n: 'Vorgarten Garage (Bewegungsmelder)', kurz: 'Vorgarten Garage', rm: 'vorgarten', form: 'punkt', pos: [7.34, 7.59, 2.18] },
+  { n: 'Garage Neon (2× 140)', kurz: 'Garage Neon', rm: 'garage', form: 'neon', a: [7.54, 3.375, 2.36], b: [7.54, 5.325, 2.36] },
 ];
 const LICHT_DEF_BY_N = Object.fromEntries(LICHT_DEF.map((d) => [d.n, d]));
 
@@ -2283,7 +2295,7 @@ function licht3dBauen(def) {
     if (isNeon) m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), vb.clone().sub(va).normalize());
     else m.lookAt(vb);
     m.renderOrder = 9; grp.add(m); kerne.push(m);
-    for (const t of [0.22, 0.5, 0.78]) addHalo(va.clone().lerp(vb, t), isNeon ? 1.15 : 0.72);
+    // Leisten/Neon: kein runder Lichthof, nur die Leiste selbst leuchtet (Nutzer 04.12.2026)
     addUnb(mid, 0.48);
     // Hit-Box entlang der Leiste
     const hb = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, Math.max(len + 0.3, 0.5)), matHit);
@@ -2306,6 +2318,25 @@ function licht3dBauen(def) {
       addHalo(pt, 0.92); addHitSphere(pt, 0.36);
     }
     addUnb(center, 0.46);
+  } else if (def.form === 'schiene') {   // Spot-Schiene: nS Spots auf len m, an kurzen Stäben unter der Decke
+    const [x, y, z] = def.pos, n = def.nS || 3, L = def.len || 0.5;
+    const a = P(x - L / 2, y, z + 0.03), b = P(x + L / 2, y, z + 0.03);
+    const st = new THREE.Mesh(new THREE.BoxGeometry(L + 0.06, 0.03, 0.05), matSockel); st.position.copy(a.clone().lerp(b, 0.5)); grp.add(st); dekors.push(st);
+    for (const xx of [x - L / 2 + 0.05, x + L / 2 - 0.05]) { const c = new THREE.Line(new THREE.BufferGeometry().setFromPoints([P(xx, y, z + 0.03), P(xx, y, def.decke)]), matKabel); grp.add(c); dekors.push(c); }
+    for (let i = 0; i < n; i++) {
+      const pt = P(x - L / 2 + L * (i + 0.5) / n, y, z - 0.02);
+      const k = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.08, 10), kernMat); k.position.copy(pt); k.renderOrder = 9; grp.add(k); kerne.push(k);
+      addHalo(pt, 0.5);
+    }
+    center.copy(P(x, y, z)); addUnb(center, 0.42); addHitSphere(center, 0.38);
+  } else if (def.form === 'tischlampe') {   // Schreibtisch-/Tischlampe: Fuß, Gelenkarm, Schirm (Licht am Schirm)
+    const [x, y, z] = def.pos, h = def.h || 0.45, g = def.gross ? 1.5 : 1;
+    const fuss = P(x - 0.18 * g, y, z - h), knie = P(x - 0.22 * g, y, z - h * 0.35), kopf = P(x, y, z);
+    const fm = new THREE.Mesh(new THREE.CylinderGeometry(0.08 * g, 0.09 * g, 0.025, 14), matSockel); fm.position.copy(fuss); grp.add(fm); dekors.push(fm);
+    const arm = new THREE.Line(new THREE.BufferGeometry().setFromPoints([fuss, knie, kopf.clone().add(new THREE.Vector3(0, 0.05, 0))]), new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.85 })); grp.add(arm); dekors.push(arm);
+    const schirm = new THREE.Mesh(new THREE.ConeGeometry(0.09 * g, 0.12 * g, 14, 1, true), kernMat); schirm.material.side = THREE.DoubleSide; schirm.position.copy(kopf); schirm.renderOrder = 9; grp.add(schirm); kerne.push(schirm);
+    const lh = addHalo(kopf.clone().add(new THREE.Vector3(0, -0.12, 0)), 0.8 * g);
+    center.copy(kopf); addUnb(kopf, 0.44); addHitSphere(kopf, 0.36);
   } else if (def.form === 'leiste') {
     center.copy(addBar(def.a, def.b, 0.048, false));
   } else if (def.form === 'flaeche') {   // Wandleuchte als Fläche
@@ -2314,6 +2345,14 @@ function licht3dBauen(def) {
     const ms = [];
     for (const t of def.teile) {
       if (t.form === 'leiste') ms.push(addBar(t.a, t.b, 0.048, false));
+      else if (t.form === 'neon') ms.push(addBar(t.a, t.b, 0.055, true));
+      else if (t.form === 'wandup') {   // indirekte Wandleuchte, Schale nach oben (Nutzer 04.12.2026)
+        const pt = P(...t.pos); const sch = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.06, 0.12, 14, 1, true), kernMat); sch.material.side = THREE.DoubleSide; sch.position.copy(pt); sch.renderOrder = 9; grp.add(sch); kerne.push(sch);
+        const lh = addHalo(pt.clone().add(new THREE.Vector3(0, 0.28, 0)), 0.8); lh.scale.set(0.55, 0.8, 1); lh.userData.baseGr = 0.65;
+        addHitSphere(pt, 0.34); ms.push(pt); }
+      else if (t.form === 'spot') {   // Einbau-Spot: kleine flache Scheibe (Entwurf E0)
+        const pt = P(...t.pos); const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.035, 12), kernMat); sp.position.copy(pt); sp.renderOrder = 9; grp.add(sp); kerne.push(sp);
+        addHalo(pt, 0.55); addHitSphere(pt, 0.26); ms.push(pt); }
       else { const pt = P(...t.pos); const sp = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), kernMat); sp.position.copy(pt); sp.renderOrder = 9; grp.add(sp); kerne.push(sp);
         addHalo(pt, 0.9); addHitSphere(pt, 0.36); ms.push(pt); }
     }
@@ -2875,6 +2914,27 @@ aktualisieren().then(() => {
 });
 setInterval(aktualisieren, 5000);
 window.__pv3d = { SIM, SIMW, simStart, simTagRechnen, FBH, fbhStart, fbhEnde, fbhKarteZeigen, fbhEtageAnwenden, FBH_KREISE, LICHT, lichtStart, lichtEnde, lichtKarteZeigen, lichtEtageAnwenden, LICHT_DEF, LICHT_RAEUME, DREH, windPfeil, inner, haus, P, schilder, cam, THREE, controls, FLUEGEL };   // für Tests
+
+// ---- Schichten-Menü (Entwurf E0, 04.12.2026): genau eine Fach-Schicht aktiv ----
+{
+  const SCH = [['haus', 'haus', 'Haus (normal)'], ['waerme', 'fbh', 'Wärme / FBH'], ['licht', 'licht', 'Licht'], ['strom', 'sicherung', 'Strom'], ['wasser', 'wasser', 'Wasser']];
+  const menue = document.getElementById('schichtMenue'), knopf = document.getElementById('zschicht');
+  for (const [k, icn, txt] of SCH) { const b = menue.querySelector(`[data-s="${k}"]`); b.innerHTML = ic(icn) + `<span>${txt}</span>` + (b.disabled ? '<i>kommt</i>' : ''); }
+  const aktiv = () => FBH.an ? 'waerme' : LICHT.an ? 'licht' : 'haus';
+  const zeigen = () => { const a = aktiv(); menue.querySelectorAll('button').forEach((b) => b.classList.toggle('an', b.dataset.s === a)); knopf.classList.toggle('an', a !== 'haus'); };
+  knopf.onclick = (e) => { e.stopPropagation(); zeigen(); menue.classList.toggle('auf'); };
+  menue.onclick = (e) => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return; e.stopPropagation();
+    const s = b.dataset.s, a = aktiv(); menue.classList.remove('auf');
+    if (s === a) return;
+    if (s === 'haus') { if (FBH.an) fbhEnde(); if (LICHT.an) lichtEnde(); }
+    else if (s === 'waerme') fbhStart();      // beendet Licht selbst
+    else if (s === 'licht') lichtStart();     // beendet FBH selbst
+    setTimeout(zeigen, 50);
+  };
+  document.addEventListener('pointerdown', (e) => { if (!menue.contains(e.target) && e.target !== knopf && !knopf.contains(e.target)) menue.classList.remove('auf'); });
+  setInterval(zeigen, 1500);
+}
 </script>
 </body>
 </html>
