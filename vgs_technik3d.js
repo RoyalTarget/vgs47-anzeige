@@ -587,6 +587,7 @@ sr.innerHTML = `<style>  :host {
   :host(.schmal) .tb-meta, :host(.schmal) #detailSeg, :host(.schmal) .tb-title span.txt { display: none; }
   :host(.schmal) #statusPills { overflow-x: auto; scrollbar-width: none; }
   :host(.schmal) .pill { font-size: 10.5px; padding: 1px 6px; }
+  :host(.schmal) .tb-title, :host(.schmal) #btn2d svg { display: none; } :host(.schmal) #btn2d { padding: 0 9px; }   /* Platz für die Plaketten (05.12.) */
   :host(.schmal) .rail { top: auto; bottom: 84px; left: 8px; right: 8px; width: auto; }
   :host(.schmal) .card:not(.focused) { display: none; }
   :host(.schmal) .card .detail-only { display: grid; }
