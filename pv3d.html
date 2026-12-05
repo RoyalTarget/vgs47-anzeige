@@ -808,7 +808,7 @@ function lichterTueren(st, Q) {
   const alle = Q.get('licht') === 'alle', inv = (st && st['sensor.lichter_inventar'] && st['sensor.lichter_inventar'].attributes && st['sensor.lichter_inventar'].attributes.liste) || [];
   const qL = Q.get('licht') && !alle ? Q.get('licht').split(',') : [];   // Test: ?licht=Dachspitz,Couch 1
   const an = (praefix) => alle || qL.some((q) => praefix.startsWith(q)) || inv.some((l) => l && typeof l.n === 'string' && l.n.startsWith(praefix) && l.an === true);
-  const imHA = (quelle === 'ha' || quelle === 'snap' || alle || qL.length > 0) && !(typeof FBH !== 'undefined' && FBH.an) && !(typeof LICHT !== 'undefined' && LICHT.an) && !(typeof STROM !== 'undefined' && STROM.an) && !(typeof WASSER !== 'undefined' && WASSER.an);   // im FBH-/Licht-Röntgen keine Außen-Lichter
+  const imHA = (quelle === 'ha' || quelle === 'snap' || alle || qL.length > 0) && !(typeof FBH !== 'undefined' && FBH.an) && !(typeof LICHT !== 'undefined' && LICHT.an) && !(typeof STROM !== 'undefined' && STROM.an) && !(typeof WASSER !== 'undefined' && WASSER.an) && !(typeof TECHNIK !== 'undefined' && TECHNIK.an);   // im Röntgen (auch Technik, 05.12.2026) keine Lampen-Punkte – Lampen gibt es in Strom + Licht
   let neu = '';
   for (const [raum, mats] of Object.entries(RAUM)) { const ein = imHA && (RAUM_LICHT[raum] || []).some(an);
     const halb = !ein && imHA && (RAUM_MIT[raum] || []).some((r) => (RAUM_LICHT[r] || []).some(an)); neu += ein ? '1' : halb ? 'h' : '0';
@@ -3336,7 +3336,10 @@ function stromStart(opts = {}) {
   lichterTueren(haZustaende(), new URLSearchParams(location.search));
   stromAktualisieren();
   if (cv.clientWidth < 520) { cam.position.sub(controls.target).multiplyScalar(1.25).add(controls.target); controls.update(); }
+  if (stromLicht() && !new URLSearchParams(location.search).has('zusatz')) zusatzSetzen('licht');   // 05.12.2026 (Nutzer): Strom startet mit + Licht, ✕ wird gemerkt
 }
+function stromLicht() { try { return localStorage.getItem('pv3d_strom_licht') !== '0'; } catch (e) { return true; } }
+function stromLichtMerken(z) { if (STROM.an) try { localStorage.setItem('pv3d_strom_licht', z === 'licht' ? '1' : '0'); } catch (e) {} }
 function stromEnde() {
   if (ZUS) zusatzSetzen(null);
   STROM.an = false; STROM.wahl = null; STROM.key = null; STROM.zielY = null; STROM.yGesetzt = null;
@@ -3858,7 +3861,7 @@ setInterval(() => { if (TECHNIK.an && TK) TK.daten(tkZustaende()); }, 5000);
   menue.onclick = (e) => {
     const b = e.target.closest('button'); if (!b || b.disabled) return; e.stopPropagation();
     if (b.dataset.r) { rbgSetzen(b.dataset.r); zeigen(); return; }   // Hintergrund: Menü bleibt offen
-    if (e.target.closest('.plus')) { zusatzSetzen(ZUS === b.dataset.s ? null : b.dataset.s).then(zeigen); return; }   // Zusatzschicht an/aus
+    if (e.target.closest('.plus')) { const z = ZUS === b.dataset.s ? null : b.dataset.s; stromLichtMerken(z); zusatzSetzen(z).then(zeigen); return; }   // Zusatzschicht an/aus
     const s = b.dataset.s, a = aktiv(); menue.classList.remove('auf');
     if (s === a) return;
     if (s === 'haus') { if (FBH.an) fbhEnde(); if (LICHT.an) lichtEnde(); if (STROM.an) stromEnde(); if (WASSER.an) wasserEnde(); if (TECHNIK.an) technikEnde(); }
@@ -3930,7 +3933,7 @@ function zusatzChip() {
   const c = document.getElementById('zusChip');
   c.hidden = !ZUS; if (ZUS) c.innerHTML = `+ ${ZUS_NAME[ZUS]} <span aria-hidden="true">✕</span>`;
 }
-document.getElementById('zusChip').onclick = (e) => { e.stopPropagation(); zusatzSetzen(null); };
+document.getElementById('zusChip').onclick = (e) => { e.stopPropagation(); stromLichtMerken(null); zusatzSetzen(null); };
 document.addEventListener('click', () => { if (ZUS) setTimeout(zusatzDaten, 0); });   // Etage/Filter der Hauptschicht geändert → Zusatz nachziehen
 { const z = new URLSearchParams(location.search).get('zusatz'); if (z) { const warte = setInterval(() => { const a = FBH.an ? 'waerme' : LICHT.an ? 'licht' : STROM.an ? 'strom' : WASSER.an ? 'wasser' : null;
   if (a) { clearInterval(warte); if ((PAARE[a] || []).includes(z)) zusatzSetzen(z); } }, 300); setTimeout(() => clearInterval(warte), 15000); } }
