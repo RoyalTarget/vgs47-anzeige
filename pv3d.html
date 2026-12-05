@@ -3005,7 +3005,7 @@ const STROM_DEF = [
   {"n": "Waschmaschine", "g": "KG", "typ": "waschmaschine", "x": 0.33, "y": 8.8, "z": -2.42, "w": 0.6, "d": 0.6, "h": 0.85, "rot": 90, "q": "hv:Miele Waschmaschine", "f": "x+"},
   {"n": "Trockner", "g": "KG", "typ": "trockner", "x": 0.33, "y": 8.8, "z": -1.57, "w": 0.6, "d": 0.6, "h": 0.85, "rot": 90, "q": "hv:Miele Trockner", "f": "x+"},
   {"n": "Victron / Wechselrichter", "g": "KG", "typ": "wr", "x": 5.7, "y": 6.5, "z": -1.2, "w": 1.6, "d": 0.25, "h": 0.7, "rot": 90, "q": "pv", "f": "x-"},
-  {"n": "Akku", "g": "KG", "typ": "akku", "x": 5.62, "y": 4.89, "z": -2.42, "w": 0.73, "d": 0.45, "h": 0.95, "rot": 90, "q": "akku", "f": "x-"},
+  {"n": "Akku", "g": "KG", "typ": "akku", "x": 5.62, "y": 4.89, "z": -2.42, "w": 0.73, "d": 0.45, "h": 0.48, "rot": 90, "q": "akku", "f": "x-"},
   {"n": "Entfeuchter", "g": "KG", "typ": "entfeuchter", "x": 3.975, "y": 7.735, "z": -2.42, "w": 0.47, "d": 0.35, "h": 0.6, "rot": 0, "q": "hv:Entfeuchter", "f": "y-"},
   {"n": "Zirkulationspumpe", "g": "KG", "typ": "pumpe", "x": 4.95, "y": 5.3, "z": -1.17, "w": 0.2, "d": 0.2, "h": 0.25, "rot": 0, "q": "pumpe:zirk", "est": 1},
   {"n": "HKV EG (Stellantriebe WZ + WiGa gemessen)", "g": "EG", "typ": "verteiler", "x": 3, "y": 4.9, "z": 0.24, "w": 0.9, "d": 0.16, "h": 1.0, "rot": 90, "q": "hv:WZ Antriebe|WiGa Antriebe"},
@@ -3296,13 +3296,13 @@ const WASSER_STELLEN = [
   { n: 'SYR SafeTech (Entkalkung, Leckschutz)', g: 'KG', typ: 'syr', x: W_SYR[0], y: W_SYR[1], z: KR - 0.1, w: 0.32, d: 0.14, h: 0.18, rot: 0 },
   { n: 'Absperrventil Garten (Entleerung)', g: 'KG', typ: 'gventil', x: 5.7, y: W_BP[1] - 0.2, z: -0.95, w: 0.1, d: 0.1, h: 0.14, rot: 0 },
   { n: 'Brauchwasser-WP (BWWP)', g: 'KG', typ: 'bwwp', x: W_BW[0], y: W_BW[1], z: KZ, zyl: W_BW[2], h: W_BW[3] },
-  { n: 'Zirkulationspumpe', g: 'KG', typ: 'zirk', x: 4.95, y: 5.3, z: -1.27, w: 0.2, d: 0.2, h: 0.2 },
+  { n: 'Zirkulationspumpe', g: 'KG', typ: 'zirk', x: 3.75, y: 5.3, z: -1.27, w: 0.2, d: 0.2, h: 0.2 },
   { n: 'Revisionsschacht', g: 'KG', typ: 'schacht', x: W_SCHACHT[0], y: W_SCHACHT[1], z: W_SCHACHT[2], zyl: 0.3, h: KZ - W_SCHACHT[2] },
   { n: 'Waschmaschine', g: 'KG', typ: 'wama', x: 0.46, y: 8.82, z: KZ, w: 0.6, d: 0.6, h: 0.85, rot: 90, kat: ['waschmaschine'], anz: 0.8, lauf: 'binary_sensor.waschmaschine_lauft' },
   { n: 'Waschbecken Keller', g: 'KG', typ: 'wb', x: 2.09, y: 7.47, z: -1.57, w: 0.68, d: 0.26, h: 0.18, rot: 0, ww: true, kat: ['abspuelen', 'warm_kurz', 'kalt'], anz: -0.25 },
   { n: 'WC EG', g: 'EG', typ: 'wc', x: 0.74, y: 8.89, z: 0, w: 0.38, d: 0.6, h: 0.42, rot: 180, kat: ['wc'], anz: 0.45 },
   { n: 'Waschbecken WC EG', g: 'EG', typ: 'wb', x: 0.79, y: 7.63, z: 0.85, w: 0.43, d: 0.22, h: 0.15, rot: 0, ww: true, kat: ['abspuelen', 'warm_kurz', 'kalt'], anz: -0.3 },
-  { n: 'Spüle Küche', g: 'EG', typ: 'spuele', x: 3.52, y: 8.26, z: 0.72, w: 0.76, d: 0.48, h: 0.18, rot: 90, ww: true, kat: ['abspuelen', 'warm_kurz', 'kueche_kalt'], anz: -0.2, kueche: true },
+  { n: 'Spüle Küche', g: 'EG', typ: 'spuele', x: 3.52, y: 7.86, z: 0.72, w: 0.76, d: 0.48, h: 0.18, rot: 90, ww: true, kat: ['abspuelen', 'warm_kurz', 'kueche_kalt'], anz: -0.2, kueche: true },
   { n: 'Spülmaschine', g: 'EG', typ: 'spm', x: 3.54, y: 7.18, z: 0, w: 0.6, d: 0.57, h: 0.9, rot: 270, kat: ['spuelmaschine_geschaetzt'], est: true, anz: 0.15, lauf: 'binary_sensor.spulmaschine_lauft', kueche: true },
   { n: 'WC Bad OG', g: 'OG', typ: 'wc', x: 1.68, y: 7.7, z: 2.75, w: 0.38, d: 0.6, h: 0.42, rot: 0, kat: ['wc'], anz: 0.45 },
   { n: 'Waschbecken Bad OG 1', g: 'OG', typ: 'wb', x: 2.87, y: 7.8, z: 3.6, w: 0.6, d: 0.45, h: 0.15, rot: 90, ww: true, kat: ['abspuelen', 'warm_kurz', 'kalt'], anz: -0.3 },
@@ -3335,13 +3335,13 @@ function wasserLeitungen() {
   L.push({ n: 'Hausanschluss (Straße → Zähler → Multiblock)', art: 'kw', g: 'KG', lauf: 'haus', pts: [[5.7, T + 1.6, W_HAZ], [5.7, 9.2, W_HAZ], [5.7, W_BP[1], W_HAZ]] });
   L.push({ n: 'Kaltwasser Multiblock → Kellerdecke', art: 'kw', g: 'KG', lauf: 'kw', pts: [[5.7, W_BP[1], W_HAZ], [5.7, W_HA[1], W_HAZ], [5.7, W_HA[1], KR], [5.7, 9.18, KR], [W_SYR[0] + 0.16, W_SYR[1], KR]] });
   L.push({ n: 'Kaltwasser SYR → Nordecke', art: 'kw', g: 'KG', lauf: 'kw', nach: true, pts: [[W_SYR[0] - 0.16, W_SYR[1], KR], [W_R.kw[0], W_R.kw[1], KR]] });
-  strang('kw', KR, top, 'kw', 'Kaltwasser Steigstrang Nordecke');
+  strang('kw', KR, 5.425 + 0.12, 'kw', 'Kaltwasser Steigstrang Nordecke');
   // am SYR vorbei (blauer Strang vor der Entkalkung): hoch → Küche kalt; grünes Absperrventil → Garten
   const iSp = idx('Spüle Küche'), iSm = idx('Spülmaschine'), iGh = idx('Außenhahn Garten'), iGs = idx('Außenhahn Straße');
   L.push({ n: 'Blauer Strang (am SYR vorbei)', art: 'kb', g: 'KG', lauf: 'bypass', pts: [[5.7, W_BP[1], W_HAZ], [5.76, W_BP[1], W_HAZ], [5.76, W_BP[1], KRb]] });
-  L.push({ n: 'Kaltwasser Küche (am SYR vorbei)', art: 'kb', g: 'KG', st: iSp, pts: [[5.76, W_BP[1], KRb], [5.76, 8.26, KRb], [3.6, 8.26, KRb], [3.6, 8.26, KD]] });
-  L.push({ n: 'Kaltwasser Spüle (am SYR vorbei)', art: 'kb', g: 'EG', st: iSp, pts: [[3.6, 8.26, KD], [3.6, 8.26, 0.52]] });
-  L.push({ n: 'Kaltwasser Spülmaschine (am SYR vorbei)', art: 'kb', g: 'EG', st: iSm, pts: [[3.6, 8.26, 0.1], [3.6, 7.18, 0.1], [3.54, 7.18, 0.15]] });
+  L.push({ n: 'Kaltwasser Küche (am SYR vorbei)', art: 'kb', g: 'KG', st: iSp, pts: [[5.76, W_BP[1], KRb], [5.76, 7.86, KRb], [3.6, 7.86, KRb], [3.6, 7.86, KD]] });
+  L.push({ n: 'Kaltwasser Spüle (am SYR vorbei)', art: 'kb', g: 'EG', st: iSp, pts: [[3.6, 7.86, KD], [3.6, 7.86, 0.52]] });
+  L.push({ n: 'Kaltwasser Spülmaschine (am SYR vorbei)', art: 'kb', g: 'EG', st: iSm, pts: [[3.6, 7.86, 0.1], [3.6, 7.18, 0.1], [3.54, 7.18, 0.15]] });
   L.push({ n: 'Gartenwasser → Absperrventil', art: 'kb', g: 'KG', lauf: 'garten', pts: [[5.76, W_BP[1], -0.7], [5.7, W_BP[1] - 0.2, -0.7], [5.7, W_BP[1] - 0.2, KRb - 0.06]] });
   L.push({ n: 'Gartenwasser Straße', art: 'kb', g: 'AUSSEN', st: iGs, lauf: 'gvorne', pts: [[5.7, W_BP[1] - 0.2, KRb - 0.06], [5.62, W_BP[1] - 0.2, KRb - 0.06], [5.62, 9.83, KRb - 0.06], [5.46, 9.83, KRb - 0.06], [5.46, 9.83, 0.6]] });
   L.push({ n: 'Gartenwasser Garten (Kellerdecke → Gartenseite)', art: 'kb', g: 'AUSSEN', st: iGh, lauf: 'ghinten', pts: [[5.7, W_BP[1] - 0.2, KRb - 0.06], [5.7, 0.25, KRb - 0.06], [5.7, 0.25, -0.6], [6.31, -0.3, -0.6], [6.31, -3.4, -0.6], [6.31, -3.4, 0.6]] });
@@ -3349,22 +3349,22 @@ function wasserLeitungen() {
   L.push({ n: 'Kaltwasser zur BWWP', art: 'kw', g: 'KG', lauf: 'warm', nach: true, pts: [[3.3, W_SYR[1], KR], [3.3, W_BW[1], KR], [W_BW[0] - W_BW[2] - 0.12, W_BW[1], KR], [W_BW[0] - W_BW[2] - 0.12, W_BW[1], KZ + 0.25], [W_BW[0] - W_BW[2], W_BW[1], KZ + 0.25]] });
   // Warmwasser: BWWP oben → Kellerdecke → Nordecke; Küche zweigt direkt ab
   L.push({ n: 'Warmwasser BWWP → Nordecke', art: 'ww', g: 'KG', lauf: 'warm', nach: true, pts: [[W_BW[0], W_BW[1], KZ + W_BW[3]], [W_BW[0], W_BW[1], KRw], [3.2, W_BW[1], KRw], [3.2, W_R.ww[1] - 0.06, KRw], [W_R.ww[0], W_R.ww[1] - 0.06, KRw], [W_R.ww[0], W_R.ww[1], KRw]] });
-  L.push({ n: 'Warmwasser Küche (direkt, ohne Zirkulation)', art: 'ww', g: 'KG', st: iSp, nach: true, pts: [[3.2, 8.32, KRw], [3.45, 8.32, KRw], [3.45, 8.32, KD]] });
-  L.push({ n: 'Warmwasser Spüle', art: 'ww', g: 'EG', st: iSp, nach: true, pts: [[3.45, 8.32, KD], [3.45, 8.32, 0.52]] });
-  strang('ww', KRw, top - 0.1, 'warm', 'Warmwasser Steigstrang Nordecke');
-  L.push({ n: 'Zirkulation Umkehr DG', art: 'zk', g: 'DG', lauf: 'zk', nach: true, pts: [[W_R.ww[0], W_R.ww[1], top - 0.1], [W_R.zk[0], W_R.zk[1], top - 0.1]] });
-  strang('zk', top - 0.1, KRz, 'zk', 'Zirkulation Rücklauf Nordecke');
-  L.push({ n: 'Zirkulation → Pumpe → BWWP', art: 'zk', g: 'KG', lauf: 'zk', nach: true, pts: [[W_R.zk[0], W_R.zk[1], KRz], [4.95, W_R.zk[1] - 0.12, KRz], [4.95, 5.3, KRz], [4.95, 5.3, -1.17], [4.95, W_BW[1], -1.5], [W_BW[0] + W_BW[2], W_BW[1], -1.5]] });
+  L.push({ n: 'Warmwasser Küche (direkt, ohne Zirkulation)', art: 'ww', g: 'KG', st: iSp, nach: true, pts: [[3.2, 7.92, KRw], [3.45, 7.92, KRw], [3.45, 7.92, KD]] });
+  L.push({ n: 'Warmwasser Spüle', art: 'ww', g: 'EG', st: iSp, nach: true, pts: [[3.45, 7.92, KD], [3.45, 7.92, 0.52]] });
+  strang('ww', KRw, 5.425 + 0.16, 'warm', 'Warmwasser Steigstrang Nordecke');
+  L.push({ n: 'Zirkulation Umkehr DG', art: 'zk', g: 'DG', lauf: 'zk', nach: true, pts: [[W_R.ww[0], W_R.ww[1], 5.425 + 0.16], [W_R.zk[0], W_R.zk[1], 5.425 + 0.16]] });
+  strang('zk', 5.425 + 0.16, KRz, 'zk', 'Zirkulation Rücklauf Nordecke');
+  L.push({ n: 'Zirkulation → Pumpe → BWWP', art: 'zk', g: 'KG', lauf: 'zk', nach: true, pts: [[W_R.zk[0], W_R.zk[1], KRz], [W_R.zk[0], W_R.zk[1] - 0.18, KRz], [3.1, W_R.zk[1] - 0.18, KRz], [3.1, 5.3, KRz], [3.75, 5.3, KRz], [3.75, 5.3, -1.17], [3.75, 5.3, -1.5], [3.9, 5.2, -1.5]] });   // an Warm-/Kaltleitung entlang (Nutzer 05.12.)
   // Abwasser: Fallstrang Nordecke → Boden → Revisionsschacht → Straße
-  strang('aw', top - 0.3, KZ - 0.25, null, 'Abwasser Fallstrang Nordecke');
+  strang('aw', 5.425 - 0.09, KZ - 0.25, null, 'Abwasser Fallstrang Nordecke');
   L.push({ n: 'Abwasser zum Revisionsschacht', art: 'aw', g: 'KG', pts: [[W_R.aw[0], W_R.aw[1], KZ - 0.25], [W_SCHACHT[0], W_SCHACHT[1], W_SCHACHT[2] + 0.15]] });
   L.push({ n: 'Abwasser zum Kanal (Straße)', art: 'aw', g: 'KG', pts: [[W_SCHACHT[0], W_SCHACHT[1], W_SCHACHT[2] + 0.12], [W_SCHACHT[0], T + 3, W_SCHACHT[2] + 0.05]] });
   // Bad DG (Dusche + Waschbecken) im alten Kamin runter, an der Kellerdecke zur Küche, gemeinsam an der Waschraumwand runter
   for (const [a, b, g] of [[5.3, 5.38, 'DG'], [2.75, 5.3, 'OG'], [0, 2.75, 'EG'], [KD - 0.12, 0, 'KG']]) L.push({ n: 'Abwasser Bad DG im alten Kamin', art: 'aw', g, pts: [[W_KAMIN[0], W_KAMIN[1], b], [W_KAMIN[0], W_KAMIN[1], a]] });
   L.push({ n: 'Abwasser Bad DG → Küche (Kellerdecke)', art: 'aw', g: 'KG', pts: [[W_KAMIN[0], W_KAMIN[1], KD - 0.12], [3.38, W_KAMIN[1], KD - 0.12], [3.38, W_AWS, KD - 0.12]] });
-  L.push({ n: 'Abwasser Küche (durch die Kellerdecke)', art: 'aw', g: 'EG', st: iSp, pts: [[3.52, 8.26, 0.62], [3.38, 8.26, 0.05], [3.38, 8.26, -0.02]] });
-  L.push({ n: 'Abwasser Spülmaschine', art: 'aw', g: 'EG', st: iSm, pts: [[3.54, 7.18, 0.05], [3.38, 7.18, 0.02], [3.38, 8.26, 0.02]] });
-  L.push({ n: 'Abwasser Küche → Waschraumwand', art: 'aw', g: 'KG', pts: [[3.38, 8.26, -0.02], [3.38, 8.26, KD - 0.12], [3.38, W_AWS, KD - 0.12]] });
+  L.push({ n: 'Abwasser Küche (durch die Kellerdecke)', art: 'aw', g: 'EG', st: iSp, pts: [[3.52, 7.86, 0.62], [3.38, 7.86, 0.05], [3.38, 7.86, -0.02]] });
+  L.push({ n: 'Abwasser Spülmaschine', art: 'aw', g: 'EG', st: iSm, pts: [[3.54, 7.18, 0.05], [3.38, 7.18, 0.02], [3.38, 7.86, 0.02]] });
+  L.push({ n: 'Abwasser Küche → Waschraumwand', art: 'aw', g: 'KG', pts: [[3.38, 7.86, -0.02], [3.38, 7.86, KD - 0.12], [3.38, W_AWS, KD - 0.12]] });
   L.push({ n: 'Abwasser Küche + Bad DG an der Waschraumwand runter', art: 'aw', g: 'KG', pts: [[3.38, W_AWS, KD - 0.12], [2.3, W_AWS, KD - 0.12], [2.3, W_AWS, KZ + 0.3], [2.09, W_AWS, KZ + 0.3]] });
   L.push({ n: 'Abwasser gemeinsam hinter Puffer + Turm → Nordecke', art: 'aw', g: 'KG', pts: [[2.09, W_AWS, KZ + 0.3], [0.33, W_AWS, KZ + 0.3], [0.33, W_R.aw[1] - 0.08, KZ + 0.3], [W_R.aw[0], W_R.aw[1], KZ + 0.25]] });
   // Abzweige je Zapfstelle (Küche + Außenhähne oben eigens)
