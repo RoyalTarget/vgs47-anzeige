@@ -651,7 +651,7 @@ etikett('Außenfühler', [0.7, T + 0.4, 3.5], '#6b7280', 1.3);
 // Daikin-Außengerät WiGa (Nutzer 23.11.): auf der Garagenterrasse vor dem SW-Giebel, bläst vom Haus weg
 // 3MXM52A: 974 B × 734 H × 408 T mm (Daikin-Produkttabelle), mittig zwischen den Fenstertüren (y 3,55 / 5,95), füllt die Lücke
 const DKX = [B + 0.12, B + 0.12 + 0.408], DKY = [4.75 - 0.487, 4.75 + 0.487], DKZ = GH + 0.08;
-kiste(DKX[0], DKX[1], DKY[0], DKY[1], DKZ, DKZ + 0.734, new THREE.MeshStandardMaterial({ color: 0xe5e7eb, roughness: 0.5 }));
+TECH_AUS.push(kiste(DKX[0], DKX[1], DKY[0], DKY[1], DKZ, DKZ + 0.734, new THREE.MeshStandardMaterial({ color: 0xe5e7eb, roughness: 0.5 })));   // Technik-Schicht zeigt das Gerät selbst (05.12.2026)
 // 23.11.2026 (Nutzer): Daikin-Innengeräte sichtbar – WiGa: Luftstrom vom Innengerät in den Raum (rot heizt, blau kühlt);
 // Dachspitz + Emil: kleine Plakette außen am Raum. Außengerät-Fahne läuft mit der Summe aller drei (sensor.klima_leistung_geschatzt).
 const luftWG = pfeil([3.25, -0.3, 2.6], [0, -1, -0.55], 1.8, 0xef4444, 0.18, 0.6);
@@ -3758,7 +3758,7 @@ function tkZustaende() {
 }
 async function technikStart(opts = {}) {
   if (SIM.an) simEnde(); if (FBH.an) fbhEnde(); if (LICHT.an) lichtEnde(); if (STROM.an) stromEnde(); if (WASSER.an) wasserEnde();
-  if (!TK) { const m = await import('./vgs_technik3d.js?v=4'); TK = m.technikInit({ inner, cam, controls, anfordern, tip, beenden: technikEnde, hausZeigen: technikHaus,
+  if (!TK) { const m = await import('./vgs_technik3d.js?v=5'); TK = m.technikInit({ inner, cam, controls, anfordern, tip, beenden: technikEnde, hausZeigen: technikHaus,
     istWeb: () => quelle === 'web',
     quelleText: () => quelle === 'web' ? (werte.cache?.d?.t ? `Stand ${new Date(werte.cache.d.t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} · alle 1 min neu` : 'Stand ≤ 1 min') : quelle === 'ha' ? 'Live (Home Assistant)' : SNAP.zeit ? `Schnappschuss ${SNAP.zeit.slice(8, 10)}.${SNAP.zeit.slice(5, 7)}. ${SNAP.zeit.slice(11, 16)}` : 'Schnappschuss' }); }
   TECHNIK.blick = { pos: cam.position.clone(), ziel: controls.target.clone() };
