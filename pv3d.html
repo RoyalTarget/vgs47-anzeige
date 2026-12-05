@@ -950,7 +950,8 @@ function tagesfarben(el) {
 // Ein Röntgen-Licht für alle Schichten (vorher brachte nur Technik eigene Lampen mit → wirkte heller, die anderen nachts fast dunkel).
 const RBG_STUFEN = [[-10, 0x0d131d, 0x121b28], [-3, 0x131a29, 0x172030], [3, 0x182132, 0x1c2739], [15, 0x1e293b, 0x243247]];
 const RBG_HELL = [0xe6ecf2, 0xd4dde8];
-let RBG = (() => { try { const u = new URLSearchParams(location.search).get('rbg'), m = localStorage.getItem('pv3d_rbg'); return u || (m === 'dunkel' ? 'dunkel' : 'auto');  // 05.12.2026: Hell nur per ?rbg=hell (Farben Phase 2 offen) } catch (e) { return 'auto'; } })(), RBG_AN = false;
+// 05.12.2026: Hell nur per ?rbg=hell (Farben Phase 2 offen), gemerktes „hell“ → Auto
+let RBG = (() => { try { const u = new URLSearchParams(location.search).get('rbg'), m = localStorage.getItem('pv3d_rbg'); return u || (m === 'dunkel' ? 'dunkel' : 'auto'); } catch (e) { return 'auto'; } })(), RBG_AN = false;
 const roentgenLicht = new THREE.Group(); roentgenLicht.visible = false; scene.add(roentgenLicht);
 roentgenLicht.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.85));
 { const d1 = new THREE.DirectionalLight(0xffffff, 0.95); d1.position.set(12, 20, 14); roentgenLicht.add(d1);
