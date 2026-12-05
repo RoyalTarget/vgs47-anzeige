@@ -309,3 +309,12 @@ vgs-hv-card { display: block; --primary-text-color: var(--text); --secondary-tex
 .vf-zw{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 6px}.vf-zw button{font:500 12px system-ui,-apple-system,sans-serif;line-height:1.35;padding:4px 10px;border-radius:999px;border:1px solid #3a3a40;background:transparent;color:#e5e7eb;cursor:pointer}
 .vf-zw button[aria-pressed=true]{background:#facc15;color:#111;border-color:#facc15}.vf-zw button.pf{padding:4px 9px;color:#9ca3af}.vf-zw button:disabled{opacity:.35;cursor:default}
 .vf-zw button.zb{color:#facc15;border-color:#facc15}.vf-zw .zt{color:#9ca3af;font-size:12.5px;margin-left:6px}
+
+/* 05.12.2026 Haus 3D nach der Küche, Dreh-Schloss auf Touch */
+.haus3d { position: relative; padding: 0; overflow: hidden; }
+.haus3d .pv3d { aspect-ratio: auto; height: min(78vh, 760px); }
+@media (max-width: 700px) { .haus3d .pv3d { aspect-ratio: auto; height: min(72vh, 560px); } }
+.haus3d.gesperrt iframe { pointer-events: none; }
+.h3-schloss { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid #3b82f6; background: rgba(10,22,48,.82); color: #dbeafe; font: inherit; font-size: 13px; }
+.h3-schloss .ico, .h3-zu .ico { width: 16px; height: 16px; stroke: currentColor; }
+.h3-zu { position: absolute; right: 10px; bottom: 58px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; border: 1px solid #334155; background: rgba(10,22,48,.75); color: #cbd5e1; }
