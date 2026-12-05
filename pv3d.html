@@ -418,17 +418,26 @@ const F = {
 // ---------- Szene ----------
 const cv = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setPixelRatio(Math.min(devicePixelRatio, new URLSearchParams(location.search).get('eingebettet') === '1' && matchMedia('(pointer: coarse)').matches ? 1.5 : 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x111418);
 const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 300);
 const controls = new OrbitControls(cam, cv);
 controls.enableDamping = true; controls.enableZoom = false; controls.enablePan = false;   // kein Mausrad-Zoom (Seite soll scrollen)
 controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 8; controls.maxDistance = 60;
+// Reiter „3D“ (?vollbild=1, 05.12.2026, Nutzer): Seite scrollt dort nicht → Zoom mit Mausrad/zwei Fingern erlaubt, Zoom zur Stelle unter Maus/Fingern
+// (Keller bleibt erreichbar), Verschieben mit zwei Fingern / rechter Maustaste.
+const VOLL = new URLSearchParams(location.search).get('vollbild') === '1';
+if (VOLL) { controls.enableZoom = true; controls.zoomToCursor = true; controls.enablePan = true; controls.screenSpacePanning = true; controls.minDistance = 3; controls.zoomSpeed = 1.2; }
 // Standardansicht (Nutzer 30.09.2026): frontal auf den Südwest-Giebel, schräg von oben, beide Dachseiten sichtbar.
 // 📌 merkt die aktuelle Ansicht in diesem Browser (localStorage), ⟲ springt dorthin; Doppelklick auf ⟲ = Standard.
 const START = { pos: new THREE.Vector3(-13.05, 17.6, 8.55), ziel: new THREE.Vector3(0, 5, 0) };
 const gemerkt = () => { try { const g = JSON.parse(localStorage.getItem('pv3d_blick') || 'null'); return g && g.pos && g.ziel ? g : null; } catch (e) { return null; } };
-const reset = (standard = false) => { const g = standard ? null : gemerkt();
+const reset = (standard = false) => { if (TECHNIK.an && TK) { TK.kamSetzen('gesamt'); return; } const g = standard ? null : gemerkt();
+  if (VOLL && !g) {   // Reiter 3D: ganzes Haus inkl. Keller passend zum Bildformat (Blickrichtung wie START)
+    const bx = new THREE.Box3(new THREE.Vector3(-5.5, -2.6, -5.5), new THREE.Vector3(5.5, 10.6, 5.5));   // Haus Nr. 47 inkl. Keller in Weltkoordinaten (gemessen 05.12.), ohne Nachbarhaus/Garten
+    const kug = bx.getBoundingSphere(new THREE.Sphere()), v = cam.fov * Math.PI / 360, hz = Math.atan(Math.tan(v) * cam.aspect);
+    const d = kug.radius / Math.sin(Math.min(v, hz)) * 0.78, dir = START.pos.clone().sub(START.ziel).normalize();
+    controls.target.copy(kug.center); cam.position.copy(kug.center).addScaledVector(dir, d); controls.update(); return; }
   cam.position.copy(g ? new THREE.Vector3(...g.pos) : START.pos); controls.target.copy(g ? new THREE.Vector3(...g.ziel) : START.ziel); controls.update(); };
 
 const himmelLicht = new THREE.HemisphereLight(0xdbe7ff, 0x303030, 0.55); scene.add(himmelLicht);
@@ -993,6 +1002,7 @@ async function aktualisieren() {
   if (LICHT.an) { lichtAktualisieren(); return; }
   if (STROM.an) { stromAktualisieren(); return; }
   if (WASSER.an) { wasserAktualisieren(); return; }
+  if (TECHNIK.an) return;   // Technik malt selbst, PV-Schilder nicht neu
   const s = sonneSetzen(); let fText = '';
   for (const [seite, ent] of Object.entries(FENSTER)) { const f = FLUEGEL[seite], x = ent && st && st[ent];
     const pos = x ? Math.max(0, Math.min(Number(x.attributes?.current_position ?? (x.state === 'open' ? 100 : 0)) || 0, 100)) : 0;
@@ -1236,6 +1246,7 @@ function simTagSetzen(d) { d = new Date(d); d.setHours(0, 0, 0, 0); SIM.tag = d;
     b.classList.toggle('an', d.getMonth() + 1 === mo && d.getDate() === ta); }
   simAnwenden(); }
 function simStart() {
+  if (TECHNIK.an) technikEnde();
   if (FBH.an) fbhEnde();
   if (LICHT.an) lichtEnde();
   if (STROM.an) stromEnde();
@@ -3641,7 +3652,7 @@ document.querySelectorAll('#wasserFilter button').forEach((b) => { b.onclick = (
 
 // ---------- Größe + Schleife ----------
 function groesse() { const w = cv.clientWidth, h = cv.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h;
-  cam.fov = w / h < 1.1 ? 50 : 38; cam.updateProjectionMatrix(); if (FBH.an) fbhEtageAnwenden(); if (LICHT.an) lichtEtageAnwenden(); if (STROM.an) stromEtageAnwenden(); if (WASSER.an) wasserEtageAnwenden(); if (TK) TK.groesse(w, h); try { anfordern(); } catch (e) {} }
+  cam.fov = w / h < 1.1 ? Math.min(72, Math.max(50, 2 * Math.atan(Math.tan(19 * Math.PI / 180) * h / w) * 180 / Math.PI)) : 38; /* Hochformat: Breite bleibt sichtbar */ cam.updateProjectionMatrix(); if (FBH.an) fbhEtageAnwenden(); if (LICHT.an) lichtEtageAnwenden(); if (STROM.an) stromEtageAnwenden(); if (WASSER.an) wasserEtageAnwenden(); if (TK) TK.groesse(w, h); try { anfordern(); } catch (e) {} }
 new ResizeObserver(groesse).observe(cv); groesse(); reset();
 // Schilder ausblenden, wenn das Haus zwischen Kamera und Schild liegt (Sichtstrahl gegen Hausflächen, ohne Module/Glas)
 const verdecker = () => inner.children.filter((o) => o.isMesh && !module.includes(o) && o.material !== matGlas && o.material !== matGlasDach && !o.material.transparent);
@@ -3654,8 +3665,20 @@ function sichtbarkeit() {
 // Zeichnen nur bei Bedarf (04.10.2026): vorher Dauerschleife mit 60 Bildern/s → iPhone/Dashboard träge.
 // Jetzt: beim Drehen (inkl. Auslaufen der Dämpfung), nach neuen Werten, nach Größenänderung; sonst steht die Szene.
 let fr = 0, laeuft = false, bedarf = true, zieht = false;
-function anfordern() { bedarf = true; if (!laeuft) { laeuft = true; requestAnimationFrame(schleife); } }
-function schleife() { const bew = controls.update(); let fl = false;
+// Pause, wenn nicht im Bild (Eltern-Karte meldet per postMessage „vgs-sichtbar“) oder Tab im Hintergrund – spart Akku/GPU (05.12.2026, Gemini)
+let imBild = true;
+const darfMalen = () => imBild && !document.hidden;
+window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data && e.data.type === 'vgs-sichtbar') { imBild = !!e.data.sichtbar; if (darfMalen()) anfordern(); } });
+document.addEventListener('visibilitychange', () => { if (darfMalen()) anfordern(); });
+function legendeSetzen() {   // iPhone hoch: Legende unter den Kopftext statt daneben (05.12.2026)
+  const lg = document.getElementById('legende'); if (!lg) return;
+  if (innerWidth > 520) { lg.style.top = ''; lg.style.maxWidth = ''; return; }
+  let u = 0; for (const id of ['kopf', 'kopf2']) { const k = document.getElementById(id); if (k && k.offsetParent !== null) u = Math.max(u, k.getBoundingClientRect().bottom); }
+  lg.style.top = Math.round(u + 6) + 'px'; lg.style.maxWidth = '92%';
+}
+setInterval(legendeSetzen, 1000);
+function anfordern() { bedarf = true; if (!laeuft && darfMalen()) { laeuft = true; requestAnimationFrame(schleife); } }
+function schleife() { if (!darfMalen()) { laeuft = false; return; } const bew = controls.update(); let fl = false;
   for (const d of Object.values(DREH)) { const e = d.soll - d.ist; if (Math.abs(e) > 0.001) { d.ist += Math.sign(e) * Math.min(Math.abs(e), 0.03); d.g.rotation.y = d.richtung * d.ist; fl = bedarf = true; } }
   for (const f of Object.values(FLUEGEL)) { const d = f.soll - f.ist; if (Math.abs(d) > 0.001) { f.ist += Math.sign(d) * Math.min(Math.abs(d), 0.012); f.dreh.rotation.x = f.vz * f.ist; fl = bedarf = true; } }
   if (FBH.an) {
@@ -3692,7 +3715,7 @@ function schleife() { const bew = controls.update(); let fl = false;
       if (Math.abs(dy) > 0.01) { controls.target.y += dy * 0.14; controls.update(); fl = bedarf = true; } else { controls.target.y = WASSER.zielY; WASSER.zielY = null; } }
   }
   if (TECHNIK.an && TK) { const t = performance.now(), e = TK.schritt(t); if (e.anim) fl = bedarf = true;
-    if (e.fluss) { fl = true; if (t - (TECHNIK.zeichnen || 0) > 50) { TECHNIK.zeichnen = t; bedarf = true; } } }
+    if (e.fluss) { fl = true; if (t - (TECHNIK.zeichnen || 0) > (cv.clientWidth < 900 ? 80 : 50)) { TECHNIK.zeichnen = t; bedarf = true; } } }
   if (bew || bedarf) { if (!bew || fr++ % 6 === 0) sichtbarkeit(); renderer.render(scene, cam); if (TECHNIK.an && TK) TK.nachRender(); bedarf = false; }
   if (bew || zieht || fl) requestAnimationFrame(schleife); else laeuft = false; }
 controls.addEventListener('change', anfordern);
@@ -3701,7 +3724,8 @@ controls.addEventListener('end', () => { zieht = false; anfordern(); });
 anfordern();
 aktualisieren().then(() => {
   const Q = new URLSearchParams(location.search);
-  if (Q.get('schicht') === 'technik') technikStart({ eingebettet: Q.get('eingebettet') === '1', kam: Q.get('kam') });
+  if (['strom', 'wasser', 'licht', 'waerme'].includes(Q.get('schicht'))) setTimeout(() => document.querySelector(`#schichtMenue [data-s="${Q.get('schicht')}"]`)?.click(), 300);
+  else if (Q.get('schicht') === 'technik') technikStart({ eingebettet: Q.get('eingebettet') === '1', kam: Q.get('kam') });
   else if (Q.get('fbh') === '1' && quelle !== 'web') {
     const eParam = Q.get('etage');
     const etage = ['alle', 'DG', 'OG', 'EG', 'KG'].includes(eParam) ? eParam : 'alle';
@@ -3728,7 +3752,7 @@ function tkZustaende() {
 }
 async function technikStart(opts = {}) {
   if (SIM.an) simEnde(); if (FBH.an) fbhEnde(); if (LICHT.an) lichtEnde(); if (STROM.an) stromEnde(); if (WASSER.an) wasserEnde();
-  if (!TK) { const m = await import('./vgs_technik3d.js?v=1'); TK = m.technikInit({ inner, cam, controls, anfordern, tip, beenden: technikEnde, hausZeigen: technikHaus,
+  if (!TK) { const m = await import('./vgs_technik3d.js?v=2'); TK = m.technikInit({ inner, cam, controls, anfordern, tip, beenden: technikEnde, hausZeigen: technikHaus,
     istWeb: () => quelle === 'web',
     quelleText: () => quelle === 'web' ? (werte.cache?.d?.t ? `Stand ${new Date(werte.cache.d.t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} · alle 1 min neu` : 'Stand ≤ 1 min') : quelle === 'ha' ? 'Live (Home Assistant)' : SNAP.zeit ? `Schnappschuss ${SNAP.zeit.slice(8, 10)}.${SNAP.zeit.slice(5, 7)}. ${SNAP.zeit.slice(11, 16)}` : 'Schnappschuss' }); }
   TECHNIK.blick = { pos: cam.position.clone(), ziel: controls.target.clone() };
@@ -3736,6 +3760,7 @@ async function technikStart(opts = {}) {
   huelleRoentgen(true); lichterTueren(haZustaende(), new URLSearchParams(location.search)); for (const m of TECH_AUS) m.visible = false;
   boden.material.transparent = true; boden.material.opacity = 0.1; boden.material.depthWrite = false; boden.material.needsUpdate = true;   // Keller sichtbar
   if (scene.userData.nord) scene.userData.nord.visible = false;
+  sonne.castShadow = false;   // Schatten in der Technik-Schicht aus (GPU)
   TK.groesse(cv.clientWidth, cv.clientHeight); TK.start(opts); TK.daten(tkZustaende()); anfordern(); window.__tk = TK;
 }
 function technikHaus(an) {   // Knopf „Haus“: Hülle ganz weg (nur Technik) / wieder als Röntgen
@@ -3744,7 +3769,7 @@ function technikHaus(an) {   // Knopf „Haus“: Hülle ganz weg (nur Technik) 
 function technikEnde() {
   if (!TECHNIK.an) return;
   TECHNIK.an = false; document.body.classList.remove('technik'); tip.style.display = 'none';
-  TK.ende(); if (scene.userData.nord) scene.userData.nord.visible = true;
+  TK.ende(); if (scene.userData.nord) scene.userData.nord.visible = true; sonne.castShadow = true;
   boden.material.transparent = false; boden.material.opacity = 1; boden.material.depthWrite = true; boden.material.needsUpdate = true;
   huelleRoentgen(false); lichtLegendeMalen();
   if (TECHNIK.blick) { cam.position.copy(TECHNIK.blick.pos); controls.target.copy(TECHNIK.blick.ziel); controls.update(); TECHNIK.blick = null; }
