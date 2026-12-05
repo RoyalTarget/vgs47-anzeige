@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Haustechnik</title>
-<link rel="stylesheet" href="style.css?v=202612040030">
+<link rel="stylesheet" href="style.css?v=202612051810">
 </head>
 <body>
 <header>
@@ -23,6 +23,28 @@
   <!-- 16.10.2026 (Nutzer): Küchen-Ansicht wie im Dashboard (iPad-Startseite), ohne Haustür/Schloss -->
   <section class="kueche-sek">
     <vgs-kueche-card id="kueche" ohne-tuer></vgs-kueche-card>
+  </section>
+
+  <!-- 05.12.2026 (Nutzer): Haus 3D direkt nach der Küche (vorher „PV-Anlage 3D“ unten bei Strom). Touch: Dreh-Schloss – Wischen scrollt die Seite, Antippen gibt das Drehen frei, Wegscrollen sperrt wieder -->
+  <section class="haus3d-sek">
+    <h2>Haus 3D</h2>
+    <div class="karte haus3d" id="haus3d">
+      <iframe src="pv3d.html?v=202612051810" title="Haus 3D" class="pv3d" loading="lazy"></iframe>
+      <button type="button" class="h3-schloss" id="h3Schloss" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="M7.5 7.5a6.4 6.4 0 0 1 9 0M16.5 16.5a6.4 6.4 0 0 1-9 0"/></svg>Antippen zum Drehen</button>
+      <button type="button" class="h3-zu" id="h3Zu" hidden aria-label="Drehen sperren"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+    </div>
+    <script>
+    (() => {
+      const k = document.getElementById('haus3d'), auf = document.getElementById('h3Schloss'), zu = document.getElementById('h3Zu');
+      const touch = matchMedia('(pointer: coarse)');
+      function sperren(an) { const t = touch.matches; k.classList.toggle('gesperrt', t && an); auf.hidden = !(t && an); zu.hidden = !(t && !an); }
+      auf.addEventListener('click', () => sperren(false));
+      zu.addEventListener('click', () => sperren(true));
+      new IntersectionObserver((e) => { if (!e[0].isIntersecting) sperren(true); }, { threshold: 0 }).observe(k);
+      touch.addEventListener('change', () => sperren(true));
+      sperren(true);
+    })();
+    </script>
   </section>
 
   <!-- 09.10.2026: Tagesbericht-Zeile (Blickfang, Daten d.tb), Antippen → Bild unten -->
@@ -212,11 +234,6 @@
       <div class="karte"><svg id="pvtacho" viewBox="0 0 200 130" class="tacho" aria-label="ungenutzter PV-Strom"></svg></div>
       <div class="karte" id="pvtext"></div>
     </div>
-  </section>
-
-  <section>
-    <h2>PV-Anlage 3D</h2>
-    <div class="karte" style="padding:0;overflow:hidden"><iframe src="pv3d.html?v=202612051430" title="PV-Anlage 3D" class="pv3d" loading="lazy"></iframe></div>
   </section>
 
   <!-- 01.11.2026 (Nutzer): Hauptverteilung live wie im Dashboard (Übersicht vor PV-Anlage 3D), Daten kueche.json „hv“ (sensor.hv_live) -->
