@@ -1324,9 +1324,12 @@ rohr([[0.75, 7.62, KB], [0.75, 7.52, KB], [1.12, 7.52, KB]], RR, 'puffer', 0.044
     rohr([[HKV.x + 0.04, HKV.y + 0.08, z + 0.48], [KAMIN.x + 0.14, KAMIN.y + 0.08, z + 0.48]], RR, 'hk', 0.034);
   }
 }
-root.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.9));
-{ const d1 = new THREE.DirectionalLight(0xffffff, 1.05); d1.position.set(12, 20, 14); root.add(d1); root.add(d1.target);
-  const d2 = new THREE.DirectionalLight(0x93c5fd, 0.45); d2.position.set(-14, 8, -10); root.add(d2); root.add(d2.target); }
+// 05.12.2026 (Entwurf Hintergrund): eigene Lichter in einer Gruppe – pv3d schaltet sie aus, wenn es das zentrale Röntgen-Licht hat (ctx.eigenesLicht === false)
+const lichtGrp = new THREE.Group(); root.add(lichtGrp);
+lichtGrp.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.9));
+{ const d1 = new THREE.DirectionalLight(0xffffff, 1.05); d1.position.set(12, 20, 14); lichtGrp.add(d1); lichtGrp.add(d1.target);
+  const d2 = new THREE.DirectionalLight(0x93c5fd, 0.45); d2.position.set(-14, 8, -10); lichtGrp.add(d2); lichtGrp.add(d2.target); }
+lichtGrp.visible = ctx.eigenesLicht !== false;
 
 // Schema-Bühne → Welt (pv3d-Haus ist verschoben und gedreht)
 const welt = (v) => { inner.updateMatrixWorld(); return inner.localToWorld(new THREE.Vector3(v.x + SOX, v.y, v.z + SOZ)); };
@@ -1922,8 +1925,13 @@ function start(opts = {}) {
   kamSetzen(opts.kam && CAMS[opts.kam] ? opts.kam : 'gesamt', true);
   setHighlight(fokusTag);
 }
+// 05.12.2026 (Entwurf Schicht-Paare): Technik als Zusatzschicht = nur 3D (keine Tafeln, keine Kamera, keine Klicks)
+let ZUSATZ = false;
+function zusatz(an) { ZUSATZ = !!an; root.visible = AN || ZUSATZ; if (ZUSATZ) { LINIEN_STAND.neu = true; } }
+// Doppelte Rohre ausblenden: mit Wasser-Schicht zeigt Wasser die echten Trinkwasser-Leitungen (Technik nur Stummel)
+function paar(partner) { for (const p of FL.pfade) if (p.art === 'zapf' || p.art === 'zirk') p.tube.visible = partner !== 'wasser'; }
 function ende() {
-  AN = false; root.visible = false; host.style.display = 'none'; camAnim = null; fokusTag = null; hoverTag = null; tip.style.display = 'none';
+  AN = false; root.visible = ZUSATZ; host.style.display = 'none'; camAnim = null; fokusTag = null; hoverTag = null; tip.style.display = 'none';
   if (MIN_ALT != null) { controls.minDistance = MIN_ALT; controls.enableZoom = ZOOM_ALT; }
 }
 let zeigeHaus = true;
@@ -1941,5 +1949,5 @@ function namenWeb() {
 }
 $('tkZu').onclick = () => ctx.beenden();
 $('btn2d').onclick = () => { try { window.frameElement?.dispatchEvent(new CustomEvent('vgs-ansicht', { detail: '2d', bubbles: true })); } catch (e) {} };
-return { start, ende, daten: aktualisiereAnzeige, schritt, nachRender, treffer, hover, klick, groesse, stopAnim: () => { camAnim = null; }, root, host, get an() { return AN; }, kamSetzen, CAMS };
+return { start, ende, zusatz, paar, daten: aktualisiereAnzeige, schritt, nachRender, treffer, hover, klick, groesse, stopAnim: () => { camAnim = null; }, root, host, get an() { return AN; }, kamSetzen, CAMS };
 }
