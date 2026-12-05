@@ -3352,7 +3352,10 @@ function wasserLeitungen() {
   L.push({ n: 'Warmwasser Küche (direkt, ohne Zirkulation)', art: 'ww', g: 'KG', st: iSp, nach: true, pts: [[3.2, 7.92, KRw], [3.45, 7.92, KRw], [3.45, 7.92, KD]] });
   L.push({ n: 'Warmwasser Spüle', art: 'ww', g: 'EG', st: iSp, nach: true, pts: [[3.45, 7.92, KD], [3.45, 7.92, 0.52]] });
   strang('ww', KRw, 5.425 + 0.16, 'warm', 'Warmwasser Steigstrang Nordecke');
-  L.push({ n: 'Zirkulation Umkehr DG', art: 'zk', g: 'DG', lauf: 'zk', nach: true, pts: [[W_R.ww[0], W_R.ww[1], 5.425 + 0.16], [W_R.zk[0], W_R.zk[1], 5.425 + 0.16]] });
+  // Zirkulation geht mit dem Warmwasser bis ins Bad DG und dreht ca. 1 m vor dem ersten Waschbecken um (Nutzer 05.12., vor Ort noch prüfen)
+  { const zz = 5.425 + 0.16, wbY = WASSER_STELLEN[idx('Waschbecken Bad DG 2')].y + 1.0, wx = WASSER_STELLEN[idx('Waschbecken Bad DG 2')].x + 0.06, yv = W_R.ww[1] - 0.11, yz = yv - 0.06;
+    L.push({ n: 'Warmwasser DG bis zur Zirkulations-Umkehr', art: 'ww', g: 'DG', lauf: 'warm', nach: true, pts: [[W_R.ww[0], W_R.ww[1], zz], [W_R.ww[0], yv, zz], [wx, yv, zz], [wx, wbY, zz]] });
+    L.push({ n: 'Zirkulation Umkehr Bad DG (ca. 1 m vor dem 1. Waschbecken)', art: 'zk', g: 'DG', lauf: 'zk', nach: true, pts: [[wx, wbY, zz], [wx + 0.07, wbY, zz], [wx + 0.07, yz, zz], [W_R.zk[0], yz, zz], [W_R.zk[0], W_R.zk[1], zz]] }); }
   strang('zk', 5.425 + 0.16, KRz, 'zk', 'Zirkulation Rücklauf Nordecke');
   L.push({ n: 'Zirkulation → Pumpe → BWWP', art: 'zk', g: 'KG', lauf: 'zk', nach: true, pts: [[W_R.zk[0], W_R.zk[1], KRz], [W_R.zk[0], W_R.zk[1] - 0.18, KRz], [3.1, W_R.zk[1] - 0.18, KRz], [3.1, 5.3, KRz], [3.75, 5.3, KRz], [3.75, 5.3, -1.17], [3.75, 5.3, -1.5], [3.9, 5.2, -1.5]] });   // an Warm-/Kaltleitung entlang (Nutzer 05.12.)
   // Abwasser: Fallstrang Nordecke → Boden → Revisionsschacht → Straße
