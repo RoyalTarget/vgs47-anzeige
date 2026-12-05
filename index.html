@@ -61,7 +61,7 @@
     </div>
     <script>
     (() => {
-      const KEY = 'vgs_schema_modus', V = '3', karte = document.getElementById('schemaKarte'), d2 = document.getElementById('schema'), d3 = document.getElementById('schema3d'), wahl = document.getElementById('s3Wahl');
+      const KEY = 'vgs_schema_modus', V = '4', karte = document.getElementById('schemaKarte'), d2 = document.getElementById('schema'), d3 = document.getElementById('schema3d'), wahl = document.getElementById('s3Wahl');
       const desktop = () => matchMedia('(min-width: 900px)').matches;
       const modus = () => { try { return desktop() && localStorage.getItem(KEY) === '3d' ? '3d' : '2d'; } catch (e) { return '2d'; } };
       function zeigen() {
@@ -70,7 +70,7 @@
         wahl.querySelectorAll('button').forEach((b) => b.classList.toggle('an', b.dataset.m === m));
         wahl.hidden = m === '3d' || !desktop();
         d2.hidden = m === '3d'; d3.hidden = m !== '3d';
-        if (m === '3d' && !d3.firstChild) d3.innerHTML = '<iframe src="schema3d.html?eingebettet=1&v=' + V + '" title="Heizungsschema 3D"></iframe>';
+        if (m === '3d' && !d3.firstChild) d3.innerHTML = '<iframe src="pv3d.html?schicht=technik&eingebettet=1&v=' + V + '" title="Heizungsschema 3D"></iframe>';
         if (m === '2d') d3.innerHTML = '';   // WebGL frei
       }
       function setze(m) { try { localStorage.setItem(KEY, m); } catch (e) {} zeigen(); }
