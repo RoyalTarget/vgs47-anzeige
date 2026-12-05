@@ -1334,8 +1334,9 @@ function kamSetzen(name, sofort = false) {
   const c = CAMS[name] || CAMS.gesamt;
   aktiveKamera = name;
   sr.querySelectorAll('#bottomBar button[data-cam]').forEach((b) => b.classList.toggle('aktiv', b.dataset.cam === name));
-  const w = welt(c.pos), z = welt(c.target);
-  if (schmal) w.sub(z).multiplyScalar(1.3).add(z);   // iPhone: etwas weiter weg
+  let w = welt(c.pos), z = welt(c.target);
+  if (schmal && name === 'gesamt') { w = welt(new THREE.Vector3(c.pos.x, 6.8, c.pos.z)); z = welt(new THREE.Vector3(c.target.x, 2.6, c.target.z)); w.sub(z).multiplyScalar(0.85).add(z); }   // iPhone hoch: näher, Blick tiefer (fov 50 macht schon weiter)
+  else if (schmal) w.sub(z).multiplyScalar(1.1).add(z);
   if (sofort) {
     cam.position.copy(w);
     controls.target.copy(z);
@@ -1880,7 +1881,7 @@ function start(opts = {}) {
   if (ctx.istWeb && ctx.istWeb()) namenWeb();
   host.classList.toggle('eingebettet', !!opts.eingebettet);
   MIN_ALT = controls.minDistance; ZOOM_ALT = controls.enableZoom;
-  controls.minDistance = 3; if (opts.eingebettet) controls.enableZoom = true;
+  controls.minDistance = 3;   // eingebettet kein Mausrad-Zoom (Seite soll scrollen, Gemini 05.12.), Zoom über + / −
   setDetail(Q.get('detail') || lsGet(LS_DETAIL, 'alle'), false);
   fokusTag = opts.kam && CAMS[opts.kam] && opts.kam !== 'gesamt' ? opts.kam : null;
   kamSetzen(opts.kam && CAMS[opts.kam] ? opts.kam : 'gesamt', true);
