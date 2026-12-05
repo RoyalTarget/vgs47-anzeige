@@ -1033,6 +1033,30 @@ const wpLuft = new THREE.Group();
   const spitze = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.55, 20), wpLuftMat); spitze.position.y = 1.75; wpLuft.add(schaft, spitze); }
 wpLuft.position.copy(P(wpX - 0.16, WPY0 - 0.05, 0.55)); wpLuft.rotation.x = -Math.PI / 2; wpLuft.visible = false; wpGrp.add(wpLuft);
 
+// --- Daikin-Außengerät 3MXM52A (05.12.2026, Nutzer: „gehört die Außeneinheit nicht zur Technik?“) ---
+// Lage wie pv3d: Garagenterrasse vor dem SW-Giebel (x B+0,12…+0,53, y 4,26–5,24, Unterkante GH 2,6 + 0,08), bläst vom Haus weg (+x).
+// Lauf-Leiste grün = Verdichter läuft, Luftkegel rot = heizt / blau = kühlt, Lüfter dreht. Kältemittel-Leitungen: Weg unbekannt → nicht gezeichnet.
+const DKA = { x0: B + 0.12, x1: B + 0.528, y0: 4.263, y1: 5.237, z0: 2.68, z1: 3.414 };
+const dkaGrp = new THREE.Group(); root.add(dkaGrp); DEVICE_GROUPS.daikin_aussen = dkaGrp;
+const dkaBody = addBox(dkaGrp, DKA.x0, DKA.x1, DKA.y0, DKA.y1, DKA.z0, DKA.z1, matStd(0xe5e7eb, { r: 0.42, m: 0.2 }), 'daikin_aussen');
+regHit(dkaBody, 'daikin_aussen');
+const dkaRing = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.025, 12, 28), new THREE.MeshBasicMaterial({ color: 0x64748b }));
+dkaRing.position.copy(P(DKA.x1 + 0.01, DKA.y0 + 0.36, (DKA.z0 + DKA.z1) / 2)); dkaRing.rotation.y = Math.PI / 2; dkaGrp.add(dkaRing);
+const dkaFan = new THREE.Group(); dkaFan.position.copy(P(DKA.x1 + 0.015, DKA.y0 + 0.36, (DKA.z0 + DKA.z1) / 2)); dkaFan.rotation.y = Math.PI / 2;
+for (let i = 0; i < 3; i++) { const bl = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.2, 0.012), matStd(0x334155, { r: 0.35 }));
+  bl.position.set(Math.sin(i * 2.094) * 0.1, Math.cos(i * 2.094) * 0.1, 0); bl.rotation.z = -i * 2.094 + 0.35; dkaFan.add(bl); }
+dkaGrp.add(dkaFan);
+const dkaLed = new THREE.MeshBasicMaterial({ color: 0x475569 });
+addBox(dkaGrp, DKA.x0 + 0.04, DKA.x1 - 0.04, DKA.y0 + 0.05, DKA.y1 - 0.05, DKA.z1, DKA.z1 + 0.04, dkaLed);
+const dkaLuftMat = new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.28, depthWrite: false });
+const dkaLuft = new THREE.Group();
+{ const schaft = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 1.1, 20, 1, true), dkaLuftMat); schaft.position.y = 0.55;
+  const spitze = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.45, 20), dkaLuftMat); spitze.position.y = 1.32; dkaLuft.add(schaft, spitze); }
+dkaLuft.position.copy(P(DKA.x1 + 0.03, DKA.y0 + 0.36, (DKA.z0 + DKA.z1) / 2)); dkaLuft.rotation.z = -Math.PI / 2; dkaLuft.visible = false; dkaGrp.add(dkaLuft);
+ANCHORS.daikin_aussen = P((DKA.x0 + DKA.x1) / 2, (DKA.y0 + DKA.y1) / 2, DKA.z1);
+NAMEN.push({ t: 'Daikin außen', p: P((DKA.x0 + DKA.x1) / 2, (DKA.y0 + DKA.y1) / 2, DKA.z1 + 0.2) });
+const dkaLaeuft = (st) => st && (getStr(st, 'binary_sensor.klima_verdichter_lauft') === 'on' || (getNum(st, 'sensor.klima_leistung_geschatzt') ?? 0) > 50);
+
 // --- Puffer (mit Live-Temperaturschichtung!) ---
 const pufGrp = new THREE.Group(); root.add(pufGrp); DEVICE_GROUPS.puffer = pufGrp;
 const pufCanvas = document.createElement('canvas'); pufCanvas.width = 16; pufCanvas.height = 128;
@@ -1610,6 +1634,8 @@ function aktualisiereAnzeige(st) {
   const mOG = klimaZeileBauen($('klOG'), st, 'sensor.schema_klima_og', 'Emil');
   const mEG = klimaZeileBauen($('klEG'), st, 'sensor.schema_klima_eg', 'WiGa');
 
+  { const an = dkaLaeuft(st), kuehlt = [mDG, mOG, mEG].includes(2) && ![mDG, mOG, mEG].includes(1);   // Daikin-Außengerät
+    dkaLed.color.set(an ? 0x4ade80 : 0x475569); dkaLuft.visible = an; dkaLuftMat.color.set(kuehlt ? 0x3b82f6 : 0xef4444); }
   for (const [g, m] of [['DG', mDG], ['OG', mOG], ['EG', mEG]]) {
     DAIKIN_GLOW[g].color.set(m === 1 ? 0xfacc15 : m === 2 ? 0x3b82f6 : 0x334155);
     DAIKIN_GLOW[g].opacity = m === 1 || m === 2 ? 0.95 : 0.25;
@@ -1733,6 +1759,13 @@ function tooltipHtml(tag) {
       + `AZ jetzt <b>${zahl(getNum(st, 'sensor.cmi_az_aktuell'), 2)}</b> · heute ${zahl(getNum(st, 'sensor.cmi_az_heute'), 2)}<br>`
       + `Außen ${zahl(getNum(st, 'sensor.cmi_t_aussen'), 1)} °C · Schall ${zahl(getNum(st, 'sensor.wp_schall_gegenueber'), 0)} dB(A)`;
   }
+  if (tag === 'daikin_aussen') {
+    const w = (e) => { const v = getNum(st, e); return v == null ? '–' : `${zahl(v, 0)} W`; };
+    return `<div class="n">Daikin-Außengerät 3MXM52A</div>`
+      + `<div class="g">Multisplit für 3 Innengeräte · Garagenterrasse vor dem SW-Giebel · Strom geschätzt</div>`
+      + `Verdichter <b>${getStr(st, 'binary_sensor.klima_verdichter_lauft') === 'on' ? 'läuft' : 'aus'}</b> · zusammen <b>${w('sensor.klima_leistung_geschatzt')}</b><br>`
+      + `WiGa ${w('sensor.klima_wintergarten_leistung_geschatzt')} · Emil ${w('sensor.klima_emil_leistung_geschatzt')} · DG ${w('sensor.klima_dachspitz_leistung_geschatzt')}`;
+  }
   if (tag === 'puffer') {
     return `<div class="n">Puffer, Inneneinheit & MAG</div>`
       + `<div class="g">Hydraulik: Puffer parallel am T-Stück (WP und HK nicht getrennt)</div>`
@@ -1846,6 +1879,7 @@ function schritt(jetzt) {
     for (const p of FL.pfade) { if (!p.f) continue; p.tex.offset.x -= p.f * dt; fluss = true; }
     const st = LETZTER_STAND;
     if (st && (getStr(st, 'binary_sensor.wp_lauft') === 'on' || (getNum(st, 'sensor.wp_leistung_elektrisch_gesamt') ?? 0) > 150)) { wpFan.rotation.z -= dt * 5.2; fluss = true; }
+    if (dkaLaeuft(st)) { dkaFan.rotation.z -= dt * 4.4; fluss = true; }
     if (st && getStr(st, 'binary_sensor.cmi_hk_pumpe') === 'on') { pmgRotor.rotation.z -= dt * 4.5; fluss = true; }
   }
   return { anim, fluss };
