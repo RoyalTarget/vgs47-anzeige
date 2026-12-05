@@ -21,7 +21,7 @@
   #tip { position: absolute; display: none; pointer-events: none; background: rgba(24,24,27,.96); border: 1px solid #52525b; border-radius: 8px;
          padding: 8px 10px; line-height: 1.5; box-shadow: 0 4px 14px rgba(0,0,0,.5); max-width: 240px; z-index: 5; }
   #tip .n { font-weight: 700; font-size: 14px; } #tip .g { color: var(--grau); }
-  @media (max-width: 520px) { #hinweis { max-width: 55%; } }
+  @media (max-width: 520px) { #hinweis { display: none; } }   /* 05.12.2026: 6 Knöpfe, Hinweis würde überdeckt */
   /* Sonnen-Regler (Entwurf 02.12.2026) */
   #sim { position: absolute; left: 8px; right: 8px; bottom: 44px; max-width: 560px; background: rgba(24,24,27,.9); border: 1px solid #52525b; border-radius: 10px;
          padding: 8px 10px 6px; box-shadow: 0 4px 14px rgba(0,0,0,.5); z-index: 4; font-size: 12px; }
@@ -65,6 +65,19 @@
   #schichtMenue button { display: flex; align-items: center; gap: 9px; background: none; border: 0; color: var(--fg); font-size: 14px; padding: 9px 10px; border-radius: 7px; cursor: pointer; text-align: left; min-height: 40px; }
   #schichtMenue button svg { width: 18px; height: 18px; flex: none; }
   #schichtMenue button.an { background: #0c4a6e; }
+  #schichtMenue button[hidden] { display: none; }
+  /* 05.12.2026 Entwurf: Zusatzschicht (+) und Röntgen-Hintergrund */
+  #schichtMenue button .plus { margin-left: auto; min-width: 34px; height: 30px; display: grid; place-items: center; border-radius: 7px; border: 1px solid #3f4856; font-style: normal; font-size: 18px; color: #cbd5e1; }
+  #schichtMenue button .plus.an { background: rgba(14,165,233,.25); border-color: #38bdf8; color: #7dd3fc; }
+  #schichtMenue button .plus[hidden] { display: none; }
+  #rbgWahl { display: flex; gap: 4px; padding: 2px 4px 4px; }
+  #rbgWahl button { flex: 1; justify-content: center; min-height: 32px; padding: 6px 8px; font-size: 13px; border: 1px solid #3f4856; }
+  #knoepfe button#zschicht.paar::after { content: '+'; position: absolute; right: -5px; top: -6px; width: 15px; height: 15px; border-radius: 50%; background: #38bdf8; color: #0b1220; font: bold 12px/15px system-ui; text-align: center; }
+  #knoepfe button#zschicht { position: relative; }
+  #zusChip { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 3px 9px; border-radius: 999px; border: 1px solid #38bdf8; background: rgba(14,165,233,.18); color: #7dd3fc; font-size: 12px; pointer-events: auto; cursor: pointer; text-shadow: none; }
+  #zusChip[hidden] { display: none; }
+  body.r-hell #kopf, body.r-hell #legende { color: #0f172a; text-shadow: 0 1px 2px rgba(255,255,255,.9); }
+  body.r-hell #kopf .g, body.r-hell #legende .g { color: #475569; }
   #schichtMenue button[disabled] { color: #71717a; cursor: default; }
   #schichtMenue button i { font-style: normal; font-size: 11px; color: #71717a; margin-left: auto; }
   #entwurfMarke { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); background: #7c3aed; color: #fff; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 9px; pointer-events: none; z-index: 9; }
@@ -288,7 +301,7 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="kopf"><b>PV jetzt –</b><br><span class="g" id="kopf2"></span><br><span id="kopf3"></span></div>
+<div id="kopf"><b>PV jetzt –</b><br><span class="g" id="kopf2"></span><br><span id="kopf3"></span><br><span id="zusChip" hidden></span></div>
 <div id="legende">Leistung je Modul<div class="bar"></div>0 · · · 425 W</div>
 <div id="hinweis">Ziehen = drehen · Modul antippen/zeigen = Werte</div>
 <div id="sim" hidden>
@@ -357,7 +370,7 @@
   </div>
   <div class="sub"><span>Zapfstelle oder Leitung antippen = Details · Werte ≤ 1 min</span></div>
 </div>
-<div id="schichtMenue"><div class="sk">Schicht</div><button data-s="haus"></button><button data-s="waerme"></button><button data-s="licht"></button><button data-s="strom"></button><button data-s="wasser"></button><button data-s="technik"></button></div><div id="knoepfe"><button id="zschicht" style="display:none" title="Schichten: Haus, Wärme, Licht …"></button><button id="zlicht" style="display:none" title="Licht-Röntgenansicht (alle Lampen im Haus)"></button><button id="zfbh" style="display:none" title="FBH-Röntgenansicht (Fußbodenheizung im Haus)"></button><button id="zsonne" title="Sonnenstand einstellen (Datum + Uhrzeit)"></button><button id="zin" title="näher"></button><button id="zout" title="weiter"></button><button id="zmerk" title="Diese Ansicht als Startansicht merken"></button><button id="zreset" title="Zur Startansicht (Doppelklick: Standard)"></button></div>
+<div id="schichtMenue"><div class="sk">Schicht</div><button data-s="haus"></button><button data-s="waerme"></button><button data-s="licht"></button><button data-s="strom"></button><button data-s="wasser"></button><button data-s="technik"></button><div class="sk">Hintergrund im Röntgen</div><div id="rbgWahl"><button data-r="auto">Auto</button><button data-r="dunkel">Dunkel</button></div></div><div id="knoepfe"><button id="zschicht" style="display:none" title="Schichten: Haus, Wärme, Licht …"></button><button id="zlicht" style="display:none" title="Licht-Röntgenansicht (alle Lampen im Haus)"></button><button id="zfbh" style="display:none" title="FBH-Röntgenansicht (Fußbodenheizung im Haus)"></button><button id="zsonne" title="Sonnenstand einstellen (Datum + Uhrzeit)"></button><button id="zin" title="näher"></button><button id="zout" title="weiter"></button><button id="zmerk" title="Diese Ansicht als Startansicht merken"></button><button id="zreset" title="Zur Startansicht (Doppelklick: Standard)"></button></div>
 <div id="tip"></div>
 <script type="module">
 import * as THREE from './lib/three.module.min.js';
@@ -932,11 +945,46 @@ function tagesfarben(el) {
   sonne.color.copy(new THREE.Color(a[4]).lerp(new THREE.Color(b[4]), t));
 }
 
+// ---------- Röntgen-Hintergrund + Licht (Entwurf 05.12.2026, Nutzer + Gemini) ----------
+// Auto = folgt der Sonne, aber gedämpft (Schiefer #0d131d nachts … #1e293b tags, alle Leitungsfarben ≥ 3:1 Kontrast); Dunkel = immer Nacht; Hell = Blaupause.
+// Ein Röntgen-Licht für alle Schichten (vorher brachte nur Technik eigene Lampen mit → wirkte heller, die anderen nachts fast dunkel).
+const RBG_STUFEN = [[-10, 0x0d131d, 0x121b28], [-3, 0x131a29, 0x172030], [3, 0x182132, 0x1c2739], [15, 0x1e293b, 0x243247]];
+const RBG_HELL = [0xe6ecf2, 0xd4dde8];
+let RBG = (() => { try { const u = new URLSearchParams(location.search).get('rbg'), m = localStorage.getItem('pv3d_rbg'); return u || (m === 'dunkel' ? 'dunkel' : 'auto');  // 05.12.2026: Hell nur per ?rbg=hell (Farben Phase 2 offen) } catch (e) { return 'auto'; } })(), RBG_AN = false;
+const roentgenLicht = new THREE.Group(); roentgenLicht.visible = false; scene.add(roentgenLicht);
+roentgenLicht.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.85));
+{ const d1 = new THREE.DirectionalLight(0xffffff, 0.95); d1.position.set(12, 20, 14); roentgenLicht.add(d1);
+  const d2 = new THREE.DirectionalLight(0x93c5fd, 0.35); d2.position.set(-14, 8, -10); roentgenLicht.add(d2); }
+function roentgenLichtSetzen(an) {
+  RBG_AN = an; roentgenLicht.visible = an; sonne.visible = !an; himmelLicht.visible = !an;
+  if (an) roentgenFarben(); else { document.body.classList.remove('r-hell'); huelleFarbe(false); }
+}
+function roentgenFarben() {
+  if (!RBG_AN) return;
+  let bg, bo;
+  if (RBG === 'hell') { bg = new THREE.Color(RBG_HELL[0]); bo = new THREE.Color(RBG_HELL[1]); }
+  else { const el = RBG === 'dunkel' ? -90 : sonnenstand(new Date()).el, k = RBG_STUFEN, n = k.length; let a = k[n - 1], b = k[n - 1], t = 0;
+    for (let j = 0; j < n; j++) if (el < k[j][0]) { a = k[Math.max(0, j - 1)]; b = k[j]; t = j ? Math.max(0, (el - a[0]) / (b[0] - a[0])) : 0; break; }
+    bg = new THREE.Color(a[1]).lerp(new THREE.Color(b[1]), t); bo = new THREE.Color(a[2]).lerp(new THREE.Color(b[2]), t); }
+  scene.background = bg; document.body.style.background = '#' + bg.getHexString(); boden.material.color.copy(bo);
+  document.body.classList.toggle('r-hell', RBG === 'hell'); huelleFarbe(RBG === 'hell');
+  if (TK?.host) TK.host.classList.toggle('hell', RBG === 'hell');
+  anfordern();
+}
+const HUELLE_FARBE = new Map();   // Hell: Haushülle als dunkle Kontur statt Putzbeige (sonst unsichtbar auf Hellgrau)
+function huelleFarbe(hell) {
+  const mod = new Set(); for (const m of module) (Array.isArray(m.material) ? m.material : [m.material]).forEach((x) => mod.add(x));
+  if (hell) { for (const m of fbhMatOrig.keys()) { if (mod.has(m) || !m.color || HUELLE_FARBE.has(m)) continue; HUELLE_FARBE.set(m, [m.color.getHex(), m.opacity]); m.color.set(0x475569); m.opacity *= 0.55; } }
+  else { for (const [m, [c, o]] of HUELLE_FARBE) { m.color.setHex(c); m.opacity = o; } HUELLE_FARBE.clear(); }
+}
+function rbgSetzen(r) { RBG = r; try { localStorage.setItem('pv3d_rbg', r); } catch (e) {} roentgenFarben(); }
+
 // ---------- Daten ----------
 const GIST = 'https://gist.githubusercontent.com/RoyalTarget/f9832b91288808b13a203ac1635b6232/raw/data.json';
 const GIST_V = GIST.replace('data.json', 'verlauf.json');
 let quelle = 'ha';
 const TECHNIK = { an: false }; let TK = null;   // Technik-Schicht (T1)
+var ZUS = null;   // 05.12.2026 Entwurf: Zusatzschicht (nur 3D) zur aktiven Hauptschicht – siehe „Schicht-Paare“
 const FBH = { an: false, etage: 'alle', faecher: false, modus: 'w', schilder: true, wahl: null, hover: null, zielY: null, daten: null, webFh: null };
 const WASSER = { an: false, gebaut: false, etage: 'alle', filter: 'alle', gruppe: null, schilder: true, wahl: null, key: null, zielY: null, daten: null };
 const STROM = { an: false, gebaut: false, etage: 'alle', schilder: true, wahl: null, key: null, zielY: null, daten: null };
@@ -997,11 +1045,12 @@ async function aktualisieren() {
   const wAus = wq ? +wq.split(',')[0] : ((quelle === 'ha' || quelle === 'snap') && wx ? Number(wx.attributes?.wind_bearing) : null), wKmh = wq ? +wq.split(',')[1] : ((quelle === 'ha' || quelle === 'snap') && wx ? Number(wx.attributes?.wind_speed) : null);
   windSetzen(!roentgenAktiv && Number.isFinite(wAus) ? wAus : null, !roentgenAktiv && Number.isFinite(wKmh) ? wKmh : null);
   const lt = lichterTueren(st, Q);
-  document.getElementById('zschicht').style.display = quelle === 'web' ? 'none' : '';   // Schichten (FBH/Licht) nur im HA-Dashboard, nie auf der Website (E0)
-  if (FBH.an) { await fbhAktualisieren(); return; }
-  if (LICHT.an) { lichtAktualisieren(); return; }
-  if (STROM.an) { stromAktualisieren(); return; }
-  if (WASSER.an) { wasserAktualisieren(); return; }
+  document.getElementById('zschicht').style.display = '';   // 05.12.2026: Schichten-Menü auch auf der Website, dort nur Haus + Technik (Licht/Wärme/Strom/Wasser nur im HA-Dashboard)
+  if (roentgenAktiv) roentgenFarben();   // Auto folgt der Sonne
+  if (FBH.an) { await fbhAktualisieren(); zusatzDaten(); return; }
+  if (LICHT.an) { lichtAktualisieren(); zusatzDaten(); return; }
+  if (STROM.an) { stromAktualisieren(); zusatzDaten(); return; }
+  if (WASSER.an) { wasserAktualisieren(); zusatzDaten(); return; }
   if (TECHNIK.an) return;   // Technik malt selbst, PV-Schilder nicht neu
   const s = sonneSetzen(); let fText = '';
   for (const [seite, ent] of Object.entries(FENSTER)) { const f = FLUEGEL[seite], x = ent && st && st[ent];
@@ -1819,9 +1868,9 @@ function huelleRoentgen(an) {
       });
     }
     windPfeil.visible = false;
-    scene.background = new THREE.Color(0x0d131d); document.body.style.background = '#0d131d';
-    boden.material.color.set(0x111924);
+    roentgenLichtSetzen(true);   // 05.12.2026: Hintergrund Auto/Dunkel/Hell + einheitliches Röntgen-Licht (vorher fest #0d131d)
   } else {
+    roentgenLichtSetzen(false);
     for (const [m, orig] of fbhMatOrig.entries()) { Object.assign(m, orig); m.needsUpdate = true; }
     for (const [o, orig] of fbhMeshOrig.entries()) Object.assign(o, orig);
   }
@@ -1989,6 +2038,7 @@ async function fbhStart(opts = {}) {
   if (opts.kreis) fbhKarteZeigen(opts.kreis);
 }
 function fbhEnde() {
+  if (ZUS) zusatzSetzen(null);
   FBH.an = false; FBH.wahl = null; FBH.hover = null; FBH.zielY = null; FBH.yGesetzt = null;
   document.body.classList.remove('fbh', 'fbh-card');
   document.getElementById('zfbh').classList.remove('an');
@@ -2054,9 +2104,10 @@ kgSchild(fbhKG, 'PV-Wechselrichter', [5.7, 6.5, KZ + 2.1], '#60a5fa', 0.9); kgSc
 { kgBox(fbhKG, WPX[0], WPX[1], WPY0, WPY0 + 0.56, 0, 0.98, kgMat(0xd1d5db)); kgSchild(fbhKG, 'Wärmepumpe', [(WPX[0] + WPX[1]) / 2, WPY0 + 0.28, 1.35], '#f59e0b'); }
 // HKV je Geschoss (Kasten in der Flurwand) + Steigleitung im Kamin
 const ETZ = { EG: 0, OG: 2.75, DG: 5.425 };
+var FBH_HKV = [];   // 05.12.2026: bei Wärme + Technik zeigt Technik die HKV
 for (const [g, z] of Object.entries(ETZ)) {
-  kgBox(fbhEtagen[g], HKV.x - 0.06, HKV.x + 0.06, HKV.y - 0.42, HKV.y + 0.42, z + 0.25, z + 0.9, kgMat(0x7f1d1d, 0.9));
-  kgSchild(fbhEtagen[g], 'HKV ' + g, [HKV.x - 0.1, HKV.y, z + 1.15], '#f87171', 0.85);
+  FBH_HKV.push(kgBox(fbhEtagen[g], HKV.x - 0.06, HKV.x + 0.06, HKV.y - 0.42, HKV.y + 0.42, z + 0.25, z + 0.9, kgMat(0x7f1d1d, 0.9)));
+  FBH_HKV.push(kgSchild(fbhEtagen[g], 'HKV ' + g, [HKV.x - 0.1, HKV.y, z + 1.15], '#f87171', 0.85));
 }
 // Treppen (Nutzer 02.12.2026, EG-Bauplan): U-Lauf, beide Enden zur Diele, zwei gewendelte Knicke an der Wand zu Nr. 45;
 // unten Straßenseite, oben Gartenseite (gegenüber HKV). Leicht dargestellt: dünne Trittstufen + angedeutete Setzstufen, in den Knicken als Wendelstufen.
@@ -2974,6 +3025,7 @@ function lichtStart(opts = {}) {
   if (cv.clientWidth < 520) { cam.position.sub(controls.target).multiplyScalar(1.25).add(controls.target); controls.update(); }   // iPhone: ganzer Grundriss inkl. WiGa im Bild
 }
 function lichtEnde() {
+  if (ZUS) zusatzSetzen(null);
   LICHT.an = false; LICHT.wahl = null; LICHT.wahlTyp = null; LICHT.hover = null; LICHT.zielY = null; LICHT.yGesetzt = null;
   document.body.classList.remove('licht', 'licht-card');
   document.getElementById('zlicht').classList.remove('an');
@@ -3198,7 +3250,7 @@ function stromMalen() {
     else if (o.zust === 'aus') { o.mat.color.set(0x64748b); o.mat.emissive.set(0x000000); o.mat.opacity = 0.6; o.kante.material.opacity = 0.55; }
     else { o.mat.color.set(0x334155); o.mat.emissive.set(0x000000); o.mat.opacity = 0.22; o.kante.material.opacity = 0.3; }
     if (sel) { o.kante.material.color.set(0x38bdf8); o.kante.material.opacity = 1; } else if (o.est) { o.kante.material.color.set(0xa78bfa); o.kante.material.opacity = Math.max(o.kante.material.opacity, 0.85); } else o.kante.material.color.set(0xcbd5e1);
-    o.sp.visible = STROM.schilder && an && (w >= 20 || sel) && !(o.def.grp && stromObj.find((x) => x.def.grp === o.def.grp && x.zust === 'an') !== o);
+    o.sp.visible = !STROM.zus && STROM.schilder && an && (w >= 20 || sel) && !(o.def.grp && stromObj.find((x) => x.def.grp === o.def.grp && x.zust === 'an') !== o);
     if (o.sp.visible) stromSchild(o);
     if (o.def.an2) {   // TV WZ: an = gedreht in die Raummitte, aus = am Couch-Ende (Nutzer 04.12.)
       const a2 = o.def.an2, um = an ? Math.atan2(-(a2.f[0] === 'x' ? (a2.f[1] === '+' ? 1 : -1) : 0), -(a2.f[0] === 'y' ? (a2.f[1] === '+' ? 1 : -1) : 0)) - Math.atan2(-(o.def.f[0] === 'x' ? (o.def.f[1] === '+' ? 1 : -1) : 0), -(o.def.f[0] === 'y' ? (o.def.f[1] === '+' ? 1 : -1) : 0)) : 0;
@@ -3285,6 +3337,7 @@ function stromStart(opts = {}) {
   if (cv.clientWidth < 520) { cam.position.sub(controls.target).multiplyScalar(1.25).add(controls.target); controls.update(); }
 }
 function stromEnde() {
+  if (ZUS) zusatzSetzen(null);
   STROM.an = false; STROM.wahl = null; STROM.key = null; STROM.zielY = null; STROM.yGesetzt = null;
   document.body.classList.remove('strom', 'strom-card');
   document.getElementById('stromBar').hidden = true; document.getElementById('stromCard').hidden = true; tip.style.display = 'none';
@@ -3636,6 +3689,7 @@ function wasserStart(opts = {}) {
   if (cv.clientWidth < 520) { cam.position.sub(controls.target).multiplyScalar(1.25).add(controls.target); controls.update(); }
 }
 function wasserEnde() {
+  if (ZUS) zusatzSetzen(null);
   WASSER.an = false; WASSER.wahl = null; WASSER.key = null; WASSER.zielY = null; WASSER.yGesetzt = null; WASSER.gruppe = null;
   document.body.classList.remove('wasser', 'wasser-card');
   document.getElementById('wasserBar').hidden = true; document.getElementById('wasserCard').hidden = true; tip.style.display = 'none';
@@ -3710,7 +3764,7 @@ function schleife() { if (!darfMalen()) { laeuft = false; return; } const bew = 
       if (Math.abs(dy) > 0.01) { controls.target.y += dy * 0.14; controls.update(); fl = bedarf = true; } else { controls.target.y = LICHT.zielY; LICHT.zielY = null; }
     }
   }
-  if (STROM.an) {
+  if (STROM.an || ZUS === 'strom') {
     if (stromSchritt()) { fl = true; const t = performance.now(); if (t - (STROM.zeichnen || 0) > 50) { STROM.zeichnen = t; bedarf = true; } }
     if (STROM.zielY != null) { const dy = STROM.zielY - controls.target.y;
       if (Math.abs(dy) > 0.01) { controls.target.y += dy * 0.14; controls.update(); fl = bedarf = true; } else { controls.target.y = STROM.zielY; STROM.zielY = null; } }
@@ -3720,7 +3774,7 @@ function schleife() { if (!darfMalen()) { laeuft = false; return; } const bew = 
     if (WASSER.zielY != null) { const dy = WASSER.zielY - controls.target.y;
       if (Math.abs(dy) > 0.01) { controls.target.y += dy * 0.14; controls.update(); fl = bedarf = true; } else { controls.target.y = WASSER.zielY; WASSER.zielY = null; } }
   }
-  if (TECHNIK.an && TK) { const t = performance.now(), e = TK.schritt(t); if (e.anim) fl = bedarf = true;
+  if ((TECHNIK.an || ZUS === 'technik') && TK) { const t = performance.now(), e = TK.schritt(t); if (e.anim) fl = bedarf = true;
     if (e.fluss) { fl = true; if (t - (TECHNIK.zeichnen || 0) > (cv.clientWidth < 900 ? 80 : 50)) { TECHNIK.zeichnen = t; bedarf = true; } } }
   if (bew || bedarf) { if (!bew || fr++ % 6 === 0) sichtbarkeit(); renderer.render(scene, cam); if (TECHNIK.an && TK) TK.nachRender(); bedarf = false; }
   if (bew || zieht || fl) requestAnimationFrame(schleife); else laeuft = false; }
@@ -3756,18 +3810,22 @@ function tkZustaende() {
   for (const [e, v] of Object.entries(d.k || {})) if (!st[e]) st[e] = { state: String(v), attributes: {} };
   tkZustaende.t = werte.cache.t; tkZustaende.st = st; return st;
 }
-async function technikStart(opts = {}) {
-  if (SIM.an) simEnde(); if (FBH.an) fbhEnde(); if (LICHT.an) lichtEnde(); if (STROM.an) stromEnde(); if (WASSER.an) wasserEnde();
-  if (!TK) { const m = await import('./vgs_technik3d.js?v=5'); TK = m.technikInit({ inner, cam, controls, anfordern, tip, beenden: technikEnde, hausZeigen: technikHaus,
+async function tkLaden() {
+  if (!TK) { const m = await import('./vgs_technik3d.js?v=6'); TK = m.technikInit({ eigenesLicht: false, inner, cam, controls, anfordern, tip, beenden: technikEnde, hausZeigen: technikHaus,
     istWeb: () => quelle === 'web',
     quelleText: () => quelle === 'web' ? (werte.cache?.d?.t ? `Stand ${new Date(werte.cache.d.t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} · alle 1 min neu` : 'Stand ≤ 1 min') : quelle === 'ha' ? 'Live (Home Assistant)' : SNAP.zeit ? `Schnappschuss ${SNAP.zeit.slice(8, 10)}.${SNAP.zeit.slice(5, 7)}. ${SNAP.zeit.slice(11, 16)}` : 'Schnappschuss' }); }
+  return TK;
+}
+async function technikStart(opts = {}) {
+  if (SIM.an) simEnde(); if (FBH.an) fbhEnde(); if (LICHT.an) lichtEnde(); if (STROM.an) stromEnde(); if (WASSER.an) wasserEnde();
+  await tkLaden();
   TECHNIK.blick = { pos: cam.position.clone(), ziel: controls.target.clone() };
   TECHNIK.an = true; document.body.classList.add('technik'); tip.style.display = 'none';
   huelleRoentgen(true); lichterTueren(haZustaende(), new URLSearchParams(location.search)); for (const m of TECH_AUS) m.visible = false;
   boden.material.transparent = true; boden.material.opacity = 0.1; boden.material.depthWrite = false; boden.material.needsUpdate = true;   // Keller sichtbar
   if (scene.userData.nord) scene.userData.nord.visible = false;
   sonne.castShadow = false;   // Schatten in der Technik-Schicht aus (GPU)
-  TK.groesse(cv.clientWidth, cv.clientHeight); TK.start(opts); TK.daten(tkZustaende()); anfordern(); window.__tk = TK;
+  TK.groesse(cv.clientWidth, cv.clientHeight); TK.start(opts); if (TK.host) TK.host.classList.toggle('hell', RBG === 'hell'); TK.daten(tkZustaende()); anfordern(); window.__tk = TK;
 }
 function technikHaus(an) {   // Knopf „Haus“: Hülle ganz weg (nur Technik) / wieder als Röntgen
   for (const r of hausObjekte) r.visible = an; if (an) huelleRoentgen(true); for (const m of TECH_AUS) m.visible = false; anfordern();
@@ -3787,12 +3845,19 @@ setInterval(() => { if (TECHNIK.an && TK) TK.daten(tkZustaende()); }, 5000);
 {
   const SCH = [['haus', 'haus', 'Haus (normal)'], ['waerme', 'fbh', 'Wärme / FBH'], ['licht', 'licht', 'Licht'], ['strom', 'sicherung', 'Strom'], ['wasser', 'wasser', 'Wasser'], ['technik', 'wp', 'Technik']];
   const menue = document.getElementById('schichtMenue'), knopf = document.getElementById('zschicht');
-  for (const [k, icn, txt] of SCH) { const b = menue.querySelector(`[data-s="${k}"]`); b.innerHTML = ic(icn) + `<span>${txt}</span>` + (b.disabled ? '<i>kommt</i>' : ''); }
+  for (const [k, icn, txt] of SCH) { const b = menue.querySelector(`[data-s="${k}"]`); b.innerHTML = ic(icn) + `<span>${txt}</span>` + (b.disabled ? '<i>kommt</i>' : '') + `<i class="plus" hidden title="zusätzlich einblenden">+</i>`; }
   const aktiv = () => TECHNIK.an ? 'technik' : FBH.an ? 'waerme' : LICHT.an ? 'licht' : STROM.an ? 'strom' : WASSER.an ? 'wasser' : 'haus';
-  const zeigen = () => { const a = aktiv(); menue.querySelectorAll('button').forEach((b) => b.classList.toggle('an', b.dataset.s === a)); knopf.classList.toggle('an', a !== 'haus'); };
+  const zeigen = () => { const a = aktiv();
+    menue.querySelectorAll('button[data-s]').forEach((b) => { const s = b.dataset.s, pl = b.querySelector('.plus');
+      b.classList.toggle('an', s === a); b.hidden = quelle === 'web' && !['haus', 'technik'].includes(s);
+      pl.hidden = !(PAARE[a] || []).includes(s); pl.classList.toggle('an', ZUS === s); });
+    menue.querySelectorAll('#rbgWahl button').forEach((b) => b.classList.toggle('an', b.dataset.r === RBG));
+    knopf.classList.toggle('an', a !== 'haus'); knopf.classList.toggle('paar', !!ZUS); };
   knopf.onclick = (e) => { e.stopPropagation(); zeigen(); menue.classList.toggle('auf'); };
   menue.onclick = (e) => {
     const b = e.target.closest('button'); if (!b || b.disabled) return; e.stopPropagation();
+    if (b.dataset.r) { rbgSetzen(b.dataset.r); zeigen(); return; }   // Hintergrund: Menü bleibt offen
+    if (e.target.closest('.plus')) { zusatzSetzen(ZUS === b.dataset.s ? null : b.dataset.s).then(zeigen); return; }   // Zusatzschicht an/aus
     const s = b.dataset.s, a = aktiv(); menue.classList.remove('auf');
     if (s === a) return;
     if (s === 'haus') { if (FBH.an) fbhEnde(); if (LICHT.an) lichtEnde(); if (STROM.an) stromEnde(); if (WASSER.an) wasserEnde(); if (TECHNIK.an) technikEnde(); }
@@ -3806,6 +3871,68 @@ setInterval(() => { if (TECHNIK.an && TK) TK.daten(tkZustaende()); }, 5000);
   document.addEventListener('pointerdown', (e) => { if (!menue.contains(e.target) && e.target !== knopf && !knopf.contains(e.target)) menue.classList.remove('auf'); });
   setInterval(zeigen, 1500);
 }
+
+// ---- Schicht-Paare (Entwurf 05.12.2026, Nutzer + Gemini): Hauptschicht wie bisher + eine Zusatzschicht, die nur im 3D mitgezeichnet wird ----
+// Zusatz: keine Leiste, keine Karte, keine Schilder, keine Kamera, keine Klicks; Etage folgt der Hauptschicht. Geräte, die beide zeigen, nur einmal.
+// Wärme + Technik: Keller, Steigleitungen, HKV aus Technik, FBH nur Kreise · Wasser + Technik: BWWP/Zirk aus Technik, Trinkwasser-Rohre aus Wasser.
+const PAARE = { wasser: ['technik'], waerme: ['technik'], strom: ['licht'], licht: ['strom'] };
+const ZUS_NAME = { technik: 'Technik', licht: 'Licht', strom: 'Strom' };
+const MOD_FARBE = new Map();
+const hauptEtage = () => FBH.an ? FBH.etage : LICHT.an ? LICHT.etage : STROM.an ? STROM.etage : WASSER.an ? WASSER.etage : 'alle';
+async function zusatzSetzen(z) {
+  if (ZUS === z) return;
+  const alt = ZUS; ZUS = z || null;
+  if (alt) zusatzAus(alt);
+  if (ZUS) await zusatzAn(ZUS);
+  paarRegeln(); zusatzChip(); anfordern();
+}
+async function zusatzAn(z) {
+  if (z === 'technik') { await tkLaden(); TK.zusatz(true); for (const m of TECH_AUS) m.visible = false; }
+  else if (z === 'licht') lichtRoot.visible = true;
+  else if (z === 'strom') { stromBauen(); stromRoot.visible = true; STROM.zus = true;
+    for (const m of echteModule()) { const x = m.material[4]; MOD_FARBE.set(x, { c: x.color.getHex(), e: x.emissive.getHex(), o: x.opacity }); } }
+  zusatzDaten();
+}
+function zusatzAus(z) {
+  if (z === 'technik' && TK) { TK.zusatz(false); TK.paar(null); for (const m of TECH_AUS) m.visible = true; }
+  else if (z === 'licht') lichtRoot.visible = false;
+  else if (z === 'strom') { stromRoot.visible = false; STROM.zus = false; for (const [x, v] of MOD_FARBE) { x.color.setHex(v.c); x.emissive.setHex(v.e); x.opacity = v.o; } MOD_FARBE.clear(); }
+  paarRegeln();
+}
+function zusatzDaten() {
+  if (!ZUS) return; const e = hauptEtage();
+  if (ZUS === 'technik' && TK) TK.daten(tkZustaende());
+  else if (ZUS === 'licht') {
+    LICHT.daten = lichtDatenRechnen(); LICHT.etage = e; LICHT.faecher = false; LICHT.nurAn = false;
+    for (const [et, g] of Object.entries(lichtEtagen)) { g.visible = e === 'alle' || et === e; g.position.y = 0; }
+    for (const sp of Object.values(lichtRaumSprites)) sp.visible = false;
+    for (const b of Object.values(lichtEtageBadges)) b.visible = false;
+    lichtGuides.visible = false; lichtSelRing.visible = false;
+    licht3dMalen();
+  } else if (ZUS === 'strom') {
+    STROM.daten = stromDatenRechnen(); STROM.etage = e;
+    for (const [et, g] of Object.entries(stromEtagen)) g.visible = e === 'alle' || et === e;
+    stromMalen();
+  }
+  paarRegeln(); anfordern();
+}
+function paarRegeln() {
+  const tk = ZUS === 'technik', wt = tk && FBH.an, ww = tk && WASSER.an;
+  if (FL_OK) { if (wt) { fbhKG.visible = false; for (const p of FL.pfade) if (p.art === 'hk') p.tube.visible = false; } else if (FBH.an && paarRegeln.wt) flussEtagen(); }
+  paarRegeln.wt = wt;
+  for (const o of FBH_HKV) o.visible = !wt;
+  if (WASSER.gebaut) for (const o of wasserObj) if (o.def.typ === 'bwwp' || o.def.typ === 'zirk') { o.knoten.visible = !ww; if (ww) o.sp.visible = false; }
+  if (TK) TK.paar(ww ? 'wasser' : null);
+  if (tk) { boden.material.transparent = true; boden.material.opacity = 0.1; boden.material.depthWrite = false; boden.material.needsUpdate = true; }
+}
+function zusatzChip() {
+  const c = document.getElementById('zusChip');
+  c.hidden = !ZUS; if (ZUS) c.innerHTML = `+ ${ZUS_NAME[ZUS]} <span aria-hidden="true">✕</span>`;
+}
+document.getElementById('zusChip').onclick = (e) => { e.stopPropagation(); zusatzSetzen(null); };
+document.addEventListener('click', () => { if (ZUS) setTimeout(zusatzDaten, 0); });   // Etage/Filter der Hauptschicht geändert → Zusatz nachziehen
+{ const z = new URLSearchParams(location.search).get('zusatz'); if (z) { const warte = setInterval(() => { const a = FBH.an ? 'waerme' : LICHT.an ? 'licht' : STROM.an ? 'strom' : WASSER.an ? 'wasser' : null;
+  if (a) { clearInterval(warte); if ((PAARE[a] || []).includes(z)) zusatzSetzen(z); } }, 300); setTimeout(() => clearInterval(warte), 15000); } }
 </script>
 </body>
 </html>
