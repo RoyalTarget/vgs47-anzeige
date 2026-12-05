@@ -61,7 +61,7 @@
     </div>
     <script>
     (() => {
-      const KEY = 'vgs_schema_modus', V = '4', karte = document.getElementById('schemaKarte'), d2 = document.getElementById('schema'), d3 = document.getElementById('schema3d'), wahl = document.getElementById('s3Wahl');
+      const KEY = 'vgs_schema_modus', V = '5', karte = document.getElementById('schemaKarte'), d2 = document.getElementById('schema'), d3 = document.getElementById('schema3d'), wahl = document.getElementById('s3Wahl');
       const desktop = () => matchMedia('(min-width: 900px)').matches;
       const modus = () => { try { return desktop() && localStorage.getItem(KEY) === '3d' ? '3d' : '2d'; } catch (e) { return '2d'; } };
       function zeigen() {
@@ -216,7 +216,7 @@
 
   <section>
     <h2>PV-Anlage 3D</h2>
-    <div class="karte" style="padding:0;overflow:hidden"><iframe src="pv3d.html?v=202612050112" title="PV-Anlage 3D" class="pv3d" loading="lazy"></iframe></div>
+    <div class="karte" style="padding:0;overflow:hidden"><iframe src="pv3d.html?v=202612051100" title="PV-Anlage 3D" class="pv3d" loading="lazy"></iframe></div>
   </section>
 
   <!-- 01.11.2026 (Nutzer): Hauptverteilung live wie im Dashboard (Übersicht vor PV-Anlage 3D), Daten kueche.json „hv“ (sensor.hv_live) -->
