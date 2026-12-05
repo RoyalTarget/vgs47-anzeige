@@ -1668,8 +1668,8 @@ function aktualisiereAnzeige(st) {
   if (wwLadung) pills.push(`<span class="pill p-ww">${ic('tank', '#f5d0fe', 12)}WW-Ladung</span>`);
   if (bwAn) pills.push(`<span class="pill p-ok" title="Strom (Shelly)">${ic('bolt', '#bbf7d0', 12)}BWWP ${zahl(bwP, 0)} W</span>`);
   for (const [m, n, e] of [[mEG, 'WiGa', 'sensor.schema_klima_eg'], [mOG, 'Emil', 'sensor.schema_klima_og'], [mDG, 'DG', 'sensor.schema_klima_dg']]) {
-    if (m === 1) pills.push(`<span class="pill p-yellow" title="Wärme geschätzt (Strom × COP-Annahme)">${ic('flame', '#111827', 12)}Daikin ${n} ${getAttr(st, e, 'kw') || 'heizt'}</span>`);
-    else if (m === 2) pills.push(`<span class="pill p-cool">${ic('snow', '#bfdbfe', 12)}Daikin ${n} kühlt</span>`);
+    if (m === 1) pills.push(`<span class="pill p-yellow" title="Wärme geschätzt (Strom × COP-Annahme)">${ic('flame', '#111827', 12)}${schmal ? '' : 'Daikin '}${n} ${getAttr(st, e, 'kw') || 'heizt'}</span>`);   // schmal ohne „Daikin“ (Plakette sonst abgeschnitten, 05.12.)
+    else if (m === 2) pills.push(`<span class="pill p-cool">${ic('snow', '#bfdbfe', 12)}${schmal ? '' : 'Daikin '}${n} kühlt</span>`);
   }
   if (druck != null && druck < 1.35) pills.push(`<span class="pill p-warn">Druck ${zahl(druck, 2)} bar</span>`);
   $('statusPills').innerHTML = pills.join('');
