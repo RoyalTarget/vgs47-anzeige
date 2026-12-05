@@ -864,7 +864,7 @@ for (const dx of [-0.59, 0.59]) { const xm = (WF[0] + WF[1]) / 2, d = (WFT + WFD
 // (Abgasrohr der Gastherme auf der Straßenseite ist abgebaut – Nutzer 23.11.2026, daher nicht im Modell)
 // Geplante Module (Nutzer 30.09.2026): je 3 hochkant übereinander im Streifen zwischen Gaube und Südwest-Giebel,
 // Straßenseite → String Dach West, Gartenseite → String Dach Ost (Ausrichtung/Neigung wie die Dachmodule). Grau, halbdurchsichtig.
-for (const [key, xm, so] of [['dach_west', 5.3, false], ['dach_ost', 5.2, true]]) {
+for (const [key, xm, so] of [['dach_west', 5.3, false], ['dach_ost', 5.33, true]]) {   // Ost 5,2 → 5,33 (05.12.2026, Nutzer: schnitt die 2 quer liegenden Module unter dem Glasaufbau um 9,5 cm; jetzt 3,5 cm Luft)
   const cosA = 1 / Math.hypot(1, NEIG);
   for (let k = 0; k < 3; k++) { const sl = 0.3 + ML / 2 + k * (ML + 0.03), d = sl * cosA, y = so ? d : T - d;
     modul(key, [xm, y, zDach(y)], so ? [1, 0, 0] : [-1, 0, 0], so ? [0, 1, NEIG] : [0, -1, NEIG], MB, ML, [0, 0, 1], false); }   // Dach West seit 01.10.2026, Dach Ost seit 07.10.2026 montiert
