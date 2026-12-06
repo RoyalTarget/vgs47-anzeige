@@ -1794,16 +1794,18 @@ async function fbhDatenRechnen() {
     const w3 = w3Map[k.e] ?? 0;
     if (!pumpeAus) { if (zu) nZu++; else nOffen++; if (!exakt) nGesch++; sumW3 += w3; }
     // Live Thermostat-Text (WZ / WiGa live aus input_number)
-    // 06.12.2026: Takt WiGa + WZ, wenn außen (30 min) unter input_number.ventile_takt_unter (2 °C): jede Stunde wiga_takt_auf_min auf
-    const taktTxt = (ab) => { const o = num('sensor.daikin_regel_oat_30_min'), u = num('input_number.ventile_takt_unter') ?? 2, m = num('input_number.wiga_takt_auf_min') ?? 20;
-      return o != null && o < u && m > 0 ? ` · Takt ${m} min ab ${ab} (außen < ${zahl(u, 1)} °C)` : ''; };
+    // 06.12.2026 23:50 (Variante E): nur WiGa taktet – außen (30 min) unter ventile_takt_unter (2 °C) mind. wiga_takt_auf_min von wiga_takt_zyklus_min offen;
+    // bei Heizstab-Freigabe + Daikin (input_boolean.wiga_frost_zu) nur im Takt. WZ nur nach Raum.
+    const taktTxt = () => { const o = num('sensor.daikin_regel_oat_30_min'), u = num('input_number.ventile_takt_unter') ?? 2, m = num('input_number.wiga_takt_auf_min') ?? 30, zk = num('input_number.wiga_takt_zyklus_min') ?? 90;
+      const fz = (st?.['input_boolean.wiga_frost_zu']?.state ?? FBH.webFh?.s?.['input_boolean.wiga_frost_zu']) === 'on';
+      return o != null && o < u && m > 0 ? ` · ${fz ? 'nur ' : ''}Takt ${m} von ${zk} min (außen < ${zahl(u, 1)} °C)` : ''; };
     let thTxt = k.th;
     if (k.e === 'sensor.rl_wz_1' || k.e === 'sensor.rl_wz_2') {
       const wzS = num('input_number.wz_soll') ?? 22.5;
-      thTxt = `HA-Regel · Soll ${zahl(wzS, 1)} °C (Gira abgeklemmt)${taktTxt(':30')}`;
+      thTxt = `HA-Regel · Soll ${zahl(wzS, 1)} °C (Gira abgeklemmt)`;
     } else if (k.raum === 'WiGa') {
-      const mAuf = num('input_number.wiga_mitte_auf') ?? 20.6, mZu = num('input_number.wiga_mitte_zu') ?? 21.1;
-      thTxt = `HA-Regel WiGa Mitte (${zahl(mAuf, 1)}–${zahl(mZu, 1)} °C)${taktTxt(':00')}`;
+      const mAuf = num('input_number.wiga_mitte_auf') ?? 20.6, mZu = num('input_number.wiga_mitte_zu') ?? 21.8;
+      thTxt = `HA-Regel WiGa Mitte (${zahl(mAuf, 1)}–${zahl(mZu, 1)} °C)${taktTxt()}`;
     }
     kreisInfo[k.e] = {
       ...k, ist: km.ist ?? k.istDef, sollRoehr: km.soll ?? k.sollDef ?? null,
