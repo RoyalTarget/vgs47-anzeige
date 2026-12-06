@@ -3156,7 +3156,7 @@ for (const g of Object.values(stromEtagen)) stromRoot.add(g);
 const stromObj = [], stromHits = [], stromKabelObj = [];
 const STROM_FARBE = (wt) => wt >= 1500 ? 0xef4444 : wt >= 400 ? 0xf97316 : wt >= 50 ? 0xfacc15 : 0xa3e635;   // Leistung → Farbe
 // Strom-Schicht: PV-Modul je Feld in der Geräte-Farbe (Feldleistung), ohne Erzeugung grau; Rücknahme über huelleRoentgen(false) + aktualisieren()
-function modulStrom(m, p) { const mat = m.material[4], an = (p ?? 0) >= 1, f = an ? STROM_FARBE(p) : 0x64748b;
+function modulStrom(m, p) { const mat = m.material[4], an = (p ?? 0) >= 5, f = an ? STROM_FARBE(p) : 0x64748b;
   mat.color.set(f); mat.emissive.set(an ? f : 0x000000).multiplyScalar(an ? 0.45 : 0); mat.opacity = an ? 0.5 : 0.25; }   // halbdurchsichtig: Fassade verdeckt sonst die Geräte dahinter
 function stromBauen() {
   if (STROM.gebaut) return; STROM.gebaut = true;
@@ -3261,7 +3261,7 @@ function stromMalen() {
     }
   }
   for (const m of echteModule()) modulStrom(m, stand[m.userData.key]?.p);   // alle PV-Felder wie Geräte färben (05.12.2026, Nutzer: „nur BKW grün“)
-  for (const kb of stromKabelObj) { const an = kb.w >= 1; kb.mat.opacity = an ? 0.95 : 0.35; kb.mat.color.set(an ? (kb.k.art === 'bkw' ? 0x22c55e : 0xf59e0b) : 0x64748b); }
+  for (const kb of stromKabelObj) { const an = kb.w >= 5; kb.mat.opacity = an ? 0.95 : 0.35; kb.mat.color.set(an ? (kb.k.art === 'bkw' ? 0x22c55e : 0xf59e0b) : 0x64748b); }
   anfordern();
 }
 function stromEtageAnwenden() {
@@ -3278,7 +3278,7 @@ function stromKopf() {
   const D = STROM.daten; if (!D) return;
   document.querySelector('#kopf b').innerHTML = ic('sicherung', '#facc15', 18) + `Strom-Röntgen · Haus ${fmtW(D.haus)}`;
   const ak = D.akkuW == null ? '' : D.akkuW > 20 ? ` (lädt ${fmtW(D.akkuW)})` : D.akkuW < -20 ? ` (gibt ${fmtW(-D.akkuW)})` : '';
-  document.getElementById('kopf2').textContent = `PV ${fmtW(D.pv)}${D.bkw ? ' + BKW ' + fmtW(D.bkw) : ''} · Akku ${zahl(D.soc)} %${ak} · Netz ${D.netz == null ? '–' : D.netz >= 0 ? 'Bezug ' + fmtW(D.netz) : 'Einspeisung ' + fmtW(-D.netz)}`;
+  document.getElementById('kopf2').textContent = `PV ${fmtW(D.pv)}${D.bkw >= 5 ? ' + BKW ' + fmtW(D.bkw) : ''} · Akku ${zahl(D.soc)} %${ak} · Netz ${D.netz == null ? '–' : D.netz >= 0 ? 'Bezug ' + fmtW(D.netz) : 'Einspeisung ' + fmtW(-D.netz)}`;
   const n = (z) => D.geraete.filter((o) => o.zust === z && (STROM.etage === 'alle' || o.def.g === STROM.etage)).length;
   document.getElementById('kopf3').textContent = `${n('an')} Geräte an · ${n('aus')} aus · ${n('unb')} ohne Messung${STROM.etage !== 'alle' ? ' · ' + (STROM.etage === 'AUSSEN' ? 'Außen' : STROM.etage) : ''}`;
 }
