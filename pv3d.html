@@ -3101,14 +3101,16 @@ const STROM_DEF = [
   {"n": "Dunstabzug", "g": "EG", "typ": "dunstabzug", "x": 5.61, "y": 7.21, "z": 1.6, "w": 0.47, "d": 0.23, "h": 0.35, "rot": 90, "q": "hv:Kochfeld + Backofen", "f": "x-", "grp": "Kochfeld + Backofen", "est": 1},
   {"n": "Backofen", "g": "EG", "typ": "backofen", "x": 5.47, "y": 7.21, "z": 0.5, "w": 0.43, "d": 0.5, "h": 0.6, "rot": 90, "q": "hv:Kochfeld + Backofen", "f": "x-", "grp": "Kochfeld + Backofen", "est": 1},
   {"n": "Wasserkocher", "g": "EG", "typ": "wasserkocher", "x": 5.5, "y": 8.78, "z": 0.92, "w": 0.22, "d": 0.22, "h": 0.25, "rot": 0, "q": "hv:Wasserkocher", "f": "x-"},
-  {"n": "TV Wohnzimmer (Sony)", "g": "EG", "typ": "tv", "x": 2.69, "y": 4.33, "z": 0.6, "w": 1.4, "d": 0.25, "h": 0.8, "rot": 0, "q": "hv:Sony", "f": "y-", "an2": {"x": 2.4, "y": 2.45, "f": "x-"}},
+  {"n": "TV Wohnzimmer", "g": "EG", "typ": "tv", "x": 2.69, "y": 4.33, "z": 0.6, "w": 1.4, "d": 0.25, "h": 0.8, "rot": 0, "q": "hv:Sony|TV-Ecke WZ (Apple TV, 2 HomePod mini, Sky) ohne Sony", "f": "y-", "an2": {"x": 2.4, "y": 2.45, "f": "x-"}, "grp": "TV-Ecke WZ (Sony, Apple TV, 2 HomePod mini, Sky)", "anQ": "Sony", "anW": 12},
+  {"n": "HomePod mini links", "g": "EG", "typ": "lautsprecher", "x": 2.39, "y": 4.12, "z": 0.45, "w": 0.1, "d": 0.1, "h": 0.085, "rot": 0, "q": "hv:Sony|TV-Ecke WZ (Apple TV, 2 HomePod mini, Sky) ohne Sony", "grp": "TV-Ecke WZ (Sony, Apple TV, 2 HomePod mini, Sky)", "anQ": "Sony", "anW": 12, "mitTV": 1},
+  {"n": "HomePod mini rechts", "g": "EG", "typ": "lautsprecher", "x": 2.99, "y": 4.12, "z": 0.45, "w": 0.1, "d": 0.1, "h": 0.085, "rot": 0, "q": "hv:Sony|TV-Ecke WZ (Apple TV, 2 HomePod mini, Sky) ohne Sony", "grp": "TV-Ecke WZ (Sony, Apple TV, 2 HomePod mini, Sky)", "anQ": "Sony", "anW": 12, "mitTV": 1},
+  {"n": "Sky-Box", "g": "EG", "typ": "geraet", "x": 2.5, "y": 4.3, "z": 0.45, "w": 0.2, "d": 0.15, "h": 0.05, "rot": 0, "q": "hv:Sony|TV-Ecke WZ (Apple TV, 2 HomePod mini, Sky) ohne Sony", "grp": "TV-Ecke WZ (Sony, Apple TV, 2 HomePod mini, Sky)", "anQ": "Sony", "anW": 12, "mitTV": 1},
+  {"n": "Apple TV", "g": "EG", "typ": "geraet", "x": 2.88, "y": 4.3, "z": 0.45, "w": 0.12, "d": 0.12, "h": 0.05, "rot": 0, "q": "hv:Sony|TV-Ecke WZ (Apple TV, 2 HomePod mini, Sky) ohne Sony", "grp": "TV-Ecke WZ (Sony, Apple TV, 2 HomePod mini, Sky)", "anQ": "Sony", "anW": 12, "mitTV": 1},
   {"n": "iMac", "g": "EG", "typ": "monitor", "x": 0.29, "y": 0.65, "z": 0.75, "w": 0.54, "d": 0.23, "h": 0.45, "rot": 270, "q": "hv:Ladestation iMac (Meross)", "f": "x+", "grp": "iMac-Ecke (Meross)"},
   {"n": "Ladestation iMac", "g": "EG", "typ": "steckdose", "x": 0.54, "y": 1.08, "z": 0.75, "w": 0.23, "d": 0.1, "h": 0.1, "rot": 0, "q": "hv:Ladestation iMac (Meross)", "grp": "iMac-Ecke (Meross)"},
-  {"n": "Apple TV", "g": "EG", "typ": "geraet", "x": 2.7, "y": 4.33, "z": 0.5, "w": 0.12, "d": 0.12, "h": 0.3, "rot": 0, "q": "hv:TV-Ecke WZ (Apple TV, 2 HomePod mini, Sky) ohne Sony", "grp": "TV-Ecke WZ"},
   {"n": "HomePod WiGa", "g": "EG", "typ": "lautsprecher", "x": 5.16, "y": 0.02, "z": 0.75, "w": 0.17, "d": 0.17, "h": 0.17, "rot": 0},
   {"n": "FRITZ!Box", "g": "EG", "typ": "router", "x": 1.66, "y": 4.3, "z": 0.5, "w": 0.25, "d": 0.18, "h": 0.18, "rot": 0, "q": "hv:Router 1 (FRITZ!Box)"},
   {"n": "Drucker", "g": "EG", "typ": "geraet", "x": 5.59, "y": -0.44, "z": 0, "w": 0.45, "d": 0.35, "h": 0.3, "rot": 0, "f": "y-"},
-  {"n": "HomePod (weiterer)", "g": "EG", "typ": "lautsprecher", "x": 2.64, "y": 4.09, "z": 0.8, "w": 0.12, "d": 0.12, "h": 0.17, "rot": 0, "q": "hv:TV-Ecke WZ (Apple TV, 2 HomePod mini, Sky) ohne Sony", "grp": "TV-Ecke WZ"},
   {"n": "Roomba-Station", "g": "EG", "typ": "roomba", "x": 2.78, "y": 7.01, "z": 0, "w": 0.35, "d": 0.35, "h": 0.1, "rot": 0, "q": "e:input_number.sh_roomba_w", "est": 1},
   {"n": "TV Yoga", "g": "OG", "typ": "tv", "x": 3.58, "y": 7.99, "z": 3.35, "w": 1.48, "d": 0.31, "h": 0.8, "rot": 270, "q": "hv:TV Yoga Steckdose", "f": "x+", "grp": "TV Yoga (Steckdose, inkl. Apple TV)", "est": 1},
   {"n": "Apple TV", "g": "OG", "typ": "geraet", "x": 3.65, "y": 8.02, "z": 3.25, "w": 0.12, "d": 0.12, "h": 0.3, "rot": 0, "q": "hv:TV Yoga Steckdose", "grp": "TV Yoga (Steckdose, inkl. Apple TV)", "est": 1},
@@ -3233,6 +3235,7 @@ function stromDatenRechnen() {
     const absW = w == null ? null : Math.abs(w);
     o.w = w; o.kreis = kreis || o.def.k || null; o.est = est; o.quelle = quelleTxt;
     o.zust = absW == null ? 'unb' : absW >= 5 ? 'an' : 'aus';
+    if (o.def.anQ && o.zust !== 'unb') { const r = hv[o.def.anQ]; o.zust = r && r.w != null && r.w > o.def.anW ? 'an' : 'aus'; }   // TV-Ecke WZ: an nur, wenn Sony aus dem Standby (> 12 W, Nutzer 06.12.2026)
     D.geraete.push(o);
   }
   for (const kb of stromKabelObj) kb.w = kb.k.q[0] === 'bkw' ? (bkw || 0) : kb.k.q.reduce((a, e) => a + (stromSv(st, e) || 0), 0);
@@ -3260,6 +3263,9 @@ function stromMalen() {
       o.knoten.position.copy(an ? P(a2.x, a2.y, o.def.z + o.def.h / 2) : o.c0); o.knoten.rotation.y = um;
     }
   }
+  const tvO = stromObj.find((x) => x.def.an2);   // TV-Ecke WZ: Geräte stehen auf dem TV-Ständer und drehen mit (Nutzer 06.12.2026, Foto)
+  if (tvO) for (const o of stromObj) if (o.def.mitTV) { const off = o.c0.clone().sub(tvO.c0).applyAxisAngle(new THREE.Vector3(0, 1, 0), tvO.knoten.rotation.y);
+    o.knoten.position.copy(tvO.knoten.position).add(off); o.knoten.rotation.y = tvO.knoten.rotation.y; }
   for (const m of echteModule()) modulStrom(m, stand[m.userData.key]?.p);   // alle PV-Felder wie Geräte färben (05.12.2026, Nutzer: „nur BKW grün“)
   for (const kb of stromKabelObj) { const an = kb.w >= 5; kb.mat.opacity = an ? 0.95 : 0.35; kb.mat.color.set(an ? (kb.k.art === 'bkw' ? 0x22c55e : 0xf59e0b) : 0x64748b); }
   anfordern();
@@ -3279,7 +3285,7 @@ function stromKopf() {
   document.querySelector('#kopf b').innerHTML = ic('sicherung', '#facc15', 18) + `Strom-Röntgen · Haus ${fmtW(D.haus)}`;
   const ak = D.akkuW == null ? '' : D.akkuW > 20 ? ` (lädt ${fmtW(D.akkuW)})` : D.akkuW < -20 ? ` (gibt ${fmtW(-D.akkuW)})` : '';
   document.getElementById('kopf2').textContent = `PV ${fmtW(D.pv)}${D.bkw >= 5 ? ' + BKW ' + fmtW(D.bkw) : ''} · Akku ${zahl(D.soc)} %${ak} · Netz ${D.netz == null ? '–' : D.netz >= 0 ? 'Bezug ' + fmtW(D.netz) : 'Einspeisung ' + fmtW(-D.netz)}`;
-  const n = (z) => D.geraete.filter((o) => o.zust === z && (STROM.etage === 'alle' || o.def.g === STROM.etage)).length;
+  const n = (z) => D.geraete.filter((o) => !o.def.mitTV && o.zust === z && (STROM.etage === 'alle' || o.def.g === STROM.etage)).length;
   document.getElementById('kopf3').textContent = `${n('an')} Geräte an · ${n('aus')} aus · ${n('unb')} ohne Messung${STROM.etage !== 'alle' ? ' · ' + (STROM.etage === 'AUSSEN' ? 'Außen' : STROM.etage) : ''}`;
 }
 function stromLegende() {
