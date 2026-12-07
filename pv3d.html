@@ -3138,7 +3138,7 @@ const STROM_DEF = [
   {"n": "Fenster West (Shelly-Antrieb)", "g": "DG", "x": 3.0, "y": 4.76, "z": 7.3, "w": 0.06, "d": 0.06, "h": 0.05, "q": "hv:Fenster West", "typ": "miner", "rot": 0},
   {"n": "Fenster Ost (Shelly-Antrieb)", "g": "DG", "x": 3.0, "y": 4.96, "z": 7.3, "w": 0.06, "d": 0.06, "h": 0.05, "q": "hv:Fenster Ost", "typ": "miner", "rot": 0},
   {"n": "Iceriver Miner", "x": 5.15, "y": 5.85, "z": -2.32, "w": 0.3, "d": 0.2, "h": 0.2, "q": "hv:Iceriver Miner|Miner Lüfter", "g": "KG", "typ": "miner", "rot": 0},
-  {"n": "Balkonkraftwerk (2 Module)", "g": "AUSSEN", "typ": "pv", "x": 2.55, "y": 10.45, "z": 2.75, "w": 2.2, "d": 1.7, "h": 0.05, "rot": 0, "q": "bkw"}
+  {"n": "Balkonkraftwerk (2 Module)", "g": "AUSSEN", "typ": "pv", "x": 2.55, "y": 10.45, "z": 2.75, "w": 2.2, "d": 1.7, "h": 0.05, "rot": 0, "q": "bkw", "nurKlick": true}
 ];
 // PV-/BKW-Kabel 3D (Nutzer 04.12.2026, Themen/PV_Akku_Prognose.md „Kabelwege PV“); Höhen: Traufe TR, Garagenterrasse GH, Windfangdach WFH
 const STROM_KABEL = [
@@ -3183,6 +3183,7 @@ function stromBauen() {
     const m = new THREE.Mesh(geo, mat); m.renderOrder = 9; knoten.add(m);
     const kante = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0xcbd5e1, transparent: true, opacity: 0.5 }));
     knoten.add(kante);
+    if (def.nurKlick) { m.visible = false; kante.visible = false; }   // BKW: echte Module färben sich selbst (modulStrom), Kasten nur Klickfläche + Schild (Nutzer 08.12.2026: doppelte grüne Fläche)
     let front = null;
     if (def.f && def.h > 0.1) {   // Front = helle Fläche (Tür/Bedienseite) Richtung Raum
       const fw = def.f[0] === 'x' ? sy : sx, fm = new THREE.Mesh(new THREE.PlaneGeometry(fw * 0.86, def.h * 0.86), new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.35, side: THREE.DoubleSide }));
