@@ -92,9 +92,9 @@ function zeigeSchema(s, sk, A = {}) {
     // 06.11.2026: Vollast-Timer – wie lange die WP schon am Anschlag fährt (sensor.wp_vollast_minuten, Stellgröße ≥ 69); sonst leer, dann zeigt overlays „70 = voll“
     // 08.12.2026 (Nutzer): statt Vollast-Timer der UVR-Heizstab-Zähler (sensor.wp_heizstab_hinweis: „Heizstab in 12 min“ / „Heizstab 1 frei“), Vollast nur im Tooltip
     if (sl.id === "d2_voll") { const el = $("slot_" + sl.id), stg = num(s, "sensor.cmi_wp_stellgroesse") ?? 0, vm = Math.floor(num(s, "sensor.wp_vollast_minuten") ?? 0);
-      const zeig = s["binary_sensor.cmi_kaskade_mangel"] === "on" && stg > 0.5 && stg < 72;
+      const hw = s["sensor.wp_heizstab_hinweis"], zeig = !!hw && hw !== "–" && hw !== "unavailable" && hw !== "unknown" && stg > 0.5;   // 08.12.2026: auch bei laufendem Heizstab, WW-Ladung
       el.textContent = zeig ? (s["sensor.wp_heizstab_hinweis"] || "") : "";
-      if (zeig) { el.setAttribute("data-tip", "<b>UVR-Heizstab-Zähler</b>: WP-Vorlauf mehr als 1 K unter Soll – nach 20 / 40 / 60 min darf Stufe 1 / 2 / 3.<br>Volllast (Stellgröße ≥ 69): " + (vm < 1 ? "nicht am Anschlag" : vm < 60 ? "seit " + vm + " min" : "seit " + Math.floor(vm / 60) + " h " + String(vm % 60).padStart(2, "0") + " min")); el.style.cursor = "help"; }
+      if (zeig) { el.setAttribute("data-tip", "<b>UVR-Heizstab-Zähler</b>: WP-Vorlauf mehr als 1 K unter Soll – nach 20 / 40 / 60 min darf Stufe 1 / 2 / 3.<br>Strich = Grenze der freien Stufen, Felder hellrot = frei, rot = läuft, gelb = Zähler bis zur nächsten Stufe.<br>Volllast (Stellgröße ≥ 69): " + (vm < 1 ? "nicht am Anschlag" : vm < 60 ? "seit " + vm + " min" : "seit " + Math.floor(vm / 60) + " h " + String(vm % 60).padStart(2, "0") + " min")); el.style.cursor = "help"; }
       else el.removeAttribute("data-tip");
       continue; }
     // 02.11.2026: Puffer-Bilanz (Ø 15 min, WP − Heizkreis): + grün = Puffer lädt, − orange = Puffer gibt ab, sonst grau
