@@ -1552,6 +1552,10 @@ function aktualisiereAnzeige(st) {
   else if (hinweis && hinweis !== '–' && hinweis !== 'unavailable' && hinweis !== 'unknown') vollEl.innerHTML = `<span style="color:${fuell > 0 ? '#f59e0b' : '#fca5a5'}" title="${tipp}">${hinweis}</span>`;
   else if (stufe) vollEl.innerHTML = '';
   else vollEl.innerHTML = '<span style="color:#d4d4d8">100 %</span>';
+  // 08.12.2026 (Nutzer): „100 %“ mittig unter dem weißen Strich (Grenze), andere Texte bleiben rechtsbündig
+  const gx = frei ? HS[frei - 1] + 6.15 : X100, mitte = !aus && !(hinweis && hinweis !== '–' && hinweis !== 'unavailable' && hinweis !== 'unknown') && !stufe;
+  vollEl.style.cssText = mitte ? `position:absolute;left:${gx}%;transform:translateX(-50%)` : '';
+  if (vollEl.parentElement) vollEl.parentElement.style.position = 'relative';
 
   const wpMode = $('wpModeBadge');
   if (wpAbtau) wpMode.innerHTML = `<span class="chip chip-amber">Abtauen</span>`;
