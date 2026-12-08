@@ -1505,8 +1505,8 @@ function aktualisiereAnzeige(st) {
   const wpFlow = getNum(st, 'sensor.cmi_durchfluss_ladekreis');
   const wpSoll = getNum(st, 'sensor.cmi_hk_vorlauf_soll');
   const wpHeute = getNum(st, 'sensor.cmi_wp_energie_heute');
-  const az = getNum(st, 'sensor.cmi_az_aktuell');
-  const azH = getNum(st, 'sensor.cmi_az_heute');
+  const az = getNum(st, 'sensor.wp_az_jetzt');
+  const azH = getNum(st, 'sensor.wp_az_heute');
   const stg = getNum(st, 'sensor.cmi_wp_stellgroesse');
   const vollMin = getNum(st, 'sensor.wp_vollast_minuten');
   const aussen = getNum(st, 'sensor.cmi_t_aussen');
@@ -1542,7 +1542,8 @@ function aktualisiereAnzeige(st) {
   const mVoll = Math.floor(vollMin ?? 0);
   if (aus) vollEl.innerHTML = '<span style="color:#d4d4d8">WP steht</span>';
   else if (stg > 72) vollEl.innerHTML = '';
-  else if (mVoll >= 1) vollEl.innerHTML = `<span style="color:#f59e0b">${getAttr(st, 'sensor.wp_vollast_minuten', 'text') || 'seit ' + mVoll + ' min'}</span>`;
+  // 08.12.2026 (Nutzer): UVR-Heizstab-Zähler statt Vollast-Timer; Vollast nur im Tooltip
+  else if (getStr(st, 'binary_sensor.cmi_kaskade_mangel') === 'on') vollEl.innerHTML = `<span style="color:#f59e0b" title="Volllast: ${mVoll >= 1 ? (getAttr(st, 'sensor.wp_vollast_minuten', 'text') || 'seit ' + mVoll + ' min') : 'nicht am Anschlag'}">${getStr(st, 'sensor.wp_heizstab_hinweis') || 'Zähler läuft'}</span>`;
   else if (wpHsFrei) vollEl.innerHTML = '<span style="color:#fca5a5">Heizstab 1 frei</span>';
   else vollEl.innerHTML = '<span style="color:#d4d4d8">100 % = voll</span>';
 
@@ -1759,7 +1760,7 @@ function tooltipHtml(tag) {
       + `<div class="g">Außeneinheit Straßenseite · 0–10 V über UVR F10</div>`
       + `Wärme <b>${zahl(getNum(st, 'sensor.wp_leistung_thermisch_gesamt'), 2)} kW</b> · Strom <b>${zahl(getNum(st, 'sensor.wp_leistung_elektrisch_gesamt'), 0)} W</b><br>`
       + `UVR-Stellgröße <b>${zahl(stg, 0)}</b> (70 = Verdichter 100 %)<br>`
-      + `AZ jetzt <b>${zahl(getNum(st, 'sensor.cmi_az_aktuell'), 2)}</b> · heute ${zahl(getNum(st, 'sensor.cmi_az_heute'), 2)}<br>`
+      + `AZ jetzt <b>${zahl(getNum(st, 'sensor.wp_az_jetzt'), 2)}</b> · heute ${zahl(getNum(st, 'sensor.wp_az_heute'), 2)}<br>`
       + `Außen ${zahl(getNum(st, 'sensor.cmi_t_aussen'), 1)} °C · Schall ${zahl(getNum(st, 'sensor.wp_schall_gegenueber'), 0)} dB(A)`;
   }
   if (tag === 'daikin_aussen') {
