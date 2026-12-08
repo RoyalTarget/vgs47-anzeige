@@ -913,9 +913,8 @@
   "img": "schema_d2_voll.svg",
   "conds": [
    [
-    "sensor.wp_vollast_minuten",
-    null,
-    1
+    "binary_sensor.cmi_kaskade_mangel",
+    "off"
    ],
    [
     "sensor.cmi_wp_stellgroesse",
@@ -1210,9 +1209,8 @@
     "on"
    ],
    [
-    "sensor.wp_vollast_minuten",
-    null,
-    1
+    "binary_sensor.cmi_kaskade_mangel",
+    "off"
    ],
    [
     "sensor.cmi_wp_stellgroesse",
@@ -1226,7 +1224,7 @@
   "img": "schema_d2_az_gruen.svg",
   "conds": [
    [
-    "sensor.cmi_az_aktuell",
+    "sensor.wp_az_jetzt",
     3.999,
     null
    ]
@@ -1237,7 +1235,7 @@
   "img": "schema_d2_az_gelb.svg",
   "conds": [
    [
-    "sensor.cmi_az_aktuell",
+    "sensor.wp_az_jetzt",
     2.999,
     4
    ]
@@ -1248,7 +1246,7 @@
   "img": "schema_d2_az_rot.svg",
   "conds": [
    [
-    "sensor.cmi_az_aktuell",
+    "sensor.wp_az_jetzt",
     0.05,
     3
    ]
