@@ -29,7 +29,7 @@
   <section class="haus3d-sek">
     <h2>Haus 3D</h2>
     <div class="karte haus3d" id="haus3d">
-      <iframe src="pv3d.html?v=202612081703" title="Haus 3D" class="pv3d" loading="lazy"></iframe>
+      <iframe src="pv3d.html?v=202612081736" title="Haus 3D" class="pv3d" loading="lazy"></iframe>
       <button type="button" class="h3-schloss" id="h3Schloss" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="M7.5 7.5a6.4 6.4 0 0 1 9 0M16.5 16.5a6.4 6.4 0 0 1-9 0"/></svg>Antippen zum Drehen</button>
       <button type="button" class="h3-zu" id="h3Zu" hidden aria-label="Drehen sperren"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
     </div>
@@ -83,7 +83,7 @@
     </div>
     <script>
     (() => {
-      const KEY = 'vgs_schema_modus', V = '7', karte = document.getElementById('schemaKarte'), d2 = document.getElementById('schema'), d3 = document.getElementById('schema3d'), wahl = document.getElementById('s3Wahl');
+      const KEY = 'vgs_schema_modus', V = '8', karte = document.getElementById('schemaKarte'), d2 = document.getElementById('schema'), d3 = document.getElementById('schema3d'), wahl = document.getElementById('s3Wahl');
       const desktop = () => matchMedia('(min-width: 900px)').matches;
       const modus = () => { try { return desktop() && localStorage.getItem(KEY) === '3d' ? '3d' : '2d'; } catch (e) { return '2d'; } };
       function zeigen() {
