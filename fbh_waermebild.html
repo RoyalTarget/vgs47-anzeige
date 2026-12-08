@@ -202,15 +202,21 @@ function webHoehe(px) { try { const fr = window.frameElement; if (fr && Math.abs
 // Jetzt: erster Abruf Temperaturen/Durchfluss aus der 5-min-Statistik (Mittel, Zeitstempel = Abschnittsbeginn) + Rohverlauf ab Statistik-Ende,
 // Schalter/Pumpe/Abtauen/Emil (Lücken = Thermostat zu) roh. Danach nur noch Rohverlauf ab letztem Abruf − 10 min, angehängt (ROH).
 const ROH = { r: null, bis: 0 };
+// 08.12.2026: Gerätespeicher (IndexedDB „vgs47_cache“) – Daten überleben Neuladen/Reiterwechsel, beim Öffnen nur das Neue holen. Fehlt/scheitert er → normal laden.
+const vgsIdb = (() => { let dbP = null;
+  const db = () => dbP || (dbP = new Promise((ok, f) => { try { const r = indexedDB.open('vgs47_cache', 1); r.onupgradeneeded = () => r.result.createObjectStore('k'); r.onsuccess = () => ok(r.result); r.onerror = () => f(r.error); } catch (e) { f(e); } }));
+  return { get: async (k) => { try { const d = await db(); return await new Promise((ok) => { const q = d.transaction('k').objectStore('k').get(k); q.onsuccess = () => ok(q.result || null); q.onerror = () => ok(null); }); } catch (e) { return null; } },
+    set: async (k, v) => { try { const d = await db(); d.transaction('k', 'readwrite').objectStore('k').put(v, k); } catch (e) {} } }; })();
 async function holeRoh(ids, t0, jetzt) {
   const iso = (t) => new Date(t).toISOString(), hist = (ids2, von) => ids2.length ? ws({ type: 'history/history_during_period', start_time: iso(von), end_time: iso(jetzt),
     entity_ids: ids2, minimal_response: true, no_attributes: true, significant_changes_only: false }) : Promise.resolve({});
+  if (!ROH.r && !ROH.idb) { ROH.idb = true; const c = await vgsIdb.get('wb_roh'); if (c && c.v === 1 && c.r && jetzt - c.bis < 12 * 36e5) { ROH.r = c.r; ROH.bis = c.bis; } }
   const neu = !ROH.r || ids.some((e) => !(e in ROH.r));
   if (!neu) {   // Nachladen: nur das Ende
     const cut = ROH.bis - 6e5, d = await hist(ids, cut);
     for (const e of ids) { const alt = (ROH.r[e] || []).filter((x) => (x.lu ?? x.last_updated) < cut / 1000 && (x.lu ?? x.last_updated) >= t0 / 1000 - 864e2);
       ROH.r[e] = alt.concat(d[e] || []).sort((u, w) => (u.lu ?? u.last_updated) - (w.lu ?? w.last_updated)); }
-    ROH.bis = jetzt; return ROH.r; }
+    ROH.bis = jetzt; vgsIdb.set('wb_roh', { v: 1, r: ROH.r, bis: ROH.bis }); return ROH.r; }
   const zahl = ids.filter((e) => !EMIL.includes(e) && (e.startsWith('sensor.')));
   let st = {}; try { st = await ws({ type: 'recorder/statistics_during_period', start_time: iso(t0), end_time: iso(jetzt), statistic_ids: zahl, period: '5minute', types: ['mean'] }); } catch (e) { st = {}; }
   const mitSt = zahl.filter((e) => (st[e] || []).length), roh = ids.filter((e) => !mitSt.includes(e));
@@ -220,7 +226,7 @@ async function holeRoh(ids, t0, jetzt) {
   for (const e of roh) r[e] = dR[e] || [];
   for (const e of mitSt) { const ts = (x) => (typeof x.start === 'number' ? x.start : new Date(x.start).getTime());
     r[e] = st[e].filter((x) => x.mean != null && ts(x) < ende).map((x) => ({ s: String(x.mean), lu: ts(x) / 1000 })).concat(dS[e] || []); }
-  ROH.r = r; ROH.bis = jetzt; return r; }
+  ROH.r = r; ROH.bis = jetzt; vgsIdb.set('wb_roh', { v: 1, r, bis: jetzt }); return r; }
 
 async function lade() {
   let inHA = false; try { inHA = parent !== window && !!parent.document.querySelector('home-assistant'); } catch (e) {}
