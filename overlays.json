@@ -907,26 +907,60 @@
  {
   "img": "schema_d2_text.svg",
   "conds": [],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_voll.svg",
   "conds": [
    [
-    "binary_sensor.cmi_kaskade_mangel",
-    "off"
+    "sensor.wp_heizstab_hinweis",
+    "–"
    ],
    [
     "sensor.cmi_wp_stellgroesse",
     0.5,
     72
-   ],
-   [
-    "binary_sensor.wp_heizstab_freigabe",
-    "off"
    ]
   ],
-  "v": 15
+  "v": 16
+ },
+ {
+  "img": "schema_d2_vd_felder.svg",
+  "conds": [],
+  "v": 16
+ },
+ {
+  "img": "schema_d2_vd_frei1.svg",
+  "conds": [
+   [
+    "sensor.cmi_kaskade_max",
+    70.5,
+    80
+   ]
+  ],
+  "v": 16
+ },
+ {
+  "img": "schema_d2_vd_frei2.svg",
+  "conds": [
+   [
+    "sensor.cmi_kaskade_max",
+    80,
+    90
+   ]
+  ],
+  "v": 16
+ },
+ {
+  "img": "schema_d2_vd_frei3.svg",
+  "conds": [
+   [
+    "sensor.cmi_kaskade_max",
+    90,
+    null
+   ]
+  ],
+  "v": 16
  },
  {
   "img": "schema_d2_vd_0.svg",
@@ -937,7 +971,7 @@
     0.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_min.svg",
@@ -948,7 +982,7 @@
     52.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_53.svg",
@@ -959,7 +993,7 @@
     53.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_54.svg",
@@ -970,7 +1004,7 @@
     54.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_55.svg",
@@ -981,7 +1015,7 @@
     55.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_56.svg",
@@ -992,7 +1026,7 @@
     56.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_57.svg",
@@ -1003,7 +1037,7 @@
     57.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_58.svg",
@@ -1014,7 +1048,7 @@
     58.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_59.svg",
@@ -1025,7 +1059,7 @@
     59.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_60.svg",
@@ -1036,7 +1070,7 @@
     60.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_61.svg",
@@ -1047,7 +1081,7 @@
     61.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_62.svg",
@@ -1058,7 +1092,7 @@
     62.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_63.svg",
@@ -1069,7 +1103,7 @@
     63.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_64.svg",
@@ -1080,7 +1114,7 @@
     64.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_65.svg",
@@ -1091,7 +1125,7 @@
     65.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_66.svg",
@@ -1102,7 +1136,7 @@
     66.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_67.svg",
@@ -1113,7 +1147,7 @@
     67.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_68.svg",
@@ -1124,7 +1158,7 @@
     68.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_69.svg",
@@ -1135,7 +1169,7 @@
     69.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_100.svg",
@@ -1146,7 +1180,7 @@
     72
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_hs1.svg",
@@ -1157,7 +1191,7 @@
     81.8
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_hs2.svg",
@@ -1168,7 +1202,7 @@
     94.4
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_hs3.svg",
@@ -1179,46 +1213,303 @@
     null
    ]
   ],
-  "v": 15
+  "v": 16
+ },
+ {
+  "img": "schema_d2_vd_fuell0_1.svg",
+  "conds": [
+   [
+    "sensor.cmi_kaskade_max",
+    null,
+    70.5
+   ],
+   [
+    "sensor.wp_heizstab_fuell",
+    0.5,
+    5.5
+   ],
+   [
+    "sensor.cmi_wp_stellgroesse",
+    0.5,
+    null
+   ]
+  ],
+  "v": 16
+ },
+ {
+  "img": "schema_d2_vd_fuell0_2.svg",
+  "conds": [
+   [
+    "sensor.cmi_kaskade_max",
+    null,
+    70.5
+   ],
+   [
+    "sensor.wp_heizstab_fuell",
+    5.5,
+    10.5
+   ],
+   [
+    "sensor.cmi_wp_stellgroesse",
+    0.5,
+    null
+   ]
+  ],
+  "v": 16
+ },
+ {
+  "img": "schema_d2_vd_fuell0_3.svg",
+  "conds": [
+   [
+    "sensor.cmi_kaskade_max",
+    null,
+    70.5
+   ],
+   [
+    "sensor.wp_heizstab_fuell",
+    10.5,
+    15.5
+   ],
+   [
+    "sensor.cmi_wp_stellgroesse",
+    0.5,
+    null
+   ]
+  ],
+  "v": 16
+ },
+ {
+  "img": "schema_d2_vd_fuell0_4.svg",
+  "conds": [
+   [
+    "sensor.cmi_kaskade_max",
+    null,
+    70.5
+   ],
+   [
+    "sensor.wp_heizstab_fuell",
+    15.5,
+    null
+   ],
+   [
+    "sensor.cmi_wp_stellgroesse",
+    0.5,
+    null
+   ]
+  ],
+  "v": 16
+ },
+ {
+  "img": "schema_d2_vd_fuell1_1.svg",
+  "conds": [
+   [
+    "sensor.cmi_kaskade_max",
+    70.5,
+    80
+   ],
+   [
+    "sensor.wp_heizstab_fuell",
+    0.5,
+    5.5
+   ],
+   [
+    "sensor.cmi_wp_stellgroesse",
+    0.5,
+    null
+   ]
+  ],
+  "v": 16
+ },
+ {
+  "img": "schema_d2_vd_fuell1_2.svg",
+  "conds": [
+   [
+    "sensor.cmi_kaskade_max",
+    70.5,
+    80
+   ],
+   [
+    "sensor.wp_heizstab_fuell",
+    5.5,
+    10.5
+   ],
+   [
+    "sensor.cmi_wp_stellgroesse",
+    0.5,
+    null
+   ]
+  ],
+  "v": 16
+ },
+ {
+  "img": "schema_d2_vd_fuell1_3.svg",
+  "conds": [
+   [
+    "sensor.cmi_kaskade_max",
+    70.5,
+    80
+   ],
+   [
+    "sensor.wp_heizstab_fuell",
+    10.5,
+    15.5
+   ],
+   [
+    "sensor.cmi_wp_stellgroesse",
+    0.5,
+    null
+   ]
+  ],
+  "v": 16
+ },
+ {
+  "img": "schema_d2_vd_fuell1_4.svg",
+  "conds": [
+   [
+    "sensor.cmi_kaskade_max",
+    70.5,
+    80
+   ],
+   [
+    "sensor.wp_heizstab_fuell",
+    15.5,
+    null
+   ],
+   [
+    "sensor.cmi_wp_stellgroesse",
+    0.5,
+    null
+   ]
+  ],
+  "v": 16
+ },
+ {
+  "img": "schema_d2_vd_fuell2_1.svg",
+  "conds": [
+   [
+    "sensor.cmi_kaskade_max",
+    80,
+    90
+   ],
+   [
+    "sensor.wp_heizstab_fuell",
+    0.5,
+    5.5
+   ],
+   [
+    "sensor.cmi_wp_stellgroesse",
+    0.5,
+    null
+   ]
+  ],
+  "v": 16
+ },
+ {
+  "img": "schema_d2_vd_fuell2_2.svg",
+  "conds": [
+   [
+    "sensor.cmi_kaskade_max",
+    80,
+    90
+   ],
+   [
+    "sensor.wp_heizstab_fuell",
+    5.5,
+    10.5
+   ],
+   [
+    "sensor.cmi_wp_stellgroesse",
+    0.5,
+    null
+   ]
+  ],
+  "v": 16
+ },
+ {
+  "img": "schema_d2_vd_fuell2_3.svg",
+  "conds": [
+   [
+    "sensor.cmi_kaskade_max",
+    80,
+    90
+   ],
+   [
+    "sensor.wp_heizstab_fuell",
+    10.5,
+    15.5
+   ],
+   [
+    "sensor.cmi_wp_stellgroesse",
+    0.5,
+    null
+   ]
+  ],
+  "v": 16
+ },
+ {
+  "img": "schema_d2_vd_fuell2_4.svg",
+  "conds": [
+   [
+    "sensor.cmi_kaskade_max",
+    80,
+    90
+   ],
+   [
+    "sensor.wp_heizstab_fuell",
+    15.5,
+    null
+   ],
+   [
+    "sensor.cmi_wp_stellgroesse",
+    0.5,
+    null
+   ]
+  ],
+  "v": 16
  },
  {
   "img": "schema_d2_vd_grenze100.svg",
   "conds": [
    [
-    "binary_sensor.wp_heizstab_freigabe",
-    "off"
+    "sensor.cmi_kaskade_max",
+    null,
+    70.5
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_vd_grenze_hs1.svg",
   "conds": [
    [
-    "binary_sensor.wp_heizstab_freigabe",
-    "on"
+    "sensor.cmi_kaskade_max",
+    70.5,
+    80
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
-  "img": "schema_d2_vd_frei.svg",
+  "img": "schema_d2_vd_grenze_hs2.svg",
   "conds": [
    [
-    "binary_sensor.wp_heizstab_freigabe",
-    "on"
-   ],
-   [
-    "binary_sensor.cmi_kaskade_mangel",
-    "off"
-   ],
-   [
-    "sensor.cmi_wp_stellgroesse",
-    0.5,
-    72
+    "sensor.cmi_kaskade_max",
+    80,
+    90
    ]
   ],
-  "v": 15
+  "v": 16
+ },
+ {
+  "img": "schema_d2_vd_grenze_hs3.svg",
+  "conds": [
+   [
+    "sensor.cmi_kaskade_max",
+    90,
+    null
+   ]
+  ],
+  "v": 16
  },
  {
   "img": "schema_d2_az_gruen.svg",
@@ -1229,7 +1520,7 @@
     null
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_az_gelb.svg",
@@ -1240,7 +1531,7 @@
     4
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_az_rot.svg",
@@ -1251,7 +1542,7 @@
     3
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_mix_10.svg",
@@ -1262,7 +1553,7 @@
     15
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_mix_20.svg",
@@ -1273,7 +1564,7 @@
     25
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_mix_30.svg",
@@ -1284,7 +1575,7 @@
     35
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_mix_40.svg",
@@ -1295,7 +1586,7 @@
     45
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_mix_50.svg",
@@ -1306,7 +1597,7 @@
     55
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_mix_60.svg",
@@ -1317,7 +1608,7 @@
     65
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_mix_70.svg",
@@ -1328,7 +1619,7 @@
     75
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_mix_80.svg",
@@ -1339,7 +1630,7 @@
     85
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_mix_90.svg",
@@ -1350,7 +1641,7 @@
     95
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_d2_mix_100.svg",
@@ -1361,7 +1652,7 @@
     105
    ]
   ],
-  "v": 15
+  "v": 16
  },
  {
   "img": "schema_klima_dg_0.svg",
