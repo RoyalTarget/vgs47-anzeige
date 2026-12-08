@@ -3826,7 +3826,7 @@ function tkZustaende() {
   tkZustaende.t = werte.cache.t; tkZustaende.st = st; return st;
 }
 async function tkLaden() {
-  if (!TK) { const m = await import('./vgs_technik3d.js?v=9'); TK = m.technikInit({ eigenesLicht: false, inner, cam, controls, anfordern, tip, beenden: technikEnde, hausZeigen: technikHaus,
+  if (!TK) { const m = await import('./vgs_technik3d.js?v=10'); TK = m.technikInit({ eigenesLicht: false, inner, cam, controls, anfordern, tip, beenden: technikEnde, hausZeigen: technikHaus,
     istWeb: () => quelle === 'web',
     quelleText: () => quelle === 'web' ? (werte.cache?.d?.t ? `Stand ${new Date(werte.cache.d.t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} · alle 1 min neu` : 'Stand ≤ 1 min') : quelle === 'ha' ? 'Live (Home Assistant)' : SNAP.zeit ? `Schnappschuss ${SNAP.zeit.slice(8, 10)}.${SNAP.zeit.slice(5, 7)}. ${SNAP.zeit.slice(11, 16)}` : 'Schnappschuss' }); }
   return TK;
