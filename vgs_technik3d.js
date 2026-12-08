@@ -282,7 +282,8 @@ sr.innerHTML = `<style>  :host {
   .vd > i { position: absolute; top: 0; height: 8px; display: block; }
   .vd .spur { left: 0; width: 80%; border-radius: 4px; background: #2c3035; }
   .vd .gruen { left: 0; border-radius: 4px; background: #22c55e; }
-  .vd .hs { width: 6.15%; border-radius: 1px; }
+  .vd .hs { width: 6.15%; border-radius: 1px; overflow: hidden; }
+  .vd .hs > b { position: absolute; left: 0; top: 0; bottom: 0; min-width: 2px; background: #f59e0b; }
   .vd .strich { width: 1px; top: -1px; height: 10px; background: #e5e7eb; opacity: .6; }
   .vd .grenze { width: 2px; top: -2px; height: 12px; background: #e5e7eb; opacity: .75; }
   .mix { height: 5px; border-radius: 2.5px; background: #2c3035; margin: 7px 0 3px; overflow: hidden; }
@@ -1526,26 +1527,31 @@ function aktualisiereAnzeige(st) {
   azB.className = 'az-badge ' + (az == null || az <= 0.05 ? 'az-0' : az >= 4 ? 'az-g' : az >= 3 ? 'az-y' : 'az-r');
 
   // 2D-Logik (d2_gen.py vd_svg/vd_x, schema_werte.yaml): % = (Stellgröße − 42) ÷ 28, mind. 37 %; Balken 0–37 % = 12 %, 37–100 % bis 80 %;
-  // Heizstab-Felder rot je Stufe (> 72 / 81,8 / 94,4), Feld 1 hellrot als Reserve, 2/3 grau; Grenz-Strich bei 100 % bzw. Ende Stufe 1 (Freigabe F12)
+  // 08.12.2026 (Nutzer + Gemini): Heizstab-Felder grau = gesperrt, hellrot = von der UVR-Kaskade frei (sensor.cmi_kaskade_max 75/85/95), rot = läuft (Stellgröße > 72 / 81,8 / 94,4);
+  // Grenz-Strich am Ende der freien Stufen; gelbe Füllung = UVR-Zähler im Feld der nächsten Stufe (sensor.wp_heizstab_fuell 0–20 min).
   const XM = 0.12 * 80, X100 = 80, HS = [81.03, 87.44, 93.85];
   const vdX = (p) => p <= 37 ? p / 37 * XM : XM + (p - 37) / 63 * (X100 - XM);
   const aus = stg == null || stg < 0.5;
   const pct = aus ? 0 : Math.max(37, Math.min(100, Math.round((stg - 42) / 28 * 100)));
   const stufe = aus || stg <= 72 ? 0 : stg <= 81.8 ? 1 : stg <= 94.4 ? 2 : 3;
+  const kMax = getNum(st, 'sensor.cmi_kaskade_max');
+  const frei = kMax == null ? 0 : kMax > 90 ? 3 : kMax > 80 ? 2 : kMax > 70.5 ? 1 : 0;
+  const fuell = aus ? 0 : Math.max(0, Math.min(20, getNum(st, 'sensor.wp_heizstab_fuell') ?? 0));
   const vdTxt = getAttr(st, 'sensor.wp_verdichter_prozent', 'text');
   $('vVerdichter').textContent = aus ? '' : (vdTxt || (stufe ? `100 % + Heizstab ${stufe}` : `${pct} %`));
   $('vdBar').innerHTML = '<i class="spur"></i>'
-    + HS.map((x, i) => `<i class="hs" style="left:${x}%;background:${i < stufe ? '#ef4444' : i === 0 ? 'rgba(239,68,68,.28)' : '#3a3f45'}"></i>`).join('')
+    + HS.map((x, i) => `<i class="hs" style="left:${x}%;background:${i < stufe ? '#ef4444' : i < frei ? 'rgba(239,68,68,.35)' : '#3a3f45'}">${i === frei && fuell > 0 ? `<b style="width:${(fuell / 20 * 100).toFixed(0)}%"></b>` : ''}</i>`).join('')
     + (aus ? '' : `<i class="gruen" style="width:${Math.max(vdX(pct), 4).toFixed(1)}%"></i>`)
-    + `<i class="strich" style="left:${XM - 0.3}%"></i><i class="grenze" style="left:${(wpHsFrei ? HS[0] + 6.15 : X100) - 0.5}%"></i>`;
+    + `<i class="strich" style="left:${XM - 0.3}%"></i><i class="grenze" style="left:${(frei ? HS[frei - 1] + 6.15 : X100) - 0.5}%"></i>`;
   const vollEl = $('vVollast');
   const mVoll = Math.floor(vollMin ?? 0);
+  const hinweis = getStr(st, 'sensor.wp_heizstab_hinweis');
+  const tipp = `UVR-Heizstab-Zähler: nach 20 / 40 / 60 min unter Soll − 1 K gibt die UVR Stufe 1 / 2 / 3 frei (Strich = Grenze, gelb = Zähler bis zur nächsten Stufe). Kaskade-Max ${kMax ?? '–'} · Volllast: ${mVoll >= 1 ? (getAttr(st, 'sensor.wp_vollast_minuten', 'text') || 'seit ' + mVoll + ' min') : 'nicht am Anschlag'}`;
+  $('vdBar').title = tipp;
   if (aus) vollEl.innerHTML = '<span style="color:#d4d4d8">WP steht</span>';
-  else if (stg > 72) vollEl.innerHTML = '';
-  // 08.12.2026 (Nutzer): UVR-Heizstab-Zähler statt Vollast-Timer; Vollast nur im Tooltip
-  else if (getStr(st, 'binary_sensor.cmi_kaskade_mangel') === 'on') vollEl.innerHTML = `<span style="color:#f59e0b" title="Volllast: ${mVoll >= 1 ? (getAttr(st, 'sensor.wp_vollast_minuten', 'text') || 'seit ' + mVoll + ' min') : 'nicht am Anschlag'}">${getStr(st, 'sensor.wp_heizstab_hinweis') || 'Zähler läuft'}</span>`;
-  else if (wpHsFrei) vollEl.innerHTML = '<span style="color:#fca5a5">Heizstab 1 frei</span>';
-  else vollEl.innerHTML = '<span style="color:#d4d4d8">100 % = voll</span>';
+  else if (hinweis && hinweis !== '–' && hinweis !== 'unavailable' && hinweis !== 'unknown') vollEl.innerHTML = `<span style="color:${fuell > 0 ? '#f59e0b' : '#fca5a5'}" title="${tipp}">${hinweis}</span>`;
+  else if (stufe) vollEl.innerHTML = '';
+  else vollEl.innerHTML = '<span style="color:#d4d4d8">100 %</span>';
 
   const wpMode = $('wpModeBadge');
   if (wpAbtau) wpMode.innerHTML = `<span class="chip chip-amber">Abtauen</span>`;
