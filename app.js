@@ -90,7 +90,13 @@ function zeigeSchema(s, sk, A = {}) {
         + "Über 70 kommt der WP-Heizstab dazu: Stufe 1 = 3 kW, 2 = 6 kW, 3 = 9 kW (rote Felder).<br>Die Wolf-App zeigt eine eigene %-Skala (bei Volllast ~71 %).");
       el.style.cursor = "help"; continue; }
     // 06.11.2026: Vollast-Timer – wie lange die WP schon am Anschlag fährt (sensor.wp_vollast_minuten, Stellgröße ≥ 69); sonst leer, dann zeigt overlays „70 = voll“
-    if (sl.id === "d2_voll") { const m = v === null || (num(s, "sensor.cmi_wp_stellgroesse") ?? 0) > 72 ? 0 : Math.floor(v); $("slot_" + sl.id).textContent = m < 1 ? "" : m < 60 ? "seit " + m + " min" : "seit " + Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0") + " min"; continue; }
+    // 08.12.2026 (Nutzer): statt Vollast-Timer der UVR-Heizstab-Zähler (sensor.wp_heizstab_hinweis: „Heizstab in 12 min“ / „Heizstab 1 frei“), Vollast nur im Tooltip
+    if (sl.id === "d2_voll") { const el = $("slot_" + sl.id), stg = num(s, "sensor.cmi_wp_stellgroesse") ?? 0, vm = Math.floor(num(s, "sensor.wp_vollast_minuten") ?? 0);
+      const zeig = s["binary_sensor.cmi_kaskade_mangel"] === "on" && stg > 0.5 && stg < 72;
+      el.textContent = zeig ? (s["sensor.wp_heizstab_hinweis"] || "") : "";
+      if (zeig) { el.setAttribute("data-tip", "<b>UVR-Heizstab-Zähler</b>: WP-Vorlauf mehr als 1 K unter Soll – nach 20 / 40 / 60 min darf Stufe 1 / 2 / 3.<br>Volllast (Stellgröße ≥ 69): " + (vm < 1 ? "nicht am Anschlag" : vm < 60 ? "seit " + vm + " min" : "seit " + Math.floor(vm / 60) + " h " + String(vm % 60).padStart(2, "0") + " min")); el.style.cursor = "help"; }
+      else el.removeAttribute("data-tip");
+      continue; }
     // 02.11.2026: Puffer-Bilanz (Ø 15 min, WP − Heizkreis): + grün = Puffer lädt, − orange = Puffer gibt ab, sonst grau
     if (sl.id === "puf_b") { const el = $("slot_" + sl.id); el.textContent = v === null ? "" : (v >= 0.1 ? "+" : "") + txt;
       el.style.color = v === null ? sl.color : v >= 0.1 ? "#22c55e" : v <= -0.1 ? "#f59e0b" : "#9ca3af";
