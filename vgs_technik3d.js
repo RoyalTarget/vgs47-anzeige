@@ -1549,7 +1549,7 @@ function aktualisiereAnzeige(st) {
   const tipp = `UVR-Heizstab-Zähler: nach 20 / 40 / 60 min unter Soll − 1 K gibt die UVR Stufe 1 / 2 / 3 frei (Strich = Grenze, gelb = Zähler bis zur nächsten Stufe). Kaskade-Max ${kMax ?? '–'} · Volllast: ${mVoll >= 1 ? (getAttr(st, 'sensor.wp_vollast_minuten', 'text') || 'seit ' + mVoll + ' min') : 'nicht am Anschlag'}`;
   $('vdBar').title = tipp;
   if (aus) vollEl.innerHTML = '<span style="color:#d4d4d8">WP steht</span>';
-  else if (hinweis && hinweis !== '–' && hinweis !== 'unavailable' && hinweis !== 'unknown') vollEl.innerHTML = `<span style="color:${fuell > 0 ? '#f59e0b' : '#fca5a5'}" title="${tipp}">${hinweis}</span>`;
+  else if (!stufe && hinweis && hinweis !== '–' && hinweis !== 'unavailable' && hinweis !== 'unknown') vollEl.innerHTML = `<span style="color:${fuell > 0 ? '#f59e0b' : '#fca5a5'}" title="${tipp}">${hinweis}</span>`;   // 15.12.2026: bei laufendem Heizstab kein Zähler-Text (überlappte)
   else if (stufe) vollEl.innerHTML = '';
   else vollEl.innerHTML = '<span style="color:#d4d4d8">100 %</span>';
   // 08.12.2026 (Nutzer): „100 %“ mittig unter dem weißen Strich (Grenze), andere Texte bleiben rechtsbündig
