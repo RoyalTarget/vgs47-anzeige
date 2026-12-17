@@ -760,9 +760,9 @@ wandFenster('gar', 0.86, 5.06, 0.05, 2.15, 'wz');   // 04.12.2026 vermessen: 0,5
 }  // Geländer an den Traufen entfernt (Nutzer 24.11.2026)
 waendeBauen();   // erst jetzt: alle Löcher bekannt
 SW_KLEIN[5.95].material = glas('bad_dg'); SW_KLEIN[3.55].material = glas('gz'); SW_TUER[5.95].material = glas('yoga'); SW_TUER[3.55].material = glas('emil');
-// 17.12.2026 (Nutzer): Fenstertüren Emil + Yoga = Flügeltüren wie Küche/WiGa (je 2 Flügel à 0,5 m), nach innen; Sensor Emil am linken, Yoga am rechten Flügel (von innen)
-// von innen (Blick nach SW) ist kleines y links → Emil Drehflügel y 3,05–3,55 (Scharnier 3,05), Yoga 5,95–6,45 (Scharnier 6,45); der andere Flügel bleibt fest
-const SW_FL = { emil: [3.55, -1], yoga: [5.95, 1] };   // [Türmitte y, Seite des Drehflügels]
+// 17.12.2026 (Nutzer): Fenstertüren Emil + Yoga = Flügeltüren wie Küche/WiGa (je 2 Flügel à 0,5 m), nach innen; Sensor bei beiden am rechten Flügel (von innen; Emil 17.12. vom Nutzer korrigiert, war links)
+// von innen (Blick nach SW) ist großes y rechts → Drehflügel Emil y 3,55–4,05 (Scharnier 4,05), Yoga 5,95–6,45 (Scharnier 6,45); der andere Flügel bleibt fest
+const SW_FL = { emil: [3.55, 1], yoga: [5.95, 1] };   // [Türmitte y, Seite des Drehflügels]
 for (const [n, [ym, sd]] of Object.entries(SW_FL)) {
   const f = SW_TUER[ym]; f.geometry = new THREE.PlaneGeometry(0.5, 2.0); f.position.copy(P(B - EIN, ym - sd * 0.25, 3.66));   // fester Flügel
   const s = -sd, g = drehTuer('sw_' + n, B - EIN - 0.01, ym + sd * 0.5, -s);
