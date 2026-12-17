@@ -780,6 +780,10 @@ const WGM = (WG.x1 - WG.x0) / 8, WIGA_TUER = { wiga_t3: null, wiga_t4: null, wig
     for (const [w, h, x, z] of [[0.06, 2.25, -0.03, 1.13], [0.06, 2.25, -b + 0.03, 1.13], [b, 0.07, -b / 2, 0.03], [b, 0.07, -b / 2, 2.22]]) { const r = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.05), matRahmenW); r.position.set(s * x, z, 0); t.add(r); } }); }
 { const g = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.05), matLaden); g.position.copy(P(B + 0.36 + 1.2, GAR[1] + 0.02, 1.03)); inner.add(g); }   // Garagentor blau
 // Lichtpunkte (Wintergarten innen, Garten): weiches Leuchten als Sprite, nur sichtbar wenn an
+// 17.12.2026 (Nutzer): Kippen – Drehflügel kippt um die Unterkante, oben nach innen (echt 3–4°, gezeichnet 5° = sichtbar, Nutzer 17.12. „etwas kleiner“ als 7°). [Achse, Vorzeichen innen, Unterkante z]
+const KIPP = { kueche: ['x', -1, 0, 'sensor.tuer_kueche_stellung'], wiga: ['x', 1, 0, 'sensor.tuer_wiga_stellung'], sw_emil: ['z', 1, 2.66, 'sensor.tuer_emil_stellung'], sw_yoga: ['z', 1, 2.66, 'sensor.tuer_yoga_stellung'] };
+for (const [n, [ax, sg, y0]] of Object.entries(KIPP)) { const d = DREH[n], k = new THREE.Group(); k.position.y = y0;
+  for (const c of [...d.g.children]) { d.g.remove(c); c.position.y -= y0; k.add(c); } d.g.add(k); Object.assign(d, { k, ax, sg, ksoll: 0, kist: 0 }); }
 const GLUT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
   r.addColorStop(0, 'rgba(255,236,190,1)'); r.addColorStop(0.25, 'rgba(255,200,110,0.85)'); r.addColorStop(1, 'rgba(255,170,60,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
 const PUNKTE = {};   // Inventar-Name → Liste Sprites
@@ -828,8 +832,11 @@ function lichterTueren(st, Q) {
   const htOff = tz('binary_sensor.nuki_door_sensor'), kOff = tz('binary_sensor.tuer_kueche_offen'), eOff = tz('binary_sensor.tuer_emil_offen'), yOff = tz('binary_sensor.tuer_yoga_offen');
   const wOffen = Object.entries(WIGA_TUER).filter(([n, e]) => tAlle || (e && tz(e))).map(([n]) => n), wOff = wOffen.length > 0;
   DREH.haustuer.soll = htOff ? 1.1 : 0; DREH.kueche.soll = kOff ? 1.0 : 0; DREH.sw_emil.soll = eOff ? 1.0 : 0; DREH.sw_yoga.soll = yOff ? 1.0 : 0; for (const n of Object.keys(WIGA_TUER)) DREH[n].soll = wOffen.includes(n) ? 1.0 : 0;   // nach innen, Bewegung in schleife
-  if (Object.values(DREH).some((d) => Math.abs(d.soll - d.ist) > 0.001)) anfordern();
-  return { tueren: [htOff && 'Haustür', kOff && 'Küche', wOff && 'Wintergarten', eOff && 'Emil', yOff && 'Yoga'].filter(Boolean) };
+  const kAlle = Q.get('kipp') === 'alle', gekippt = [];
+  for (const [n, [, , , e]] of Object.entries(KIPP)) { const g = kAlle || (quelle === 'ha' && st && st[e] && st[e].state === 'Gekippt');
+    DREH[n].ksoll = g ? 0.09 : 0; if (g) { DREH[n].soll = 0; gekippt.push({ kueche: 'Küche', wiga: 'Wintergarten', sw_emil: 'Emil', sw_yoga: 'Yoga' }[n]); } }
+  if (Object.values(DREH).some((d) => Math.abs(d.soll - d.ist) > 0.001 || (d.k && Math.abs(d.ksoll - d.kist) > 0.001))) anfordern();
+  return { tueren: [htOff && 'Haustür', kOff && 'Küche', wOff && 'Wintergarten', eOff && 'Emil', yOff && 'Yoga'].filter((t) => t && !gekippt.includes(t)), gekippt };
 }
 
 // ---------- Module ----------
@@ -1073,6 +1080,7 @@ async function aktualisieren() {
     const dl = dk.filter((d) => d.an).map((d) => `${d.n} ${d.txt}`); if (dl.length) g.push('Daikin ' + dl.join(', '));
     if (g.length) fText += `${fText ? ' · ' : ''}${ic('wp', '#fca5a5', 14)}${g.join(' · ')}`; }
   if (lt.tueren.length) fText += `${fText ? ' · ' : ''}${ic('tuer', '#fdba74', 14)}offen: ${lt.tueren.join(', ')}`;
+  if (lt.gekippt && lt.gekippt.length) fText += `${fText ? ' · ' : ''}${ic('tuer', '#fdba74', 14)}gekippt: ${lt.gekippt.join(', ')}`;
   if (windPfeil.visible) { const g = ((Math.round(wAus / 10) * 10 % 360) + 360) % 360 || 360, kt = Math.round(wKmh / 1.852);
     fText += `${fText ? ' · ' : ''}${ic('wind', '#cbd5e1', 14)}Wind ${kt < 1 ? 'still' : String(g).padStart(3, '0') + '° / ' + kt + ' kt'} (${zahl(wKmh)} km/h aus ${himmel(((wAus % 360) + 360) % 360)})`; }
   if (SIM.an) { simAnwenden(); return; }
@@ -3764,6 +3772,7 @@ setInterval(legendeSetzen, 1000);
 function anfordern() { bedarf = true; if (!laeuft && darfMalen()) { laeuft = true; requestAnimationFrame(schleife); } }
 function schleife() { if (!darfMalen()) { laeuft = false; return; } const bew = controls.update(); let fl = false;
   for (const d of Object.values(DREH)) { const e = d.soll - d.ist; if (Math.abs(e) > 0.001) { d.ist += Math.sign(e) * Math.min(Math.abs(e), 0.03); d.g.rotation.y = d.richtung * d.ist; fl = bedarf = true; } }
+  for (const d of Object.values(DREH)) { if (!d.k) continue; const e = d.ksoll - d.kist; if (Math.abs(e) > 0.001) { d.kist += Math.sign(e) * Math.min(Math.abs(e), 0.01); d.k.rotation[d.ax] = d.sg * d.kist; fl = bedarf = true; } }
   for (const f of Object.values(FLUEGEL)) { const d = f.soll - f.ist; if (Math.abs(d) > 0.001) { f.ist += Math.sign(d) * Math.min(Math.abs(d), 0.012); f.dreh.rotation.x = f.vz * f.ist; fl = bedarf = true; } }
   if (FBH.an) {
     if (FL_OK && flussSchritt()) { fl = true; const t = performance.now(); if (t - (FL.zeichnen || 0) > 50) { FL.zeichnen = t; bedarf = true; } }
